@@ -1,3 +1,5 @@
+import {buildRegistry,getCombatProfiles} from '../src/characters/registry.mjs';
+import {createCharacter,adjustXP,planAdvancement,inspectCharacter,toPartyUnit,parseRoster,serializeRoster,previewLevel} from '../src/characters/progression.mjs';
 import {createGrid} from '../src/combat/grid.mjs';
 import {TERRAIN,normalizeBuilderTerrainId,sanitizeTerrainId} from '../src/combat/terrain.mjs';
 import {createPathfinding} from '../src/combat/pathfinding.mjs';
@@ -37,7 +39,7 @@ test('legacy party, encounter, map and escaping',()=>{
  assert.throws(()=>normalizeMap({tiles:[]}));assert.equal(escapeHtml('<x>'),'&lt;x&gt;');
 });
 test('active entry points and JavaScript syntax',()=>{
- for(const p of ['index.html','start.html','combat-sim.html','quickstart.html','selector.html','game-setup.html','board-builder.html','unit-icons.html','class-compendium.html']){
+ for(const p of ['index.html','start.html','combat-sim.html','quickstart.html','selector.html','game-setup.html','board-builder.html','unit-icons.html','class-compendium.html','character-workshop.html']){
   const html=read(p);
   for(const m of html.matchAll(/<(?:a|script|link)\b[^>]*\b(?:href|src)="([^"#]+)"/g)){
    const url=m[1];if(/^[a-z]+:|^\/\/|\$\{/.test(url))continue;
@@ -59,8 +61,8 @@ function harness(mode,path,seed='phase2-smoke'){
  const ids=new Map([...read(path).matchAll(/\bid="([^"]+)"/g)].map(x=>[x[1],new Elem()]));
  const doc={body:{dataset:{combatMode:mode}},getElementById:id=>ids.get(id)??null,querySelectorAll:()=>[],createElement:()=>new Elem(),createElementNS:()=>new Elem()};
  const alerts=[],store=new Map(),timers=new Map();let seq=0;
- const bindings={createGrid,TERRAIN,normalizeBuilderTerrainId,sanitizeTerrainId,createPathfinding,createRules,performAiTurn,window:win,document:doc,location:{search:'?seed='+encodeURIComponent(seed)},URLSearchParams,Image:class{},setTimeout:fn=>{timers.set(++seq,fn);return seq;},clearTimeout:n=>timers.delete(n),getComputedStyle:()=>({paddingLeft:'0',paddingRight:'0',getPropertyValue:()=>''}),alert:x=>alerts.push(x),confirm:()=>true,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},createSession,createSave,parseSave,SAVE_KEY,normalizeParty,normalizeMap,escapeHtml,PARTY_KEY,ENCOUNTER_KEY,MAP_KEY,calculateDamage,compareInitiative,nextInitiative};
- const runtime=new Function(...Object.keys(bindings),'"use strict";\n'+read('src/combat/runtime.mjs').replace(/^import .*;\n/gm,'')+'\nreturn {G,GRID,session,importParty,applyBuilderMap,startBattle,snapshotBattle,restoreBattle,computeDamage,endTurn,endBattle,render,cancelAI,aiAct,headless:()=>{render=()=>{};log=()=>{};}};')(...Object.values(bindings));
+ const bindings={getCombatProfiles,createGrid,TERRAIN,normalizeBuilderTerrainId,sanitizeTerrainId,createPathfinding,createRules,performAiTurn,window:win,document:doc,location:{search:'?seed='+encodeURIComponent(seed)},URLSearchParams,Image:class{},setTimeout:fn=>{timers.set(++seq,fn);return seq;},clearTimeout:n=>timers.delete(n),getComputedStyle:()=>({paddingLeft:'0',paddingRight:'0',getPropertyValue:()=>''}),alert:x=>alerts.push(x),confirm:()=>true,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},createSession,createSave,parseSave,SAVE_KEY,normalizeParty,normalizeMap,escapeHtml,PARTY_KEY,ENCOUNTER_KEY,MAP_KEY,calculateDamage,compareInitiative,nextInitiative};
+ const runtime=new Function(...Object.keys(bindings),'"use strict";\n'+read('src/combat/runtime.mjs').replace(/^import .*;\n/gm,'')+'\nreturn {G,GRID,session,importParty,applyBuilderMap,startBattle,snapshotBattle,restoreBattle,computeDamage,endTurn,endBattle,render,cancelAI,aiAct,AbilityLib,UnitTemplates,makeUnit,headless:()=>{render=()=>{};log=()=>{};}};')(...Object.values(bindings));
  return {ids,runtime,alerts,timers};
 }
 for(const [mode,path] of [['advanced','combat-sim.html'],['quickstart','quickstart.html']])test(mode+' simulated DOM lifecycle',()=>{
@@ -159,4 +161,46 @@ test('cross-mode large board save and blocked placement validation',()=>{
  assert.equal(b.GRID.shapeOptions.width,20);assert.equal(b.GRID.shapeOptions.height,20);assert.equal(b.GRID.w,a.GRID.w);assert.equal(b.GRID.h,a.GRID.h);assert.deepEqual(b.snapshotBattle(),save);
  const bad=JSON.parse(JSON.stringify(save));bad.grid.obstacles.push('0,0');
  assert.throws(()=>b.restoreBattle(bad));assert.deepEqual(b.snapshotBattle(),save);
+});
+
+test('master registry preserves all source classes, stats and path identities',()=>{
+ const reg=buildRegistry(win.FABLE_DATA);
+ assert.equal(reg.roster.length,58);assert.equal(reg.advanced.length,78);assert.equal(reg.specialties.length,157);assert.equal(reg.skills.length,168);
+ assert.equal(reg.roster.filter(c=>c.playable).length,57);assert.equal(reg.roster.filter(c=>c.classification==='tier-conflict').length,2);
+ assert.deepEqual(reg.roster.filter(c=>!c.playable).map(c=>c.name),['Mechanist']);
+ assert.equal(reg.advanced.filter(a=>a.name==='Saboteur').length,2);
+ assert.equal(new Set(reg.specialties.map(s=>s.id)).size,157);
+ const original=win.FABLE_DATA.CLASS_DATABASE;
+ assert.deepEqual(getCombatProfiles(win.FABLE_DATA).map(({derived,...p})=>p),original);
+ assert.ok(reg.skills.every(s=>s.metadata&&s.behavior));
+});
+test('all 168 starting skill handlers execute in valid combat fixtures',()=>{
+ const reg=buildRegistry(win.FABLE_DATA);
+ const {runtime:r}=harness('advanced','combat-sim.html','skill-audit');r.headless();
+ r.applyBuilderMap({grid:{width:8,height:8},tiles:Array.from({length:8},()=>Array(8).fill('plain'))});
+ let checked=0;
+ for(const s of reg.skills){
+  r.importParty({allies:[{tpl:s.classes[0],pos:{x:3,y:3}},{tpl:'Knight',pos:{x:3,y:4}}],enemies:[{tpl:'Knight',pos:{x:4,y:3}}]});
+  const [u,ally,enemy]=r.G.units;u.hp=Math.max(1,u.hp-10);ally.hp=Math.max(1,ally.hp-10);
+  const a=r.AbilityLib[s.key];assert.ok(a,s.name);assert.equal(a.target,s.actualTarget,s.name);assert.equal(a.range,s.actualRange,s.name);assert.equal(a.cooldown,s.actualCooldown,s.name);
+  const target=a.target==='self'?u:a.target==='ally'?ally:enemy;
+  let result;
+  if(a.requiresCell){const cells=a.validCells(u,target);assert.ok(cells.length,s.name);result=a.useCell(u,target,cells[0],()=>{});}else result=a.use(u,target,()=>{});
+  assert.notEqual(result,false,s.name);
+  assert.ok(r.G.units.every(x=>Number.isFinite(x.hp)&&x.hp>=0&&x.hp<=x.stats.maxHp&&r.GRID.playable.has(x.pos.x+','+x.pos.y)),s.name);
+  const living=r.G.units.filter(x=>!x.dead);assert.equal(new Set(living.map(x=>x.pos.x+','+x.pos.y)).size,living.length,s.name);checked++;
+ }
+ assert.equal(checked,168);
+});
+test('draft progression round trip, path validation and unchanged combat transfer',()=>{
+ const reg=buildRegistry(win.FABLE_DATA),knight=reg.roster.find(c=>c.name==='Knight');
+ let c=createCharacter({id:'test-knight',name:'Test Knight',classId:knight.id},reg);
+ assert.equal(previewLevel(0).level,1);
+ c=adjustXP(c,1000,reg);assert.equal(inspectCharacter(c,reg).preview.level,5);
+ const advanced=knight.advancedIds[0],prestige=reg.specialties.find(s=>s.parentId===advanced).id;
+ c=planAdvancement(c,advanced,prestige,reg);assert.equal(inspectCharacter(c,reg).advancedEligible,true);assert.equal(inspectCharacter(c,reg).prestigeEligible,false);
+ assert.deepEqual(parseRoster(serializeRoster([c],reg),reg),[c]);assert.equal(toPartyUnit(c,reg).tpl,'Knight');
+ assert.throws(()=>adjustXP(c,-1001,reg));assert.throws(()=>planAdvancement(c,'advanced:magician/arcanist',null,reg));
+ assert.throws(()=>planAdvancement(c,null,prestige,reg));assert.throws(()=>parseRoster({version:1,characters:[c,c]},reg));
+ const lore=createCharacter({id:'mechanist',name:'Mechanist',classId:'class:mechanist'},reg);assert.throws(()=>toPartyUnit(lore,reg));
 });

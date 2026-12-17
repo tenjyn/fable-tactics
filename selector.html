@@ -401,6 +401,7 @@
       <a href="board-builder.html" class="nav-btn">Map Builder</a>
       <a href="unit-icons.html" class="nav-btn">Unit Icons</a>
       <a href="class-compendium.html" class="nav-btn">Class Compendium</a>
+      <a href="character-workshop.html" class="nav-btn">Character Workshop</a>
     </nav>
   </header>
   <main>
@@ -498,8 +499,9 @@
 
 <script src="class-data.js"></script>
 <script type="module">
+import {getCombatProfiles} from "./src/characters/registry.mjs";
 import {normalizeParty,PARTY_KEY,escapeHtml} from './src/core/contracts.mjs';
-const CLASS_ENTRIES = window.FABLE_DATA.CLASS_DATABASE;
+const CLASS_ENTRIES = getCombatProfiles(window.FABLE_DATA);
 const CLASS_NAMES = CLASS_ENTRIES.map(entry=>entry.name);
 
 /* Sprite map (use your real paths if you have them) */

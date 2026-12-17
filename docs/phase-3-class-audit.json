@@ -1,0 +1,6764 @@
+{
+  "version": 1,
+  "sourceCommit": "53bf086b2fad7e2eb6215174a4d9ca393f9e2e0c",
+  "counts": {
+    "roster": 58,
+    "combatProfiles": 57,
+    "explorerBases": 43,
+    "advancedPaths": 78,
+    "prestigePaths": 157,
+    "uniquePrestigeNames": 81,
+    "skills": 168,
+    "skillOccurrences": 171,
+    "missingMetadata": 0,
+    "unknownHandlers": 0,
+    "warningCounts": {
+      "declared-resource-cost-not-enforced": 161,
+      "not-selected-by-current-ai": 100,
+      "area-or-global-targeting-not-implemented": 42,
+      "root-bypass-policy-review": 1,
+      "heals-from-rolled-not-actual-damage": 4,
+      "range-mismatch": 1,
+      "cooldown-mismatch": 1,
+      "status-expires-before-next-turn-review": 1,
+      "self-target-no-op-review": 2
+    }
+  },
+  "classificationConflicts": [
+    {
+      "name": "Archivist",
+      "source": {
+        "combat": true,
+        "explorerBase": true
+      },
+      "paths": [
+        "advanced:librarian/archivist"
+      ]
+    },
+    {
+      "name": "Spellblade",
+      "source": {
+        "combat": true,
+        "explorerBase": false
+      },
+      "paths": [
+        "advanced:magician/spellblade"
+      ]
+    }
+  ],
+  "combatOnly": [
+    "Artificer",
+    "Brigadier",
+    "Essentier",
+    "Privateer",
+    "Reaper",
+    "Riftwarden",
+    "Shadowguard",
+    "Signalist",
+    "Skaldblade",
+    "Spellblade",
+    "Swashbuckler",
+    "Symphonist",
+    "Tinker",
+    "Torchbearer",
+    "Trapper"
+  ],
+  "loreOnly": [
+    "Mechanist"
+  ],
+  "stats": [
+    {
+      "name": "Knight",
+      "category": "Combat",
+      "stats": {
+        "STR": 8,
+        "DEX": 4,
+        "CON": 8,
+        "INT": 3,
+        "WIS": 4,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 35,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 3
+      },
+      "derived": {
+        "maxHp": 53,
+        "atk": 14,
+        "def": 11,
+        "spd": 7,
+        "range": 1
+      }
+    },
+    {
+      "name": "Magician",
+      "category": "Combat",
+      "stats": {
+        "STR": 3,
+        "DEX": 5,
+        "CON": 4,
+        "INT": 8,
+        "WIS": 6,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 6,
+        "DREAM": 5
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 12,
+        "def": 8,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Warlock",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 4,
+        "INT": 7,
+        "WIS": 4,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 7,
+        "DREAM": 7
+      },
+      "resources": {
+        "HP": 20,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 30,
+        "atk": 11,
+        "def": 7,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Archer",
+      "category": "Combat",
+      "stats": {
+        "STR": 4,
+        "DEX": 8,
+        "CON": 5,
+        "INT": 4,
+        "WIS": 3,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 24,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 36,
+        "atk": 12,
+        "def": 8,
+        "spd": 11,
+        "range": 3
+      }
+    },
+    {
+      "name": "Scout",
+      "category": "Utility",
+      "stats": {
+        "STR": 4,
+        "DEX": 7,
+        "CON": 4,
+        "INT": 4,
+        "WIS": 3,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 7
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 12,
+        "def": 7,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Cleric",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 5,
+        "WIS": 8,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 10,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Druid",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 6,
+        "WIS": 7,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 6,
+        "DREAM": 3
+      },
+      "resources": {
+        "HP": 25,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 38,
+        "atk": 11,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Fighter",
+      "category": "Combat",
+      "stats": {
+        "STR": 7,
+        "DEX": 6,
+        "CON": 6,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 14,
+        "def": 9,
+        "spd": 9,
+        "range": 1
+      }
+    },
+    {
+      "name": "Rogue",
+      "category": "Combat",
+      "stats": {
+        "STR": 5,
+        "DEX": 8,
+        "CON": 4,
+        "INT": 4,
+        "WIS": 3,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 13,
+        "def": 7,
+        "spd": 11,
+        "range": 2
+      }
+    },
+    {
+      "name": "Monk",
+      "category": "Combat",
+      "stats": {
+        "STR": 6,
+        "DEX": 7,
+        "CON": 5,
+        "INT": 4,
+        "WIS": 6,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 27,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 41,
+        "atk": 14,
+        "def": 9,
+        "spd": 11,
+        "range": 1
+      }
+    },
+    {
+      "name": "Shaman",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 5,
+        "WIS": 7,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 2,
+        "DREAM": 6
+      },
+      "resources": {
+        "HP": 25,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 38,
+        "atk": 11,
+        "def": 9,
+        "spd": 9,
+        "range": 3
+      }
+    },
+    {
+      "name": "Warden",
+      "category": "Combat",
+      "stats": {
+        "STR": 7,
+        "DEX": 3,
+        "CON": 9,
+        "INT": 3,
+        "WIS": 5,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 38,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 3
+      },
+      "derived": {
+        "maxHp": 57,
+        "atk": 13,
+        "def": 12,
+        "spd": 6,
+        "range": 1
+      }
+    },
+    {
+      "name": "Engineer",
+      "category": "Utility",
+      "stats": {
+        "STR": 4,
+        "DEX": 4,
+        "CON": 6,
+        "INT": 7,
+        "WIS": 5,
+        "CHA": 3
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 28,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 42,
+        "atk": 12,
+        "def": 9,
+        "spd": 7,
+        "range": 3
+      }
+    },
+    {
+      "name": "Necromancer",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 4,
+        "INT": 8,
+        "WIS": 4,
+        "CHA": 3
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 8
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 12,
+        "def": 7,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Reaper",
+      "category": "Combat",
+      "stats": {
+        "STR": 6,
+        "DEX": 7,
+        "CON": 4,
+        "INT": 5,
+        "WIS": 4,
+        "CHA": 3
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 6
+      },
+      "resources": {
+        "HP": 24,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 36,
+        "atk": 14,
+        "def": 7,
+        "spd": 12,
+        "range": 3
+      }
+    },
+    {
+      "name": "Symphonist",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 5,
+        "CON": 5,
+        "INT": 6,
+        "WIS": 5,
+        "CHA": 8
+      },
+      "attunement": {
+        "FAE": 4,
+        "DREAM": 4
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 12,
+        "def": 8,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Gunslinger",
+      "category": "Combat",
+      "stats": {
+        "STR": 5,
+        "DEX": 8,
+        "CON": 4,
+        "INT": 4,
+        "WIS": 3,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 13,
+        "def": 7,
+        "spd": 11,
+        "range": 3
+      }
+    },
+    {
+      "name": "Ninja",
+      "category": "Combat",
+      "stats": {
+        "STR": 5,
+        "DEX": 9,
+        "CON": 3,
+        "INT": 4,
+        "WIS": 3,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 4,
+        "DREAM": 4
+      },
+      "resources": {
+        "HP": 20,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 7
+      },
+      "derived": {
+        "maxHp": 30,
+        "atk": 13,
+        "def": 6,
+        "spd": 14,
+        "range": 3
+      }
+    },
+    {
+      "name": "Samurai",
+      "category": "Combat",
+      "stats": {
+        "STR": 7,
+        "DEX": 6,
+        "CON": 6,
+        "INT": 4,
+        "WIS": 6,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 14,
+        "def": 10,
+        "spd": 10,
+        "range": 1
+      }
+    },
+    {
+      "name": "Pirate",
+      "category": "Combat",
+      "stats": {
+        "STR": 7,
+        "DEX": 6,
+        "CON": 5,
+        "INT": 4,
+        "WIS": 3,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 28,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 42,
+        "atk": 14,
+        "def": 8,
+        "spd": 9,
+        "range": 3
+      }
+    },
+    {
+      "name": "Brigadier",
+      "category": "Support",
+      "stats": {
+        "STR": 6,
+        "DEX": 5,
+        "CON": 8,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 7
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 34,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 51,
+        "atk": 13,
+        "def": 11,
+        "spd": 8,
+        "range": 1
+      }
+    },
+    {
+      "name": "Privateer",
+      "category": "Combat",
+      "stats": {
+        "STR": 6,
+        "DEX": 7,
+        "CON": 5,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 27,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 41,
+        "atk": 14,
+        "def": 8,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Spellblade",
+      "category": "Combat",
+      "stats": {
+        "STR": 6,
+        "DEX": 6,
+        "CON": 5,
+        "INT": 7,
+        "WIS": 4,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 5,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 28,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 42,
+        "atk": 15,
+        "def": 8,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Skaldblade",
+      "category": "Support",
+      "stats": {
+        "STR": 7,
+        "DEX": 6,
+        "CON": 6,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 7
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 14,
+        "def": 9,
+        "spd": 9,
+        "range": 1
+      }
+    },
+    {
+      "name": "Essentier",
+      "category": "Utility",
+      "stats": {
+        "STR": 5,
+        "DEX": 5,
+        "CON": 7,
+        "INT": 7,
+        "WIS": 4,
+        "CHA": 3
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 32,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 48,
+        "atk": 13,
+        "def": 10,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Shadowguard",
+      "category": "Utility",
+      "stats": {
+        "STR": 6,
+        "DEX": 7,
+        "CON": 6,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 3
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 14,
+        "def": 9,
+        "spd": 11,
+        "range": 1
+      }
+    },
+    {
+      "name": "Torchbearer",
+      "category": "Support",
+      "stats": {
+        "STR": 7,
+        "DEX": 5,
+        "CON": 6,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 6,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 29,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 44,
+        "atk": 14,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Swashbuckler",
+      "category": "Combat",
+      "stats": {
+        "STR": 6,
+        "DEX": 8,
+        "CON": 5,
+        "INT": 4,
+        "WIS": 3,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 28,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 42,
+        "atk": 14,
+        "def": 8,
+        "spd": 11,
+        "range": 2
+      }
+    },
+    {
+      "name": "Riftwarden",
+      "category": "Utility",
+      "stats": {
+        "STR": 5,
+        "DEX": 5,
+        "CON": 6,
+        "INT": 6,
+        "WIS": 7,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 8
+      },
+      "resources": {
+        "HP": 28,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 42,
+        "atk": 13,
+        "def": 10,
+        "spd": 11,
+        "range": 3
+      }
+    },
+    {
+      "name": "Bard",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 5,
+        "WIS": 5,
+        "CHA": 9
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 3
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 10,
+        "def": 8,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Dancer",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 8,
+        "CON": 4,
+        "INT": 4,
+        "WIS": 5,
+        "CHA": 7
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 7
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 11,
+        "def": 7,
+        "spd": 12,
+        "range": 3
+      }
+    },
+    {
+      "name": "Diplomat",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 4,
+        "INT": 5,
+        "WIS": 6,
+        "CHA": 9
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 10,
+        "def": 8,
+        "spd": 8,
+        "range": 1
+      }
+    },
+    {
+      "name": "Commander",
+      "category": "Support",
+      "stats": {
+        "STR": 5,
+        "DEX": 5,
+        "CON": 7,
+        "INT": 4,
+        "WIS": 5,
+        "CHA": 8
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 32,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 48,
+        "atk": 12,
+        "def": 10,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Quartermaster",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 4,
+        "CON": 6,
+        "INT": 7,
+        "WIS": 7,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 12,
+        "def": 10,
+        "spd": 7,
+        "range": 3
+      }
+    },
+    {
+      "name": "Librarian",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 9,
+        "WIS": 6,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 12,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Beastmaster",
+      "category": "Utility",
+      "stats": {
+        "STR": 5,
+        "DEX": 5,
+        "CON": 6,
+        "INT": 4,
+        "WIS": 6,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 12,
+        "def": 10,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Herbalist",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 6,
+        "WIS": 8,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 12,
+        "def": 9,
+        "spd": 7,
+        "range": 3
+      }
+    },
+    {
+      "name": "Oracle",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 4,
+        "INT": 6,
+        "WIS": 9,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 2,
+        "DREAM": 8
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 11,
+        "def": 9,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Chaplain",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 4,
+        "CON": 6,
+        "INT": 5,
+        "WIS": 8,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 11,
+        "def": 10,
+        "spd": 7,
+        "range": 3
+      }
+    },
+    {
+      "name": "Archivist",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 8,
+        "WIS": 6,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 12,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Soothsayer",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 4,
+        "INT": 6,
+        "WIS": 8,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 8
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 11,
+        "def": 8,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Caretaker",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 4,
+        "CON": 6,
+        "INT": 5,
+        "WIS": 8,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 30,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 45,
+        "atk": 11,
+        "def": 10,
+        "spd": 7,
+        "range": 3
+      }
+    },
+    {
+      "name": "Chanter",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 5,
+        "CON": 5,
+        "INT": 6,
+        "WIS": 7,
+        "CHA": 7
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 12,
+        "def": 9,
+        "spd": 9,
+        "range": 3
+      }
+    },
+    {
+      "name": "Merchant",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 6,
+        "WIS": 5,
+        "CHA": 9
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 11,
+        "def": 8,
+        "spd": 7,
+        "range": 3
+      }
+    },
+    {
+      "name": "Cartographer",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 5,
+        "CON": 5,
+        "INT": 7,
+        "WIS": 7,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 27,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 41,
+        "atk": 12,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Witch",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 5,
+        "CON": 4,
+        "INT": 6,
+        "WIS": 5,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 8,
+        "DREAM": 7
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 11,
+        "def": 7,
+        "spd": 11,
+        "range": 3
+      }
+    },
+    {
+      "name": "Runesmith",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 8,
+        "WIS": 7,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 13,
+        "def": 9,
+        "spd": 7,
+        "range": 3
+      }
+    },
+    {
+      "name": "Tailor",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 7,
+        "CON": 4,
+        "INT": 6,
+        "WIS": 5,
+        "CHA": 6
+      },
+      "attunement": {
+        "FAE": 6,
+        "DREAM": 3
+      },
+      "resources": {
+        "HP": 22,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 33,
+        "atk": 12,
+        "def": 7,
+        "spd": 11,
+        "range": 3
+      }
+    },
+    {
+      "name": "Navigator",
+      "category": "Utility",
+      "stats": {
+        "STR": 4,
+        "DEX": 6,
+        "CON": 5,
+        "INT": 5,
+        "WIS": 7,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 27,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 41,
+        "atk": 12,
+        "def": 9,
+        "spd": 9,
+        "range": 3
+      }
+    },
+    {
+      "name": "Folk Companion",
+      "category": "Support",
+      "stats": {
+        "STR": 4,
+        "DEX": 5,
+        "CON": 5,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 24,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 36,
+        "atk": 11,
+        "def": 8,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Artificer",
+      "category": "Utility",
+      "stats": {
+        "STR": 4,
+        "DEX": 5,
+        "CON": 6,
+        "INT": 8,
+        "WIS": 5,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 28,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 4
+      },
+      "derived": {
+        "maxHp": 42,
+        "atk": 13,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Chronicler",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 4,
+        "CON": 5,
+        "INT": 6,
+        "WIS": 6,
+        "CHA": 7
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 2
+      },
+      "resources": {
+        "HP": 26,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 39,
+        "atk": 11,
+        "def": 9,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Trapper",
+      "category": "Utility",
+      "stats": {
+        "STR": 4,
+        "DEX": 7,
+        "CON": 5,
+        "INT": 5,
+        "WIS": 5,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 27,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 6
+      },
+      "derived": {
+        "maxHp": 41,
+        "atk": 12,
+        "def": 8,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Tinker",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 6,
+        "CON": 5,
+        "INT": 7,
+        "WIS": 5,
+        "CHA": 5
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 27,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 41,
+        "atk": 12,
+        "def": 8,
+        "spd": 9,
+        "range": 3
+      }
+    },
+    {
+      "name": "Courier",
+      "category": "Utility",
+      "stats": {
+        "STR": 3,
+        "DEX": 7,
+        "CON": 4,
+        "INT": 5,
+        "WIS": 5,
+        "CHA": 7
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 24,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 7
+      },
+      "derived": {
+        "maxHp": 36,
+        "atk": 11,
+        "def": 7,
+        "spd": 10,
+        "range": 3
+      }
+    },
+    {
+      "name": "Scrapper",
+      "category": "Utility",
+      "stats": {
+        "STR": 6,
+        "DEX": 5,
+        "CON": 7,
+        "INT": 4,
+        "WIS": 4,
+        "CHA": 4
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 32,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 48,
+        "atk": 13,
+        "def": 10,
+        "spd": 8,
+        "range": 3
+      }
+    },
+    {
+      "name": "Signalist",
+      "category": "Support",
+      "stats": {
+        "STR": 3,
+        "DEX": 5,
+        "CON": 5,
+        "INT": 6,
+        "WIS": 5,
+        "CHA": 8
+      },
+      "attunement": {
+        "FAE": 0,
+        "DREAM": 0
+      },
+      "resources": {
+        "HP": 27,
+        "EP": 1,
+        "AP": 2,
+        "MOV": 5
+      },
+      "derived": {
+        "maxHp": 41,
+        "atk": 11,
+        "def": 8,
+        "spd": 8,
+        "range": 3
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill:action-gift",
+      "key": "ActionGift",
+      "name": "Action Gift",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "Adjacent Ally",
+        "cooldown": 3,
+        "effect": "Target ally gains 1 bonus action.",
+        "tags": [
+          "Dance",
+          "Rally"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Dancer"
+      ]
+    },
+    {
+      "id": "skill:alchemy-strike",
+      "key": "AlchemyStrike",
+      "name": "Alchemy Strike",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "Random elemental damage.",
+        "tags": [
+          "Alchemy"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Essentier"
+      ]
+    },
+    {
+      "id": "skill:alter-terrain",
+      "key": "AlterTerrain",
+      "name": "Alter Terrain",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex",
+        "cooldown": 4,
+        "effect": "Change terrain tile to difficult ground.",
+        "tags": [
+          "Survey"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 4,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Cartographer"
+      ]
+    },
+    {
+      "id": "skill:ambush",
+      "key": "Ambush",
+      "name": "Ambush",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "Bonus damage if the target hasn’t acted.",
+        "tags": [
+          "Stealth",
+          "Critical"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Scout"
+      ]
+    },
+    {
+      "id": "skill:anchor-zone",
+      "key": "AnchorZone",
+      "name": "Anchor Zone",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 4,
+        "effect": "Blocks teleport and blink effects in the zone.",
+        "tags": [
+          "Rift"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 4,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Riftwarden"
+      ]
+    },
+    {
+      "id": "skill:antidote",
+      "key": "Antidote",
+      "name": "Antidote",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Cure Poison and grant resistance.",
+        "tags": [
+          "Herbal"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Herbalist"
+      ]
+    },
+    {
+      "id": "skill:arcane-bolt",
+      "key": "ArcaneBolt",
+      "name": "Arcane Bolt",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 0,
+        "effect": "INT ×1.2 arcane damage.",
+        "tags": [
+          "Arcane"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Magician"
+      ]
+    },
+    {
+      "id": "skill:arcane-slash",
+      "key": "ArcaneSlash",
+      "name": "Arcane Slash",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 2,
+        "effect": "INT-based melee attack with knockback.",
+        "tags": [
+          "Arcane"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Spellblade"
+      ]
+    },
+    {
+      "id": "skill:armor-weave",
+      "key": "ArmorWeave",
+      "name": "Armor Weave",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 3,
+        "effect": "Increase CON by 15% for 2 turns.",
+        "tags": [
+          "Tailor"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Tailor"
+      ]
+    },
+    {
+      "id": "skill:aura-chant",
+      "key": "AuraChant",
+      "name": "Aura Chant",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 2,
+        "effect": "Project an aura granting +DEF.",
+        "tags": [
+          "Chant"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chanter"
+      ]
+    },
+    {
+      "id": "skill:backstab",
+      "key": "Backstab",
+      "name": "Backstab",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "Bonus damage when striking from behind.",
+        "tags": [
+          "Stealth",
+          "Critical"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Rogue"
+      ]
+    },
+    {
+      "id": "skill:banish",
+      "key": "Banish",
+      "name": "Banish",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Remove a target from the field for 1 turn.",
+        "tags": [
+          "Rift"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Riftwarden"
+      ]
+    },
+    {
+      "id": "skill:bargain",
+      "key": "Bargain",
+      "name": "Bargain",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Gain extra loot and discount on shop actions.",
+        "tags": [
+          "Trade"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Merchant"
+      ]
+    },
+    {
+      "id": "skill:battle-hymn",
+      "key": "BattleHymn",
+      "name": "Battle Hymn",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 4,
+        "effect": "Grant allies +1 AP for the next turn.",
+        "tags": [
+          "Song",
+          "Rally"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 4,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Bard"
+      ]
+    },
+    {
+      "id": "skill:battle-scan",
+      "key": "BattleScan",
+      "name": "Battle Scan",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Reveal target stats and resistances.",
+        "tags": [
+          "Scan"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Librarian"
+      ]
+    },
+    {
+      "id": "skill:bear-roar",
+      "key": "BearRoar",
+      "name": "Bear Roar",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Cone",
+        "cooldown": 3,
+        "effect": "Deal damage and taunt enemies in front.",
+        "tags": [
+          "Beast"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Folk Companion"
+      ]
+    },
+    {
+      "id": "skill:blessing",
+      "key": "Blessing",
+      "name": "Blessing",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Allies gain +10% to all stats for 1 turn.",
+        "tags": [
+          "Holy"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chaplain"
+      ]
+    },
+    {
+      "id": "skill:boarding-action",
+      "key": "BoardingAction",
+      "name": "Boarding Action",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex",
+        "cooldown": 3,
+        "effect": "Leap attack that disorients.",
+        "tags": [
+          "Pirate"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Privateer"
+      ]
+    },
+    {
+      "id": "skill:bridge",
+      "key": "Bridge",
+      "name": "Bridge",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex",
+        "cooldown": 3,
+        "effect": "Create a temporary bridge over hazards.",
+        "tags": [
+          "Construct"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Tinker"
+      ]
+    },
+    {
+      "id": "skill:broadside",
+      "key": "Broadside",
+      "name": "Broadside",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "Line 3 hex",
+        "cooldown": 3,
+        "effect": "STR damage with knockback.",
+        "tags": [
+          "AoE"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Pirate"
+      ]
+    },
+    {
+      "id": "skill:build-ladder",
+      "key": "BuildLadder",
+      "name": "Build Ladder",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent",
+        "cooldown": 2,
+        "effect": "Create climbable terrain.",
+        "tags": [
+          "Construct"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Tinker"
+      ]
+    },
+    {
+      "id": "skill:camouflage",
+      "key": "Camouflage",
+      "name": "Camouflage",
+      "metadata": {
+        "type": "Stealth",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Become hidden until an enemy is adjacent.",
+        "tags": [
+          "Stealth"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Rogue"
+      ]
+    },
+    {
+      "id": "skill:chant-rally",
+      "key": "ChantRally",
+      "name": "Chant Rally",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Boost morale and damage.",
+        "tags": [
+          "Chant"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Skaldblade"
+      ]
+    },
+    {
+      "id": "skill:charge",
+      "key": "Charge",
+      "name": "Charge",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "4 hex line",
+        "cooldown": 3,
+        "effect": "STR ×2 damage and knockback.",
+        "tags": [
+          "Cavalry"
+        ],
+        "rangeValue": 4
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 4,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Brigadier"
+      ]
+    },
+    {
+      "id": "skill:charm",
+      "key": "Charm",
+      "name": "Charm",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Force target to act on your behalf for 1 turn.",
+        "tags": [
+          "Hex"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Witch"
+      ]
+    },
+    {
+      "id": "skill:chi-strike",
+      "key": "ChiStrike",
+      "name": "Chi Strike",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "WIS damage and Stun the target.",
+        "tags": [
+          "Ki"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Monk"
+      ]
+    },
+    {
+      "id": "skill:cleansing-chorus",
+      "key": "CleansingChorus",
+      "name": "Cleansing Chorus",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Heal WIS ×1.2 HP and cleanse 1 debuff.",
+        "tags": [
+          "Song",
+          "Cleanse"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Bard"
+      ]
+    },
+    {
+      "id": "skill:command-authority",
+      "key": "CommandAuthority",
+      "name": "Command Authority",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 2,
+        "effect": "Allies gain +10% DEF and STR.",
+        "tags": [
+          "Leadership"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Commander"
+      ]
+    },
+    {
+      "id": "skill:command-beast",
+      "key": "CommandBeast",
+      "name": "Command Beast",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 1,
+        "effect": "Order a beast ally to act immediately.",
+        "tags": [
+          "Beast"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Beastmaster"
+      ]
+    },
+    {
+      "id": "skill:counter",
+      "key": "Counter",
+      "name": "Counter",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Prepare to counter the next melee hit.",
+        "tags": [
+          "Counter"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Fighter"
+      ]
+    },
+    {
+      "id": "skill:counterstrike",
+      "key": "Counterstrike",
+      "name": "Counterstrike",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Reflect 50% melee damage this turn.",
+        "tags": [
+          "Counter"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Monk"
+      ]
+    },
+    {
+      "id": "skill:dark-pact",
+      "key": "DarkPact",
+      "name": "Dark Pact",
+      "metadata": {
+        "type": "Special",
+        "ep": 1,
+        "ap": 2,
+        "range": "Self",
+        "cooldown": 4,
+        "effect": "Lose 5 HP to gain +2 INT for 2 turns.",
+        "tags": [
+          "Dark",
+          "Pact"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 4,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Warlock"
+      ]
+    },
+    {
+      "id": "skill:deploy-orders",
+      "key": "DeployOrders",
+      "name": "Deploy Orders",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Direct an ally to immediately reposition 2 hex.",
+        "tags": [
+          "Leadership"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Commander"
+      ]
+    },
+    {
+      "id": "skill:deploy-turret",
+      "key": "DeployTurret",
+      "name": "Deploy Turret",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex",
+        "cooldown": 4,
+        "effect": "Summon a turret that deals DEX damage.",
+        "tags": [
+          "Construct"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 4,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Engineer"
+      ]
+    },
+    {
+      "id": "skill:disarm",
+      "key": "Disarm",
+      "name": "Disarm",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 2,
+        "effect": "Remove target’s weapon for 1 turn.",
+        "tags": [
+          "Control"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Pirate"
+      ]
+    },
+    {
+      "id": "skill:discipline-stance",
+      "key": "DisciplineStance",
+      "name": "Discipline Stance",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 0,
+        "range": "Self",
+        "cooldown": 0,
+        "effect": "Toggle between +DEX or +STR.",
+        "tags": [
+          "Stance"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 0,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Samurai"
+      ]
+    },
+    {
+      "id": "skill:discordant-wave",
+      "key": "DiscordantWave",
+      "name": "Discordant Wave",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "INT damage and inflict Confuse.",
+        "tags": [
+          "Chaos"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Symphonist"
+      ]
+    },
+    {
+      "id": "skill:disguise",
+      "key": "Disguise",
+      "name": "Disguise",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Become disguised reducing enemy targeting.",
+        "tags": [
+          "Tailor"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Tailor"
+      ]
+    },
+    {
+      "id": "skill:dodge-dance",
+      "key": "DodgeDance",
+      "name": "Dodge Dance",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Gain +30% DEX and Dodge chance for 1 turn.",
+        "tags": [
+          "Dance"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Dancer"
+      ]
+    },
+    {
+      "id": "skill:echo-of-past",
+      "key": "EchoOfPast",
+      "name": "Echo of Past",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Repeat the last supportive action used.",
+        "tags": [
+          "Story"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chronicler"
+      ]
+    },
+    {
+      "id": "skill:elemental-blast",
+      "key": "ElementalBlast",
+      "name": "Elemental Blast",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "INT ×1.5 damage with a random element.",
+        "tags": [
+          "Elemental"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Magician"
+      ]
+    },
+    {
+      "id": "skill:elemental-guard",
+      "key": "ElementalGuard",
+      "name": "Elemental Guard",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Resist Fire, Ice, and Lightning.",
+        "tags": [
+          "Elemental"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Spellblade"
+      ]
+    },
+    {
+      "id": "skill:entangle",
+      "key": "Entangle",
+      "name": "Entangle",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Roots the target for 1 turn.",
+        "tags": [
+          "Nature",
+          "Root"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "root",
+      "implementedEffect": "Apply Root to one enemy for 1 turn.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Druid"
+      ]
+    },
+    {
+      "id": "skill:essence-burn",
+      "key": "EssenceBurn",
+      "name": "Essence Burn",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Reduce INT and FAE for 2 turns.",
+        "tags": [
+          "Alchemy"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Essentier"
+      ]
+    },
+    {
+      "id": "skill:explosive-glyph",
+      "key": "ExplosiveGlyph",
+      "name": "Explosive Glyph",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex",
+        "cooldown": 3,
+        "effect": "Place a glyph that explodes next round.",
+        "tags": [
+          "Rune"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Runesmith"
+      ]
+    },
+    {
+      "id": "skill:fade-step",
+      "key": "FadeStep",
+      "name": "Fade Step",
+      "metadata": {
+        "type": "Movement",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Teleport to a shadow tile.",
+        "tags": [
+          "Shadow"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "moveBlink",
+      "implementedEffect": "Choose a free hex within range; Root bypass currently permitted.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai",
+        "root-bypass-policy-review"
+      ],
+      "classes": [
+        "Reaper"
+      ]
+    },
+    {
+      "id": "skill:fate-bind",
+      "key": "FateBind",
+      "name": "Fate Bind",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Link target to share damage with caster.",
+        "tags": [
+          "Divination"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Oracle"
+      ]
+    },
+    {
+      "id": "skill:fear",
+      "key": "Fear",
+      "name": "Fear",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex AoE",
+        "cooldown": 3,
+        "effect": "Reduce CHA and inflict morale loss.",
+        "tags": [
+          "Fear"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Necromancer"
+      ]
+    },
+    {
+      "id": "skill:firebrand",
+      "key": "Firebrand",
+      "name": "Firebrand",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "Cone",
+        "cooldown": 3,
+        "effect": "Fire cone AoE igniting terrain.",
+        "tags": [
+          "Fire"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Torchbearer"
+      ]
+    },
+    {
+      "id": "skill:flag-orders",
+      "key": "FlagOrders",
+      "name": "Flag Orders",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex AoE",
+        "cooldown": 2,
+        "effect": "Allies follow orders gaining +SPD.",
+        "tags": [
+          "Signal"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Signalist"
+      ]
+    },
+    {
+      "id": "skill:flameblade",
+      "key": "Flameblade",
+      "name": "Flameblade",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "Imbue weapon with Fire for 2 turns.",
+        "tags": [
+          "Fire"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Spellblade"
+      ]
+    },
+    {
+      "id": "skill:flare",
+      "key": "Flare",
+      "name": "Flare",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "5 hex",
+        "cooldown": 2,
+        "effect": "Reveal a zone and remove stealth.",
+        "tags": [
+          "Signal"
+        ],
+        "rangeValue": 5
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 5,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Signalist"
+      ]
+    },
+    {
+      "id": "skill:formation-guard",
+      "key": "FormationGuard",
+      "name": "Formation Guard",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Allies",
+        "cooldown": 2,
+        "effect": "Grant +DEF to adjacent allies.",
+        "tags": [
+          "Defense"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Brigadier"
+      ]
+    },
+    {
+      "id": "skill:fortify",
+      "key": "Fortify",
+      "name": "Fortify",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Increase CON by 30% for 2 turns.",
+        "tags": [
+          "Defense"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Warden"
+      ]
+    },
+    {
+      "id": "skill:gadget-deploy",
+      "key": "GadgetDeploy",
+      "name": "Gadget Deploy",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex",
+        "cooldown": 3,
+        "effect": "Deploy a gadget with random helpful effect.",
+        "tags": [
+          "Tech"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Artificer"
+      ]
+    },
+    {
+      "id": "skill:greed-is-good",
+      "key": "GreedIsGood",
+      "name": "Greed is Good",
+      "metadata": {
+        "type": "Support",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Convert 5 HP into +2 AP this turn.",
+        "tags": [
+          "Trade"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Merchant"
+      ]
+    },
+    {
+      "id": "skill:harmony-strike",
+      "key": "HarmonyStrike",
+      "name": "Harmony Strike",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "STR + CHA damage with bonus if ally nearby.",
+        "tags": [
+          "Harmony"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Symphonist"
+      ]
+    },
+    {
+      "id": "skill:harvest-soul",
+      "key": "HarvestSoul",
+      "name": "Harvest Soul",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "Melee",
+        "cooldown": 3,
+        "effect": "STR ×1.5 damage and heal equal to damage dealt.",
+        "tags": [
+          "Dark"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackLifeSteal",
+      "implementedEffect": "Normal damage and healing equal to half rolled damage, rounded up (before shield absorption).",
+      "actualCooldown": 3,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "heals-from-rolled-not-actual-damage"
+      ],
+      "classes": [
+        "Reaper"
+      ]
+    },
+    {
+      "id": "skill:heal",
+      "key": "Heal",
+      "name": "Heal",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Restore WIS ×2 HP.",
+        "tags": [
+          "Holy"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "builtInHeal",
+      "implementedEffect": "Restore up to 16 HP to one ally; range 3 and cooldown 2.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "range-mismatch"
+      ],
+      "classes": [
+        "Cleric"
+      ]
+    },
+    {
+      "id": "skill:herbal-remedy",
+      "key": "HerbalRemedy",
+      "name": "Herbal Remedy",
+      "metadata": {
+        "type": "Healing",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Heal WIS ×1.5 HP over 2 turns.",
+        "tags": [
+          "Herbal"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Herbalist"
+      ]
+    },
+    {
+      "id": "skill:hex",
+      "key": "Hex",
+      "name": "Hex",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Reduces STR and DEX by 2 for 2 turns.",
+        "tags": [
+          "Curse"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Warlock",
+        "Witch"
+      ]
+    },
+    {
+      "id": "skill:hex-prolong",
+      "key": "HexProlong",
+      "name": "Hex Prolong",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Extend duration of debuffs on target.",
+        "tags": [
+          "Fate"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Soothsayer"
+      ]
+    },
+    {
+      "id": "skill:iaido-strike",
+      "key": "IaidoStrike",
+      "name": "Iaido Strike",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "Melee",
+        "cooldown": 2,
+        "effect": "High damage opening strike.",
+        "tags": [
+          "Duel"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Samurai"
+      ]
+    },
+    {
+      "id": "skill:ignite",
+      "key": "Ignite",
+      "name": "Ignite",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex",
+        "cooldown": 2,
+        "effect": "Fire damage and apply Burn.",
+        "tags": [
+          "Fire"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Torchbearer"
+      ]
+    },
+    {
+      "id": "skill:illusion",
+      "key": "Illusion",
+      "name": "Illusion",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Create a decoy that draws enemy attacks.",
+        "tags": [
+          "Hex"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Witch"
+      ]
+    },
+    {
+      "id": "skill:illusion-stitch",
+      "key": "IllusionStitch",
+      "name": "Illusion Stitch",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Grant ally a disguise increasing DEF.",
+        "tags": [
+          "Tailor"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Tailor"
+      ]
+    },
+    {
+      "id": "skill:improvised-weapon",
+      "key": "ImprovisedWeapon",
+      "name": "Improvised Weapon",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 0,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "Deal STR damage with found objects.",
+        "tags": [
+          "Salvage"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Scrapper"
+      ]
+    },
+    {
+      "id": "skill:influence-morale",
+      "key": "InfluenceMorale",
+      "name": "Influence Morale",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Raise ally morale and lower enemy morale.",
+        "tags": [
+          "Diplomacy"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Diplomat"
+      ]
+    },
+    {
+      "id": "skill:inspire-courage",
+      "key": "InspireCourage",
+      "name": "Inspire Courage",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Allies gain morale and immunity to fear.",
+        "tags": [
+          "Holy"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chaplain"
+      ]
+    },
+    {
+      "id": "skill:inspiring-ballad",
+      "key": "InspiringBallad",
+      "name": "Inspiring Ballad",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Allies gain +15% damage for 2 turns.",
+        "tags": [
+          "Song",
+          "Morale"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Bard"
+      ]
+    },
+    {
+      "id": "skill:intercept",
+      "key": "Intercept",
+      "name": "Intercept",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex",
+        "cooldown": 2,
+        "effect": "Take damage for an ally.",
+        "tags": [
+          "Guard"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Shadowguard"
+      ]
+    },
+    {
+      "id": "skill:item-transfer",
+      "key": "ItemTransfer",
+      "name": "Item Transfer",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 0,
+        "effect": "Give an item and grant +1 AP.",
+        "tags": [
+          "Logistics"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Courier"
+      ]
+    },
+    {
+      "id": "skill:knowledge-recall",
+      "key": "KnowledgeRecall",
+      "name": "Knowledge Recall",
+      "metadata": {
+        "type": "Support",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Gain +2 INT for the next skill used.",
+        "tags": [
+          "Archive"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Archivist"
+      ]
+    },
+    {
+      "id": "skill:kunai-throw",
+      "key": "KunaiThrow",
+      "name": "Kunai Throw",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 0,
+        "effect": "DEX damage with Bleed on crit.",
+        "tags": [
+          "Ranged"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Ninja"
+      ]
+    },
+    {
+      "id": "skill:life-leech",
+      "key": "LifeLeech",
+      "name": "Life Leech",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex",
+        "cooldown": 2,
+        "effect": "Deals INT damage and heals half dealt.",
+        "tags": [
+          "Dark",
+          "Sustain"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackLifeSteal",
+      "implementedEffect": "Normal damage and healing equal to half rolled damage, rounded up (before shield absorption).",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "heals-from-rolled-not-actual-damage"
+      ],
+      "classes": [
+        "Warlock"
+      ]
+    },
+    {
+      "id": "skill:lore-archive",
+      "key": "LoreArchive",
+      "name": "Lore Archive",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 0,
+        "effect": "Store knowledge to gain +INT next analysis.",
+        "tags": [
+          "Archive"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 0,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Librarian"
+      ]
+    },
+    {
+      "id": "skill:market-manipulation",
+      "key": "MarketManipulation",
+      "name": "Market Manipulation",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Alter prices and morale of nearby foes.",
+        "tags": [
+          "Trade"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Merchant"
+      ]
+    },
+    {
+      "id": "skill:messenger",
+      "key": "Messenger",
+      "name": "Messenger",
+      "metadata": {
+        "type": "Movement",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Gain +2 MOV for the round.",
+        "tags": [
+          "Logistics"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Courier"
+      ]
+    },
+    {
+      "id": "skill:mirrorstep",
+      "key": "Mirrorstep",
+      "name": "Mirrorstep",
+      "metadata": {
+        "type": "Movement",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 1,
+        "effect": "Blink to an empty tile and gain Evasion.",
+        "tags": [
+          "Dance"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 3,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Dancer"
+      ]
+    },
+    {
+      "id": "skill:momentum-slash",
+      "key": "MomentumSlash",
+      "name": "Momentum Slash",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex line",
+        "cooldown": 3,
+        "effect": "Damage scales with attacks this round.",
+        "tags": [
+          "Combo"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Skaldblade"
+      ]
+    },
+    {
+      "id": "skill:morale-breaker",
+      "key": "MoraleBreaker",
+      "name": "Morale Breaker",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Lower CHA and morale of enemies.",
+        "tags": [
+          "Morale"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Privateer"
+      ]
+    },
+    {
+      "id": "skill:naval-tactics",
+      "key": "NavalTactics",
+      "name": "Naval Tactics",
+      "metadata": {
+        "type": "Passive",
+        "ep": 0,
+        "ap": 0,
+        "range": "Self",
+        "cooldown": 0,
+        "effect": "Ignore water movement penalties.",
+        "tags": [
+          "Movement"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 0,
+      "actualRange": 0,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Privateer"
+      ]
+    },
+    {
+      "id": "skill:net-toss",
+      "key": "NetToss",
+      "name": "Net Toss",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Immobilize target for 1 turn.",
+        "tags": [
+          "Trap"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "root",
+      "implementedEffect": "Apply Root to one enemy for 1 turn.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Trapper"
+      ]
+    },
+    {
+      "id": "skill:nurture",
+      "key": "Nurture",
+      "name": "Nurture",
+      "metadata": {
+        "type": "Healing",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Regenerate WIS ×1 HP for 3 turns.",
+        "tags": [
+          "Care"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Caretaker"
+      ]
+    },
+    {
+      "id": "skill:omen",
+      "key": "Omen",
+      "name": "Omen",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Inflict Doom causing extra damage next hit.",
+        "tags": [
+          "Fate"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Soothsayer"
+      ]
+    },
+    {
+      "id": "skill:overclock",
+      "key": "Overclock",
+      "name": "Overclock",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Increase AP by 1 but take 5 damage.",
+        "tags": [
+          "Tech"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Artificer"
+      ]
+    },
+    {
+      "id": "skill:owl-sight",
+      "key": "OwlSight",
+      "name": "Owl Sight",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Gain night vision and reveal hidden units.",
+        "tags": [
+          "Beast"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Folk Companion"
+      ]
+    },
+    {
+      "id": "skill:palm-of-flame",
+      "key": "PalmOfFlame",
+      "name": "Palm of Flame",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "Cone",
+        "cooldown": 3,
+        "effect": "Fire cone damage and ignite terrain.",
+        "tags": [
+          "Fire"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Monk"
+      ]
+    },
+    {
+      "id": "skill:parley",
+      "key": "Parley",
+      "name": "Parley",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Attempt to pacify enemies, lowering CHA attacks.",
+        "tags": [
+          "Diplomacy"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Diplomat"
+      ]
+    },
+    {
+      "id": "skill:parry",
+      "key": "Parry",
+      "name": "Parry",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 1,
+        "effect": "Negates the next melee hit and counters for half damage.",
+        "tags": [
+          "Counter"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 1,
+      "actualRange": 1,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Knight"
+      ]
+    },
+    {
+      "id": "skill:parry-riposte",
+      "key": "ParryRiposte",
+      "name": "Parry-Riposte",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 1,
+        "effect": "Block an attack and strike back immediately.",
+        "tags": [
+          "Duel"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 1,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    {
+      "id": "skill:passive-blessing",
+      "key": "PassiveBlessing",
+      "name": "Passive Blessing",
+      "metadata": {
+        "type": "Support",
+        "ep": 0,
+        "ap": 0,
+        "range": "Self Aura",
+        "cooldown": 0,
+        "effect": "Allies adjacent gain +5% all resistances.",
+        "tags": [
+          "Chant"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 0,
+      "actualRange": 0,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chanter"
+      ]
+    },
+    {
+      "id": "skill:pathfinder",
+      "key": "Pathfinder",
+      "name": "Pathfinder",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Ignore terrain penalties for 2 turns.",
+        "tags": [
+          "Survey"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Cartographer",
+        "Navigator"
+      ]
+    },
+    {
+      "id": "skill:pinning-shot",
+      "key": "PinningShot",
+      "name": "Pinning Shot",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "4 hex",
+        "cooldown": 2,
+        "effect": "DEX damage and reduces MOV by 2.",
+        "tags": [
+          "Control"
+        ],
+        "rangeValue": 4
+      },
+      "behavior": "attackRangedRoot",
+      "implementedEffect": "Single-target normal damage plus Root if the target survives.",
+      "actualCooldown": 2,
+      "actualRange": 4,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Archer"
+      ]
+    },
+    {
+      "id": "skill:pitfall",
+      "key": "Pitfall",
+      "name": "Pitfall",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 2,
+        "range": "1 hex",
+        "cooldown": 3,
+        "effect": "Create a pit causing damage and root on trigger.",
+        "tags": [
+          "Trap"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "root",
+      "implementedEffect": "Apply Root to one enemy for 1 turn.",
+      "actualCooldown": 3,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Trapper"
+      ]
+    },
+    {
+      "id": "skill:poison-bomb",
+      "key": "PoisonBomb",
+      "name": "Poison Bomb",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Deal damage and apply Poison for 2 turns.",
+        "tags": [
+          "Poison"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Herbalist"
+      ]
+    },
+    {
+      "id": "skill:poisoned-dagger",
+      "key": "PoisonedDagger",
+      "name": "Poisoned Dagger",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 2,
+        "effect": "STR damage and apply Poison for 3 turns.",
+        "tags": [
+          "Poison"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMeleeBleed",
+      "implementedEffect": "Single-target normal damage plus Bleed if the target survives.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Rogue"
+      ]
+    },
+    {
+      "id": "skill:power-strike",
+      "key": "PowerStrike",
+      "name": "Power Strike",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "STR ×1.5 damage with a chance to stagger.",
+        "tags": [
+          "Physical"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "builtInPowerStrike",
+      "implementedEffect": "1.5 × effective ATK, rounded up, through normal damage formula; cooldown 1; no stagger.",
+      "actualCooldown": 1,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "cooldown-mismatch"
+      ],
+      "classes": [
+        "Fighter"
+      ]
+    },
+    {
+      "id": "skill:prophecy",
+      "key": "Prophecy",
+      "name": "Prophecy",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Ally gains +20% crit chance for 2 turns.",
+        "tags": [
+          "Divination"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Oracle"
+      ]
+    },
+    {
+      "id": "skill:quick-tool",
+      "key": "QuickTool",
+      "name": "Quick Tool",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Gain +1 AP when interacting with objects.",
+        "tags": [
+          "Construct"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Tinker"
+      ]
+    },
+    {
+      "id": "skill:quickdraw",
+      "key": "Quickdraw",
+      "name": "Quickdraw",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 0,
+        "range": "Self",
+        "cooldown": 0,
+        "effect": "Always acts first in the round.",
+        "tags": [
+          "Speed"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "quickdraw",
+      "implementedEffect": "Apply temporary Quickdraw; current end-turn cleanup may remove it before initiative changes.",
+      "actualCooldown": 0,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "not-selected-by-current-ai",
+        "status-expires-before-next-turn-review"
+      ],
+      "classes": [
+        "Gunslinger"
+      ]
+    },
+    {
+      "id": "skill:raise-skeleton",
+      "key": "RaiseSkeleton",
+      "name": "Raise Skeleton",
+      "metadata": {
+        "type": "Summon",
+        "ep": 1,
+        "ap": 2,
+        "range": "Adjacent",
+        "cooldown": 5,
+        "effect": "Summon an undead minion.",
+        "tags": [
+          "Necro"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 5,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Necromancer"
+      ]
+    },
+    {
+      "id": "skill:rally-or-rum",
+      "key": "RallyOrRum",
+      "name": "Rally or Rum",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Raise morale and cure Fear.",
+        "tags": [
+          "Morale"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Pirate"
+      ]
+    },
+    {
+      "id": "skill:rallying-cry",
+      "key": "RallyingCry",
+      "name": "Rallying Cry",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex AoE",
+        "cooldown": 4,
+        "effect": "Allies gain +1 AP and morale.",
+        "tags": [
+          "Leadership"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 4,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Commander"
+      ]
+    },
+    {
+      "id": "skill:record-action",
+      "key": "RecordAction",
+      "name": "Record Action",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Copy an ally action for later reuse.",
+        "tags": [
+          "Archive"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Archivist"
+      ]
+    },
+    {
+      "id": "skill:record-heroics",
+      "key": "RecordHeroics",
+      "name": "Record Heroics",
+      "metadata": {
+        "type": "Support",
+        "ep": 0,
+        "ap": 1,
+        "range": "2 hex",
+        "cooldown": 2,
+        "effect": "Grant ally +10% damage when recounted.",
+        "tags": [
+          "Story"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chronicler"
+      ]
+    },
+    {
+      "id": "skill:redirect-curse",
+      "key": "RedirectCurse",
+      "name": "Redirect Curse",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Move a debuff from ally to enemy.",
+        "tags": [
+          "Fate"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Soothsayer"
+      ]
+    },
+    {
+      "id": "skill:repair",
+      "key": "Repair",
+      "name": "Repair",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Restore 15 HP to mechanical allies or 10 HP otherwise.",
+        "tags": [
+          "Tech"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Artificer"
+      ]
+    },
+    {
+      "id": "skill:resolve",
+      "key": "Resolve",
+      "name": "Resolve",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Immune to fear and charm.",
+        "tags": [
+          "Spirit"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Samurai"
+      ]
+    },
+    {
+      "id": "skill:resonance",
+      "key": "Resonance",
+      "name": "Resonance",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Grant +10% damage for 1 turn.",
+        "tags": [
+          "Song"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Symphonist"
+      ]
+    },
+    {
+      "id": "skill:restorative-wind",
+      "key": "RestorativeWind",
+      "name": "Restorative Wind",
+      "metadata": {
+        "type": "Healing",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Heal WIS ×1.2 HP and cure Fatigue.",
+        "tags": [
+          "Wind"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Druid"
+      ]
+    },
+    {
+      "id": "skill:resupply",
+      "key": "Resupply",
+      "name": "Resupply",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex AoE",
+        "cooldown": 4,
+        "effect": "Restore 1 EP to allies in range.",
+        "tags": [
+          "Logistics"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 4,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Quartermaster"
+      ]
+    },
+    {
+      "id": "skill:reveal-map",
+      "key": "RevealMap",
+      "name": "Reveal Map",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "Global",
+        "cooldown": 4,
+        "effect": "Uncover hidden tiles and enemies on the map.",
+        "tags": [
+          "Survey"
+        ]
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 4,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Cartographer"
+      ]
+    },
+    {
+      "id": "skill:reveal-shadows",
+      "key": "RevealShadows",
+      "name": "Reveal Shadows",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 0,
+        "range": "3 hex AoE",
+        "cooldown": 0,
+        "effect": "Reveal hidden units.",
+        "tags": [
+          "Reveal"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 0,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Torchbearer"
+      ]
+    },
+    {
+      "id": "skill:reveal-weakness",
+      "key": "RevealWeakness",
+      "name": "Reveal Weakness",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Reduce target DEF by 20% for 2 turns.",
+        "tags": [
+          "Scan"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Librarian"
+      ]
+    },
+    {
+      "id": "skill:reveal-zone",
+      "key": "RevealZone",
+      "name": "Reveal Zone",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex AoE",
+        "cooldown": 3,
+        "effect": "Highlight hidden traps and foes.",
+        "tags": [
+          "Signal"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Signalist"
+      ]
+    },
+    {
+      "id": "skill:revive",
+      "key": "Revive",
+      "name": "Revive",
+      "metadata": {
+        "type": "Healing",
+        "ep": 1,
+        "ap": 2,
+        "range": "Adjacent Ally",
+        "cooldown": 4,
+        "effect": "Revive a downed ally at 30% HP.",
+        "tags": [
+          "Care"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 4,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Caretaker"
+      ]
+    },
+    {
+      "id": "skill:ricochet",
+      "key": "Ricochet",
+      "name": "Ricochet",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "Line 3 hex",
+        "cooldown": 2,
+        "effect": "Hit up to three enemies in a line.",
+        "tags": [
+          "Ranged"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Gunslinger"
+      ]
+    },
+    {
+      "id": "skill:rune-ward",
+      "key": "RuneWard",
+      "name": "Rune Ward",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Grant +30% resistance to elemental damage.",
+        "tags": [
+          "Rune"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Runesmith"
+      ]
+    },
+    {
+      "id": "skill:runic-enhancement",
+      "key": "RunicEnhancement",
+      "name": "Runic Enhancement",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 3,
+        "effect": "Imbue ally weapon for +20% damage.",
+        "tags": [
+          "Rune"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Runesmith"
+      ]
+    },
+    {
+      "id": "skill:sacred-ward",
+      "key": "SacredWard",
+      "name": "Sacred Ward",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Grant +25% RES for 2 turns.",
+        "tags": [
+          "Holy"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chaplain"
+      ]
+    },
+    {
+      "id": "skill:salvage-armor",
+      "key": "SalvageArmor",
+      "name": "Salvage Armor",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Gain +20% DEF for 2 turns.",
+        "tags": [
+          "Salvage"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Scrapper"
+      ]
+    },
+    {
+      "id": "skill:salvage-duty",
+      "key": "SalvageDuty",
+      "name": "Salvage Duty",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 0,
+        "effect": "Collect salvage for extra loot.",
+        "tags": [
+          "Resource"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 0,
+      "actualRange": 0,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Engineer"
+      ]
+    },
+    {
+      "id": "skill:scavenge",
+      "key": "Scavenge",
+      "name": "Scavenge",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Recover materials granting +1 EP next turn.",
+        "tags": [
+          "Salvage"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Scrapper"
+      ]
+    },
+    {
+      "id": "skill:scrap-bomb",
+      "key": "ScrapBomb",
+      "name": "Scrap Bomb",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "AoE blast leaving a Salvage tile.",
+        "tags": [
+          "Alchemy"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Essentier"
+      ]
+    },
+    {
+      "id": "skill:sea-legs",
+      "key": "SeaLegs",
+      "name": "Sea Legs",
+      "metadata": {
+        "type": "Support",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Ignore water hazards and gain stability.",
+        "tags": [
+          "Navigation"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Navigator"
+      ]
+    },
+    {
+      "id": "skill:shadow-strike",
+      "key": "ShadowStrike",
+      "name": "Shadow Strike",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "DEX + DREAM damage.",
+        "tags": [
+          "Shadow"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Reaper"
+      ]
+    },
+    {
+      "id": "skill:shadowstep",
+      "key": "Shadowstep",
+      "name": "Shadowstep",
+      "metadata": {
+        "type": "Movement",
+        "ep": 1,
+        "ap": 1,
+        "range": "4 hex",
+        "cooldown": 2,
+        "effect": "Teleport behind enemy and make a free strike.",
+        "tags": [
+          "Shadow"
+        ],
+        "rangeValue": 4
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 4,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Ninja"
+      ]
+    },
+    {
+      "id": "skill:shapeshift",
+      "key": "Shapeshift",
+      "name": "Shapeshift",
+      "metadata": {
+        "type": "Special",
+        "ep": 1,
+        "ap": 2,
+        "range": "Self",
+        "cooldown": 5,
+        "effect": "Transform into wolf (+DEX) or bear (+STR).",
+        "tags": [
+          "Nature"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 5,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Druid"
+      ]
+    },
+    {
+      "id": "skill:shield-slam",
+      "key": "ShieldSlam",
+      "name": "Shield Slam",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 2,
+        "effect": "STR damage and Stagger the target.",
+        "tags": [
+          "Stun"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Warden"
+      ]
+    },
+    {
+      "id": "skill:shield-wall",
+      "key": "ShieldWall",
+      "name": "Shield Wall",
+      "metadata": {
+        "type": "Defensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self + Adjacent",
+        "cooldown": 3,
+        "effect": "+50% CON and prevents knockback.",
+        "tags": [
+          "Defense"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 3,
+      "actualRange": 1,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Knight"
+      ]
+    },
+    {
+      "id": "skill:shift-turn-order",
+      "key": "ShiftTurnOrder",
+      "name": "Shift Turn Order",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex",
+        "cooldown": 3,
+        "effect": "Swap two allies in the initiative order.",
+        "tags": [
+          "Archive"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Archivist"
+      ]
+    },
+    {
+      "id": "skill:showboat",
+      "key": "Showboat",
+      "name": "Showboat",
+      "metadata": {
+        "type": "Support",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Boost morale and lower nearby enemy morale.",
+        "tags": [
+          "Performance"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Swashbuckler"
+      ]
+    },
+    {
+      "id": "skill:silent-guard",
+      "key": "SilentGuard",
+      "name": "Silent Guard",
+      "metadata": {
+        "type": "Stealth",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Become hidden and gain DEF.",
+        "tags": [
+          "Stealth"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Shadowguard"
+      ]
+    },
+    {
+      "id": "skill:sky-mark",
+      "key": "SkyMark",
+      "name": "Sky Mark",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "5 hex",
+        "cooldown": 2,
+        "effect": "Mark a target granting bonus ranged damage.",
+        "tags": [
+          "Navigation"
+        ],
+        "rangeValue": 5
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 5,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Navigator"
+      ]
+    },
+    {
+      "id": "skill:slipstream-step",
+      "key": "SlipstreamStep",
+      "name": "Slipstream Step",
+      "metadata": {
+        "type": "Movement",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 1,
+        "effect": "Move ignoring zones of control.",
+        "tags": [
+          "Mobility"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "moveSlipstream",
+      "implementedEffect": "Choose a free hex within skill range or MOV; cannot use while rooted.",
+      "actualCooldown": 1,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Scout"
+      ]
+    },
+    {
+      "id": "skill:smoke-vanish",
+      "key": "SmokeVanish",
+      "name": "Smoke Vanish",
+      "metadata": {
+        "type": "Stealth",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Hidden until next attack.",
+        "tags": [
+          "Stealth"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Ninja"
+      ]
+    },
+    {
+      "id": "skill:snare",
+      "key": "Snare",
+      "name": "Snare",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Root a target for 1 turn.",
+        "tags": [
+          "Trap"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "root",
+      "implementedEffect": "Apply Root to one enemy for 1 turn.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Trapper"
+      ]
+    },
+    {
+      "id": "skill:snipe",
+      "key": "Snipe",
+      "name": "Snipe",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "6 hex",
+        "cooldown": 2,
+        "effect": "Ranged attack that ignores 50% DEF.",
+        "tags": [
+          "Ranged"
+        ],
+        "rangeValue": 6
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 6,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Archer"
+      ]
+    },
+    {
+      "id": "skill:soul-drain",
+      "key": "SoulDrain",
+      "name": "Soul Drain",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex",
+        "cooldown": 2,
+        "effect": "INT damage and reduce WIS.",
+        "tags": [
+          "Dark"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackLifeSteal",
+      "implementedEffect": "Normal damage and healing equal to half rolled damage, rounded up (before shield absorption).",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "heals-from-rolled-not-actual-damage"
+      ],
+      "classes": [
+        "Necromancer"
+      ]
+    },
+    {
+      "id": "skill:spirit-bind",
+      "key": "SpiritBind",
+      "name": "Spirit Bind",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 3,
+        "effect": "Target loses 1 EP for 1 turn.",
+        "tags": [
+          "Spirit"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackLifeSteal",
+      "implementedEffect": "Normal damage and healing equal to half rolled damage, rounded up (before shield absorption).",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "heals-from-rolled-not-actual-damage"
+      ],
+      "classes": [
+        "Shaman"
+      ]
+    },
+    {
+      "id": "skill:stabilize",
+      "key": "Stabilize",
+      "name": "Stabilize",
+      "metadata": {
+        "type": "Healing",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 1,
+        "effect": "Prevent target from dropping below 1 HP this turn.",
+        "tags": [
+          "Care"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 1,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Caretaker"
+      ]
+    },
+    {
+      "id": "skill:stamina-boost",
+      "key": "StaminaBoost",
+      "name": "Stamina Boost",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Target gains +1 AP this round.",
+        "tags": [
+          "Logistics"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Quartermaster"
+      ]
+    },
+    {
+      "id": "skill:stormsong",
+      "key": "Stormsong",
+      "name": "Stormsong",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex AoE",
+        "cooldown": 3,
+        "effect": "Lightning damage and inflict Shock.",
+        "tags": [
+          "Storm"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Shaman"
+      ]
+    },
+    {
+      "id": "skill:summon-beast",
+      "key": "SummonBeast",
+      "name": "Summon Beast",
+      "metadata": {
+        "type": "Summon",
+        "ep": 1,
+        "ap": 2,
+        "range": "Adjacent",
+        "cooldown": 4,
+        "effect": "Call a companion beast to fight for you.",
+        "tags": [
+          "Beast"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 4,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Beastmaster"
+      ]
+    },
+    {
+      "id": "skill:supply-drop",
+      "key": "SupplyDrop",
+      "name": "Supply Drop",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "4 hex",
+        "cooldown": 3,
+        "effect": "Throw supplies that restore 10 HP and 1 EP.",
+        "tags": [
+          "Logistics"
+        ],
+        "rangeValue": 4
+      },
+      "behavior": "heal",
+      "implementedEffect": "Restore up to 18 HP to one ally.",
+      "actualCooldown": 3,
+      "actualRange": 4,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Quartermaster"
+      ]
+    },
+    {
+      "id": "skill:sustained-hymn",
+      "key": "SustainedHymn",
+      "name": "Sustained Hymn",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "Self",
+        "cooldown": 3,
+        "effect": "Maintain a hymn restoring 1 EP to allies nearby.",
+        "tags": [
+          "Chant"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 3,
+      "actualRange": 0,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chanter"
+      ]
+    },
+    {
+      "id": "skill:swap-places",
+      "key": "SwapPlaces",
+      "name": "Swap Places",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex",
+        "cooldown": 2,
+        "effect": "Swap position with an ally.",
+        "tags": [
+          "Position"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "swap",
+      "implementedEffect": "Exchange positions with one ally; self-target can be a no-op.",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai",
+        "self-target-no-op-review"
+      ],
+      "classes": [
+        "Shadowguard"
+      ]
+    },
+    {
+      "id": "skill:swap-positions",
+      "key": "SwapPositions",
+      "name": "Swap Positions",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "3 hex",
+        "cooldown": 2,
+        "effect": "Swap positions of two allies.",
+        "tags": [
+          "Logistics"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "swap",
+      "implementedEffect": "Exchange positions with one ally; self-target can be a no-op.",
+      "actualCooldown": 2,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai",
+        "self-target-no-op-review"
+      ],
+      "classes": [
+        "Courier"
+      ]
+    },
+    {
+      "id": "skill:tactical-rally",
+      "key": "TacticalRally",
+      "name": "Tactical Rally",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 4,
+        "effect": "Allies gain +1 AP this turn.",
+        "tags": [
+          "Command"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 4,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Brigadier"
+      ]
+    },
+    {
+      "id": "skill:tale-boost",
+      "key": "TaleBoost",
+      "name": "Tale Boost",
+      "metadata": {
+        "type": "Support",
+        "ep": 0,
+        "ap": 1,
+        "range": "2 hex",
+        "cooldown": 2,
+        "effect": "Allies gain +CHA for morale checks.",
+        "tags": [
+          "Story"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Chronicler"
+      ]
+    },
+    {
+      "id": "skill:taunt",
+      "key": "Taunt",
+      "name": "Taunt",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 2,
+        "effect": "Enemies in range must target the user.",
+        "tags": [
+          "Morale",
+          "Control"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Knight",
+        "Swashbuckler"
+      ]
+    },
+    {
+      "id": "skill:teleport-rift",
+      "key": "TeleportRift",
+      "name": "Teleport Rift",
+      "metadata": {
+        "type": "Movement",
+        "ep": 1,
+        "ap": 2,
+        "range": "5 hex",
+        "cooldown": 3,
+        "effect": "Teleport an ally or self.",
+        "tags": [
+          "Rift"
+        ],
+        "rangeValue": 5
+      },
+      "behavior": "teleportAlly",
+      "implementedEffect": "Move an ally or self to a free hex within caster range.",
+      "actualCooldown": 3,
+      "actualRange": 5,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Riftwarden"
+      ]
+    },
+    {
+      "id": "skill:tempo-strike",
+      "key": "TempoStrike",
+      "name": "Tempo Strike",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "Melee",
+        "cooldown": 0,
+        "effect": "STR damage with bonus if Bard/Dancer nearby.",
+        "tags": [
+          "Rhythm"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "attackMelee",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Skaldblade"
+      ]
+    },
+    {
+      "id": "skill:totem-call",
+      "key": "TotemCall",
+      "name": "Totem Call",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex",
+        "cooldown": 5,
+        "effect": "Summon a Spirit Totem that projects an aura.",
+        "tags": [
+          "Spirit"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyInspire",
+      "implementedEffect": "Inspire on one ally: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 5,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Shaman"
+      ]
+    },
+    {
+      "id": "skill:trap",
+      "key": "Trap",
+      "name": "Trap",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "1 hex",
+        "cooldown": 3,
+        "effect": "Place a snare that roots and damages enemies.",
+        "tags": [
+          "Trap"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "root",
+      "implementedEffect": "Apply Root to one enemy for 1 turn.",
+      "actualCooldown": 3,
+      "actualRange": 1,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Engineer"
+      ]
+    },
+    {
+      "id": "skill:trap-sense",
+      "key": "TrapSense",
+      "name": "Trap Sense",
+      "metadata": {
+        "type": "Passive",
+        "ep": 0,
+        "ap": 0,
+        "range": "2 hex",
+        "cooldown": 0,
+        "effect": "Reveals traps within range.",
+        "tags": [
+          "Detection"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 0,
+      "actualRange": 2,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Scout"
+      ]
+    },
+    {
+      "id": "skill:trick-shot",
+      "key": "TrickShot",
+      "name": "Trick Shot",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 1,
+        "range": "4 hex",
+        "cooldown": 0,
+        "effect": "Ricochet to a second target.",
+        "tags": [
+          "Ranged"
+        ],
+        "rangeValue": 4
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 0,
+      "actualRange": 4,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Gunslinger"
+      ]
+    },
+    {
+      "id": "skill:trickster-fox",
+      "key": "TricksterFox",
+      "name": "Trickster Fox",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "Gain +DEX and create a decoy trail.",
+        "tags": [
+          "Beast"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced"
+      ],
+      "classes": [
+        "Folk Companion"
+      ]
+    },
+    {
+      "id": "skill:truce",
+      "key": "Truce",
+      "name": "Truce",
+      "metadata": {
+        "type": "Control",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex",
+        "cooldown": 4,
+        "effect": "Target enemy cannot attack this round.",
+        "tags": [
+          "Diplomacy"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 4,
+      "actualRange": 3,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Diplomat"
+      ]
+    },
+    {
+      "id": "skill:turn-undead",
+      "key": "TurnUndead",
+      "name": "Turn Undead",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "3 hex AoE",
+        "cooldown": 3,
+        "effect": "WIS ×1.5 damage to Undead.",
+        "tags": [
+          "Holy",
+          "Anti-Undead"
+        ],
+        "rangeValue": 3
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 3,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Cleric"
+      ]
+    },
+    {
+      "id": "skill:veil-sight",
+      "key": "VeilSight",
+      "name": "Veil Sight",
+      "metadata": {
+        "type": "Utility",
+        "ep": 1,
+        "ap": 1,
+        "range": "Self",
+        "cooldown": 2,
+        "effect": "See invisible units and traps for 2 turns.",
+        "tags": [
+          "Divination"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Oracle"
+      ]
+    },
+    {
+      "id": "skill:volley",
+      "key": "Volley",
+      "name": "Volley",
+      "metadata": {
+        "type": "Offensive",
+        "ep": 1,
+        "ap": 2,
+        "range": "Line 5 hex",
+        "cooldown": 3,
+        "effect": "Line AoE hitting at least 3 targets.",
+        "tags": [
+          "Ranged",
+          "AoE"
+        ],
+        "rangeValue": 5
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 5,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Archer"
+      ]
+    },
+    {
+      "id": "skill:ward",
+      "key": "Ward",
+      "name": "Ward",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 1,
+        "range": "Adjacent Ally",
+        "cooldown": 2,
+        "effect": "Grants +20% RES.",
+        "tags": [
+          "Protection"
+        ],
+        "rangeValue": 1
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 2,
+      "actualRange": 1,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Magician"
+      ]
+    },
+    {
+      "id": "skill:ward-chant",
+      "key": "WardChant",
+      "name": "Ward Chant",
+      "metadata": {
+        "type": "Support",
+        "ep": 1,
+        "ap": 2,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Allies immune to debuffs for 1 turn.",
+        "tags": [
+          "Holy",
+          "Chant"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffAllyGuard",
+      "implementedEffect": "Guard on one ally; +50% base DEF (rounded up).",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "ally",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Cleric"
+      ]
+    },
+    {
+      "id": "skill:weapon-stance",
+      "key": "WeaponStance",
+      "name": "Weapon Stance",
+      "metadata": {
+        "type": "Utility",
+        "ep": 0,
+        "ap": 0,
+        "range": "Self",
+        "cooldown": 0,
+        "effect": "Toggle between +STR or +DEF stance.",
+        "tags": [
+          "Stance"
+        ],
+        "rangeValue": 0
+      },
+      "behavior": "buffSelfInspire",
+      "implementedEffect": "Self Inspire: +2 ATK and SPD for 2 turns.",
+      "actualCooldown": 0,
+      "actualRange": 0,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Fighter"
+      ]
+    },
+    {
+      "id": "skill:wild-roar",
+      "key": "WildRoar",
+      "name": "Wild Roar",
+      "metadata": {
+        "type": "Debuff",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex AoE",
+        "cooldown": 3,
+        "effect": "Frighten enemies reducing their morale.",
+        "tags": [
+          "Beast"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "attackRanged",
+      "implementedEffect": "Single-target normal derived-ATK damage; no bespoke extra effect.",
+      "actualCooldown": 3,
+      "actualRange": 2,
+      "actualTarget": "enemy",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented"
+      ],
+      "classes": [
+        "Beastmaster"
+      ]
+    },
+    {
+      "id": "skill:zone-control",
+      "key": "ZoneControl",
+      "name": "Zone Control",
+      "metadata": {
+        "type": "Command",
+        "ep": 1,
+        "ap": 1,
+        "range": "2 hex aura",
+        "cooldown": 2,
+        "effect": "Enemies moving nearby trigger opportunity attacks.",
+        "tags": [
+          "Control"
+        ],
+        "rangeValue": 2
+      },
+      "behavior": "buffSelfGuard",
+      "implementedEffect": "Self Guard: +50% base DEF (rounded up); nominal 1-turn duration.",
+      "actualCooldown": 2,
+      "actualRange": 2,
+      "actualTarget": "self",
+      "semanticReview": "required",
+      "warnings": [
+        "declared-resource-cost-not-enforced",
+        "area-or-global-targeting-not-implemented",
+        "not-selected-by-current-ai"
+      ],
+      "classes": [
+        "Warden"
+      ]
+    }
+  ],
+  "verification": {
+    "handlerFixtures": 168,
+    "successful": 168,
+    "failed": 0,
+    "scope": "One direct invocation per unique starting-skill handler in a valid simulated combat fixture; not full target/cooldown/resource semantics or balance certification."
+  }
+}

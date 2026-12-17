@@ -24,6 +24,17 @@ try{
   if(path==='board-builder.html')await page.locator('#ftSaveMap').waitFor();
   if(path==='class-compendium.html'){await page.locator('#class-select option').first().waitFor({state:'attached'});assert.equal(await page.locator('#class-select option').count(),58);}
  }
+ await page.goto(base+'class-compendium.html');await page.locator('#class-select option').first().waitFor({state:'attached'});
+ await page.locator('#class-select').selectOption('class:knight');assert.ok((await page.locator('#class-detail').innerText()).includes('Taunt'));
+ await page.goto(base+'character-workshop.html');await page.locator('#classId option').first().waitFor({state:'attached'});
+ await page.locator('#name').fill('Smoke Test Knight');await page.locator('#classId').selectOption('class:knight');await page.locator('#save-character').click();
+ await page.locator('#xp').fill('1000');await page.locator('#adjust-xp').click();
+ assert.ok((await page.locator('#preview').innerText()).includes('proposed level 5'));
+ await page.locator('#advanced').selectOption('advanced:knight/crusader');await page.locator('#save-path').click();
+ await page.locator('#add-party').click();assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_setup')).allies.some(u=>u.name==='Smoke Test Knight'&&u.tpl==='Knight')));
+ await page.reload();await page.locator('#roster option').nth(1).waitFor({state:'attached'});await page.locator('#roster').selectOption({label:'Smoke Test Knight'});
+ assert.ok((await page.locator('#preview').innerText()).includes('XP 1000'));assert.equal(await page.locator('#advanced').inputValue(),'advanced:knight/crusader');
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('#character-form').isVisible());await page.setViewportSize({width:1440,height:900});
  for(const path of ['combat-sim.html','quickstart.html']){
   await page.goto(base+path+'?seed=browser-smoke');await page.locator('#board .cell').first().waitFor();
   await page.locator('#ftSave').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_unified_save_v1')).version),1);

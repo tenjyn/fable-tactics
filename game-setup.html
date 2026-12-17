@@ -575,6 +575,7 @@
       <a href="board-builder.html" class="nav-btn">Map Builder</a>
       <a href="unit-icons.html" class="nav-btn">Unit Icons</a>
       <a href="class-compendium.html" class="nav-btn">Class Compendium</a>
+      <a href="character-workshop.html" class="nav-btn">Character Workshop</a>
     </nav>
   </header>
   <main>
@@ -682,8 +683,9 @@
   </main>
   <script src="class-data.js"></script>
   <script type="module">
+import {getCombatProfiles} from "./src/characters/registry.mjs";
 import {normalizeParty,ENCOUNTER_KEY,escapeHtml} from './src/core/contracts.mjs';
-    const CLASS_DATA = window.FABLE_DATA.CLASS_DATABASE.slice();
+    const CLASS_DATA = getCombatProfiles(window.FABLE_DATA);
     const CLASS_LOOKUP = new Map(CLASS_DATA.map(entry => [entry.name, entry]));
     const UNIT_TYPES = [
       { id:'vanguard', icon:'🛡️', name:'Vanguard', description:'Frontline guardians who hold chokepoints and draw enemy pressure. Ideal for protecting fragile allies and anchoring formations.', highlights:['High CON or defensive abilities','Forces foes to engage them','Excellent for narrow terrain'], suggested:['Knight','Warden','Brigadier','Shield-focused Fighter'] },

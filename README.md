@@ -29,3 +29,7 @@ See [source provenance](docs/source-snapshots.json) and [integration notes](docs
 ## Phase 2 integration
 
 See [Phase 2 notes](docs/phase-2.md). Use `npm test` for the unified test suite. Serve the project over HTTP for native JavaScript modules. The legacy prototypes remain in `legacy/`.
+
+## Phase III
+
+See [class registry and progression notes](docs/phase-3.md) and [full class audit](docs/phase-3-class-audit.json). Open `character-workshop.html` to save characters and plan draft advancement paths. Progression does not change combat mechanics.

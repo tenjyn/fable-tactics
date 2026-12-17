@@ -1,3 +1,4 @@
+import {getCombatProfiles} from '../characters/registry.mjs';
 import {createGrid} from './grid.mjs';
 import {TERRAIN,normalizeBuilderTerrainId,sanitizeTerrainId} from './terrain.mjs';
 import {createPathfinding} from './pathfinding.mjs';
@@ -11,7 +12,7 @@ const session=createSession(new URLSearchParams(location.search).get('seed') ?? 
 let aiEpoch=0, aiTimer=null;
 function cancelAI(){ aiEpoch++; if(aiTimer!==null){clearTimeout(aiTimer);aiTimer=null;} }
 /* Embedded sprite URIs or URLs. Replace with your own files if you like. */
-const CLASS_ENTRIES = window.FABLE_DATA.CLASS_DATABASE;
+const CLASS_ENTRIES = getCombatProfiles(window.FABLE_DATA);
 const CLASS_NAMES = CLASS_ENTRIES.map(entry=>entry.name);
 const SPRITES = (()=>{
   const spriteSvg = (label, primary, accent, glyph)=>{
