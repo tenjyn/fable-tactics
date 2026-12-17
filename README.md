@@ -33,3 +33,7 @@ See [Phase 2 notes](docs/phase-2.md). Use `npm test` for the unified test suite.
 ## Phase III
 
 See [class registry and progression notes](docs/phase-3.md) and [full class audit](docs/phase-3-class-audit.json). Open `character-workshop.html` to save characters and plan draft advancement paths. Progression does not change combat mechanics.
+
+## Mechanical ruleset (draft)
+
+See [Core Mechanical Ruleset v0.1](docs/mechanical-ruleset-v0.1.md) and its [inactive proposed rules profile](data/ruleset-v0.1.proposed.json). No draft rules are activated in the game; owner approval and implementation tests are required.
