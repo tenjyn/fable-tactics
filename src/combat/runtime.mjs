@@ -1,5 +1,6 @@
 import { createSession, createSave, parseSave, SAVE_KEY } from '../core/session.mjs';
 import { normalizeParty, normalizeMap, PARTY_KEY, ENCOUNTER_KEY, MAP_KEY, escapeHtml } from '../core/contracts.mjs';
+import { calculateDamage, compareInitiative, nextInitiative } from './rules.mjs';
 const MODE=document.body.dataset.combatMode || 'advanced';
 const session=createSession(new URLSearchParams(location.search).get('seed') ?? String(Date.now()));
 let aiEpoch=0, aiTimer=null;
@@ -1009,7 +1010,7 @@ const G={ phase:"setup", units:[], acting:null, round:1, moveMode:false, moveTar
 /* ========= Damage / Effective Stats ========= */
 function effAtk(u){ const t=u.pos? tAt(u.pos.x,u.pos.y) : TERRAIN.plain; return u.stats.atk + (u.temp.atkBuff||0) + (t.atk||0); }
 function effDef(u){ const t=u.pos? tAt(u.pos.x,u.pos.y) : TERRAIN.plain; return u.stats.def + (u.temp.defBonus||0) + (u.temp.defend?2:0) + (t.def||0); }
-function computeDamage(atk,def){ const base=Math.max(1, (atk) - Math.floor(def*0.7)); const variance=rand(-2,2); return Math.max(1, base+variance); }
+function computeDamage(atk,def){ return calculateDamage(atk,def,rand); }
 function applyDamage(target,dmg,log,msg){
   let remaining=dmg;
   if(target.temp.shield && remaining>0){
@@ -1055,17 +1056,8 @@ function cleanupStatusesEnd(u,log){
 /* ========= Turn & Teams ========= */
 function living(team){ return G.units.filter(u=>u.team===team && !u.dead); }
 function anyLiving(team){ return living(team).length>0; }
-function initiativeScore(u){
-  const base = u.stats.spd + (u.temp.spdBuff||0);
-  return (u.temp.quickdraw ? 1000 : 0) + base;
-}
 function initiativeOrder(){
-  return G.units.filter(u=>!u.dead).slice().sort((a,b)=>{
-    const sb=initiativeScore(b);
-    const sa=initiativeScore(a);
-    if(sb!==sa) return sb-sa;
-    return (a.id > b.id ? 1 : -1);
-  });
+  return G.units.filter(u=>!u.dead).sort(compareInitiative);
 }
 
 /* ========= DOM ========= */
@@ -2453,10 +2445,10 @@ function nextTurn_advance(){
   cancelAI(); TARGETS.replaceChildren(); ABILROW.replaceChildren();
   if(G.phase!=='battle')return;
   if(!anyLiving('ally')||!anyLiving('enemy')) return endBattle();
-  const order=initiativeOrder();
-  const idx=order.findIndex(u=>u.id===G.acting.id);
-  G.acting=order[(idx+1)%order.length];
-  if((idx+1)%order.length===0) G.round++;
+  const next=nextInitiative(G.units,G.acting);
+  if(!next.actor)return endBattle();
+  G.acting=next.actor;
+  if(next.wrapped) G.round++;
   render(); startTurn();
 }
 function startTurn(){
