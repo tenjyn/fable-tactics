@@ -25,3 +25,7 @@ Serve this directory using a static HTTP server (e.g. `python -m http.server 800
 - The original Jest tests and lockfile live in `legacy/classic/`; run `npm ci && npm test` there. These tests cover the original engine only.
 
 See [source provenance](docs/source-snapshots.json) and [integration notes](docs/phase-1.md). No class tier or balance decisions were made in this phase.
+
+## Phase 2 integration
+
+See [Phase 2 notes](docs/phase-2.md). Use `npm test` for the unified test suite. Serve the project over HTTP for native JavaScript modules. The legacy prototypes remain in `legacy/`.
