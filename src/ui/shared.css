@@ -1,0 +1,11 @@
+/* Shared integration-layer styles; existing page layouts remain intact. */
+header nav{flex-wrap:wrap}
+header nav a:focus-visible,.ft-session button:focus-visible,.ft-session input:focus-visible{outline:3px solid #e1c170;outline-offset:3px}
+.ft-session{max-width:min(1600px,96vw);margin:12px auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#251a10;color:#fdf7e3;border:1px solid #806239;border-radius:12px}
+.ft-session button{font:inherit;font-size:.88rem;padding:6px 10px;border-radius:5px;background:#f0dfbc;color:#2b1a0c;border:1px solid #997339;cursor:pointer}
+.ft-session button:disabled{opacity:.5;cursor:not-allowed}
+.ft-session input{max-width:180px;font:inherit;font-size:.8rem}
+.ft-session small{flex-basis:100%;color:#dbcbab}
+.moveCost,.moveIndex{position:absolute;z-index:3;border-radius:8px;padding:1px 5px;background:#221a12;color:#fff;font-size:11px;pointer-events:none}
+.moveCost{right:3px;bottom:3px}.moveIndex{left:3px;top:3px}
+.cell.move-path,.cell.preview-path{outline:2px solid #d7ad47}

@@ -366,6 +366,7 @@
       .board-status { flex-direction:column; align-items:flex-start; }
     }
   </style>
+<link rel="stylesheet" href="src/ui/shared.css">
 </head>
 <body>
   <header>
@@ -377,6 +378,7 @@
       <a href="combat-sim.html" class="nav-btn">Combat Sim</a>
       <a href="quickstart.html" class="nav-btn">Quick Start</a>
       <a href="unit-icons.html" class="nav-btn">Unit Icons</a>
+      <a href="class-compendium.html" class="nav-btn">Class Compendium</a>
       <a href="board-builder.html" class="nav-btn active">Map Builder</a>
     </nav>
   </header>
@@ -446,7 +448,8 @@
       </div>
     </section>
   </main>
-  <script>
+  <script type="module">
+import {normalizeMap,MAP_KEY} from './src/core/contracts.mjs';
     const terrainAliases = {
       plain: 'plain',
       plains: 'plain',
@@ -797,7 +800,7 @@
 
     function loadFromJSON(json) {
       try {
-        const data = typeof json === 'string' ? JSON.parse(json) : json;
+        const data = normalizeMap(json);
         if (!data || typeof data !== 'object') {
           throw new Error('Invalid map payload.');
         }
@@ -903,6 +906,9 @@
       return json;
     });
 
+
+    const saveMap=document.createElement('button');saveMap.type='button';saveMap.id='ftSaveMap';saveMap.textContent='Save Map for Combat';exportButton.after(saveMap);
+    saveMap.addEventListener('click',()=>{try{localStorage.setItem(MAP_KEY,JSON.stringify(normalizeMap(exportMap())));alert('Map saved. Use Load Saved Map in Combat Simulator or Quick Start.');}catch(e){alert(e.message);}});
     copyButton.addEventListener('click', () => {
       copyMap();
     });

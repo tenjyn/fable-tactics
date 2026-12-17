@@ -387,6 +387,7 @@
     }
   </style>
 
+<link rel="stylesheet" href="src/ui/shared.css">
 </head>
 <body>
   <header>
@@ -399,6 +400,7 @@
       <a href="quickstart.html" class="nav-btn">Quick Start</a>
       <a href="board-builder.html" class="nav-btn">Map Builder</a>
       <a href="unit-icons.html" class="nav-btn">Unit Icons</a>
+      <a href="class-compendium.html" class="nav-btn">Class Compendium</a>
     </nav>
   </header>
   <main>
@@ -495,7 +497,8 @@
   </main>
 
 <script src="class-data.js"></script>
-<script>
+<script type="module">
+import {normalizeParty,PARTY_KEY,escapeHtml} from './src/core/contracts.mjs';
 const CLASS_ENTRIES = window.FABLE_DATA.CLASS_DATABASE;
 const CLASS_NAMES = CLASS_ENTRIES.map(entry=>entry.name);
 
@@ -716,7 +719,7 @@ addBtn.onclick = ()=>{
 
   const x = xInput.value === "" ? null : Number(xInput.value);
   const y = yInput.value === "" ? null : Number(yInput.value);
-  if(Number.isFinite(x) && Number.isFinite(y) && x>=0 && y>=0) pos = {x,y};
+  if(Number.isInteger(x) && Number.isInteger(y) && x>=0 && y>=0 && x<=99 && y<=99) pos = {x,y};
 
   const unit = { tpl, name, pos };
   if(team === "ally") state.allies.push(unit); else state.enemies.push(unit);
@@ -748,7 +751,7 @@ function cardHTML(u,team,idx){
     <div class="unitCard">
       <div class="sprite" style="background-image:url('${SPRITES[u.tpl]||""}')"></div>
       <div>
-        <div class="name">${u.name}</div>
+        <div class="name">${escapeHtml(u.name)}</div>
         <div class="meta"><span class="metaClass">${u.tpl}</span><span class="pill">${team.toUpperCase()}</span><span class="pos">POS ${posLabel}</span></div>
       </div>
       <div><button class="ghost" data-del data-team="${team}" data-idx="${idx}">Remove</button></div>
@@ -766,15 +769,15 @@ saveBtn.onclick = ()=>{
     allies: state.allies,
     enemies: state.enemies
   };
-  localStorage.setItem('ft_setup', JSON.stringify(payload));
+  try{localStorage.setItem(PARTY_KEY, JSON.stringify(normalizeParty(payload,CLASS_NAMES)));}catch(e){alert(e.message);return;}
   alert('Saved party to localStorage as "ft_setup". In the main game, click “Preset: From Selector”.');
 };
 
 loadBtn.onclick = ()=>{
-  const raw = localStorage.getItem('ft_setup');
+  const raw = localStorage.getItem(PARTY_KEY);
   if(!raw){ alert('No saved ft_setup found.'); return; }
   try{
-    const data = JSON.parse(raw);
+    const data = normalizeParty(raw,CLASS_NAMES);
     state.allies = Array.isArray(data.allies) ? data.allies : [];
     state.enemies = Array.isArray(data.enemies) ? data.enemies : [];
     if(data.grid){ gridW.value = data.grid.w ?? gridW.value; gridH.value = data.grid.h ?? gridH.value; }
@@ -788,7 +791,7 @@ clearBtn.onclick = ()=>{
   if(!confirm('Clear allies, enemies, and remove ft_setup from localStorage?')) return;
   state.allies = [];
   state.enemies = [];
-  localStorage.removeItem('ft_setup');
+  localStorage.removeItem(PARTY_KEY);
   renderLists();
 };
 

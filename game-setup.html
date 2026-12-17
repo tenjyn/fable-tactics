@@ -561,6 +561,7 @@
     }
   </style>
 
+<link rel="stylesheet" href="src/ui/shared.css">
 </head>
 <body>
   <header>
@@ -573,6 +574,7 @@
       <a href="quickstart.html" class="nav-btn">Quick Start</a>
       <a href="board-builder.html" class="nav-btn">Map Builder</a>
       <a href="unit-icons.html" class="nav-btn">Unit Icons</a>
+      <a href="class-compendium.html" class="nav-btn">Class Compendium</a>
     </nav>
   </header>
   <main>
@@ -679,7 +681,8 @@
     </section>
   </main>
   <script src="class-data.js"></script>
-  <script>
+  <script type="module">
+import {normalizeParty,ENCOUNTER_KEY,escapeHtml} from './src/core/contracts.mjs';
     const CLASS_DATA = window.FABLE_DATA.CLASS_DATABASE.slice();
     const CLASS_LOOKUP = new Map(CLASS_DATA.map(entry => [entry.name, entry]));
     const UNIT_TYPES = [
@@ -940,6 +943,8 @@
       }
       const exportData = {
         createdAt: new Date().toISOString(),
+        format:'fable-tactics-encounter',
+        version:1,
         unitCount: state.units.length,
         units: state.units.map(unit => ({ ...unit }))
       };
@@ -1134,7 +1139,7 @@
 
       const notesSection = document.createElement('div');
       notesSection.className = 'small';
-      notesSection.innerHTML = `<strong>Notes:</strong> ${unit.notes ? unit.notes : 'No additional notes recorded.'}`;
+      notesSection.innerHTML = `<strong>Notes:</strong> ${unit.notes ? escapeHtml(unit.notes) : 'No additional notes recorded.'}`;
 
       container.append(statBlock, statsGrid);
 
@@ -1207,6 +1212,10 @@
       });
     });
 
+
+    const saveEncounter=document.createElement('button');saveEncounter.type='button';saveEncounter.id='ftSaveEncounter';saveEncounter.textContent='Save Encounter for Combat';
+    document.getElementById('exportBtn').after(saveEncounter);
+    saveEncounter.addEventListener('click',()=>{try{if(!state.units.length)throw new Error('Add units before saving.');updateExport();const raw=JSON.parse(encounterJson.value);normalizeParty(raw,CLASS_DATA.map(c=>c.name));localStorage.setItem(ENCOUNTER_KEY,JSON.stringify(raw));alert('Encounter saved. Use Load Saved Encounter in Combat Simulator or Quick Start. Level, role and notes are retained as reference metadata.');}catch(e){alert(e.message);}});
     function renderClassGrid() {
       const grid = document.getElementById('classGrid');
       const search = document.getElementById('classSearch').value.trim().toLowerCase();
