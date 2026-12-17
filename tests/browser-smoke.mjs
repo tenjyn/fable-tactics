@@ -54,5 +54,14 @@ try{
  await page.locator('#undo').click();await page.locator('#save').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_playtest_replay_v01')).commands.length),0);
  await page.locator('#ai-battle').click();assert.ok((await page.locator('#battle-title').innerText()).includes('Result:'));
  await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('#board').isVisible());
+ await page.goto(base+'martial-playtest.html');await page.locator('#ally option').first().waitFor({state:'attached'});
+ assert.equal(await page.locator('#ally option').count(),18);
+ await page.locator('#ally').selectOption('Knight');await page.locator('#ally2').selectOption('');await page.locator('#enemy').selectOption('Fighter');await page.locator('#enemy2').selectOption('');
+ await page.locator('#start').click();await page.locator('#board polygon').first().waitFor();
+ await page.locator('#ai-step').click();await page.locator('#save').click();
+ const martial=await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_martial_replay_v01')));assert.equal(martial.version,'0.1-martial.1');assert.equal(martial.commands.length,1);
+ await page.reload();await page.locator('#ally option').first().waitFor({state:'attached'});await page.locator('#load').click();assert.ok((await page.locator('#status').innerText()).includes('Verified replay'));
+ await page.locator('#ai-battle').click();assert.ok((await page.locator('#battle-title').innerText()).includes('Result:'));
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('#board').isVisible());
  assert.deepEqual(errors,[],'browser JavaScript errors');console.log('Browser smoke passed.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

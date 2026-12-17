@@ -1,0 +1,2825 @@
+{
+  "method": "18 profiles, every unordered class pair twice with ally/enemy reversed, same seed for mirror, radius-2 plain hex, rout, 30-round limit, same legal-command AI, max 250 commands; not equalized class strength or team-play balance.",
+  "matches": 306,
+  "errors": [],
+  "replays": 10,
+  "counts": {
+    "Knight": {
+      "wins": 32,
+      "losses": 2,
+      "draws": 0,
+      "rounds": 192,
+      "commands": 326,
+      "hp": 17.245283018867926,
+      "skillUses": 122
+    },
+    "Archer": {
+      "wins": 7,
+      "losses": 27,
+      "draws": 0,
+      "rounds": 175,
+      "commands": 197,
+      "hp": 2.861111111111111,
+      "skillUses": 137
+    },
+    "Scout": {
+      "wins": 7,
+      "losses": 27,
+      "draws": 0,
+      "rounds": 168,
+      "commands": 273,
+      "hp": 2.6969696969696972,
+      "skillUses": 148
+    },
+    "Fighter": {
+      "wins": 23,
+      "losses": 11,
+      "draws": 0,
+      "rounds": 211,
+      "commands": 389,
+      "hp": 8.866666666666667,
+      "skillUses": 236
+    },
+    "Rogue": {
+      "wins": 10,
+      "losses": 24,
+      "draws": 0,
+      "rounds": 167,
+      "commands": 284,
+      "hp": 3.3939393939393936,
+      "skillUses": 152
+    },
+    "Monk": {
+      "wins": 0,
+      "losses": 34,
+      "draws": 0,
+      "rounds": 293,
+      "commands": 556,
+      "hp": 0,
+      "skillUses": 284
+    },
+    "Warden": {
+      "wins": 24,
+      "losses": 10,
+      "draws": 0,
+      "rounds": 292,
+      "commands": 520,
+      "hp": 11.122807017543858,
+      "skillUses": 224
+    },
+    "Reaper": {
+      "wins": 16,
+      "losses": 18,
+      "draws": 0,
+      "rounds": 170,
+      "commands": 302,
+      "hp": 5.333333333333332,
+      "skillUses": 157
+    },
+    "Gunslinger": {
+      "wins": 15,
+      "losses": 19,
+      "draws": 0,
+      "rounds": 159,
+      "commands": 401,
+      "hp": 4.787878787878787,
+      "skillUses": 276
+    },
+    "Ninja": {
+      "wins": 8,
+      "losses": 26,
+      "draws": 0,
+      "rounds": 150,
+      "commands": 272,
+      "hp": 2.5999999999999996,
+      "skillUses": 148
+    },
+    "Samurai": {
+      "wins": 32,
+      "losses": 2,
+      "draws": 0,
+      "rounds": 160,
+      "commands": 262,
+      "hp": 18.68888888888889,
+      "skillUses": 108
+    },
+    "Pirate": {
+      "wins": 14,
+      "losses": 20,
+      "draws": 0,
+      "rounds": 200,
+      "commands": 300,
+      "hp": 5.023809523809524,
+      "skillUses": 148
+    },
+    "Brigadier": {
+      "wins": 28,
+      "losses": 6,
+      "draws": 0,
+      "rounds": 210,
+      "commands": 300,
+      "hp": 14.03921568627451,
+      "skillUses": 54
+    },
+    "Privateer": {
+      "wins": 20,
+      "losses": 14,
+      "draws": 0,
+      "rounds": 159,
+      "commands": 234,
+      "hp": 8.219512195121954,
+      "skillUses": 66
+    },
+    "Spellblade": {
+      "wins": 13,
+      "losses": 21,
+      "draws": 0,
+      "rounds": 187,
+      "commands": 320,
+      "hp": 4.357142857142857,
+      "skillUses": 141
+    },
+    "Skaldblade": {
+      "wins": 3,
+      "losses": 31,
+      "draws": 0,
+      "rounds": 291,
+      "commands": 459,
+      "hp": 0.5111111111111111,
+      "skillUses": 263
+    },
+    "Shadowguard": {
+      "wins": 26,
+      "losses": 8,
+      "draws": 0,
+      "rounds": 179,
+      "commands": 309,
+      "hp": 13.133333333333331,
+      "skillUses": 42
+    },
+    "Swashbuckler": {
+      "wins": 28,
+      "losses": 6,
+      "draws": 0,
+      "rounds": 159,
+      "commands": 262,
+      "hp": 11.952380952380953,
+      "skillUses": 79
+    }
+  },
+  "skillUses": {
+    "Snipe": 63,
+    "Volley": 34,
+    "Shield Wall": 50,
+    "Pinning Shot": 40,
+    "Taunt": 68,
+    "Ambush": 144,
+    "Parry": 36,
+    "Weapon Stance": 32,
+    "Power Strike": 200,
+    "Backstab": 150,
+    "Chi Strike": 282,
+    "Shield Slam": 102,
+    "Zone Control": 82,
+    "Fortify": 40,
+    "Shadow Strike": 157,
+    "Trick Shot": 155,
+    "Quickdraw": 121,
+    "Kunai Throw": 146,
+    "Discipline Stance": 31,
+    "Iaido Strike": 50,
+    "Resolve": 27,
+    "Disarm": 74,
+    "Broadside": 40,
+    "Rally or Rum": 34,
+    "Charge": 54,
+    "Boarding Action": 36,
+    "Morale Breaker": 30,
+    "Arcane Slash": 70,
+    "Flameblade": 71,
+    "Tempo Strike": 260,
+    "Silent Guard": 42,
+    "Parry-Riposte": 30,
+    "Showboat": 17,
+    "Slipstream Step": 4,
+    "Counter": 4,
+    "Camouflage": 2,
+    "Palm of Flame": 2,
+    "Smoke Vanish": 2,
+    "Momentum Slash": 3
+  },
+  "records": [
+    {
+      "a": "Knight",
+      "b": "Archer",
+      "seed": "martial-0-1",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 12
+    },
+    {
+      "a": "Archer",
+      "b": "Knight",
+      "seed": "martial-0-1",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 12
+    },
+    {
+      "a": "Knight",
+      "b": "Scout",
+      "seed": "martial-0-2",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Scout",
+      "b": "Knight",
+      "seed": "martial-0-2",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Knight",
+      "b": "Fighter",
+      "seed": "martial-0-3",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Fighter",
+      "b": "Knight",
+      "seed": "martial-0-3",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Knight",
+      "b": "Rogue",
+      "seed": "martial-0-4",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Rogue",
+      "b": "Knight",
+      "seed": "martial-0-4",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Knight",
+      "b": "Monk",
+      "seed": "martial-0-5",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Monk",
+      "b": "Knight",
+      "seed": "martial-0-5",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Knight",
+      "b": "Warden",
+      "seed": "martial-0-6",
+      "outcome": "ally",
+      "rounds": 9,
+      "commands": 32
+    },
+    {
+      "a": "Warden",
+      "b": "Knight",
+      "seed": "martial-0-6",
+      "outcome": "enemy",
+      "rounds": 9,
+      "commands": 32
+    },
+    {
+      "a": "Knight",
+      "b": "Reaper",
+      "seed": "martial-0-7",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Reaper",
+      "b": "Knight",
+      "seed": "martial-0-7",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Knight",
+      "b": "Gunslinger",
+      "seed": "martial-0-8",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 19
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Knight",
+      "seed": "martial-0-8",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 19
+    },
+    {
+      "a": "Knight",
+      "b": "Ninja",
+      "seed": "martial-0-9",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Ninja",
+      "b": "Knight",
+      "seed": "martial-0-9",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Knight",
+      "b": "Samurai",
+      "seed": "martial-0-10",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 22
+    },
+    {
+      "a": "Samurai",
+      "b": "Knight",
+      "seed": "martial-0-10",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 22
+    },
+    {
+      "a": "Knight",
+      "b": "Pirate",
+      "seed": "martial-0-11",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Pirate",
+      "b": "Knight",
+      "seed": "martial-0-11",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Knight",
+      "b": "Brigadier",
+      "seed": "martial-0-12",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 29
+    },
+    {
+      "a": "Brigadier",
+      "b": "Knight",
+      "seed": "martial-0-12",
+      "outcome": "enemy",
+      "rounds": 8,
+      "commands": 29
+    },
+    {
+      "a": "Knight",
+      "b": "Privateer",
+      "seed": "martial-0-13",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 20
+    },
+    {
+      "a": "Privateer",
+      "b": "Knight",
+      "seed": "martial-0-13",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 20
+    },
+    {
+      "a": "Knight",
+      "b": "Spellblade",
+      "seed": "martial-0-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 19
+    },
+    {
+      "a": "Spellblade",
+      "b": "Knight",
+      "seed": "martial-0-14",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 19
+    },
+    {
+      "a": "Knight",
+      "b": "Skaldblade",
+      "seed": "martial-0-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 27
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Knight",
+      "seed": "martial-0-15",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 27
+    },
+    {
+      "a": "Knight",
+      "b": "Shadowguard",
+      "seed": "martial-0-16",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 23
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Knight",
+      "seed": "martial-0-16",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 23
+    },
+    {
+      "a": "Knight",
+      "b": "Swashbuckler",
+      "seed": "martial-0-17",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Knight",
+      "seed": "martial-0-17",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Archer",
+      "b": "Scout",
+      "seed": "martial-1-2",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Scout",
+      "b": "Archer",
+      "seed": "martial-1-2",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Archer",
+      "b": "Fighter",
+      "seed": "martial-1-3",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 15
+    },
+    {
+      "a": "Fighter",
+      "b": "Archer",
+      "seed": "martial-1-3",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 15
+    },
+    {
+      "a": "Archer",
+      "b": "Rogue",
+      "seed": "martial-1-4",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Rogue",
+      "b": "Archer",
+      "seed": "martial-1-4",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Archer",
+      "b": "Monk",
+      "seed": "martial-1-5",
+      "outcome": "ally",
+      "rounds": 10,
+      "commands": 28
+    },
+    {
+      "a": "Monk",
+      "b": "Archer",
+      "seed": "martial-1-5",
+      "outcome": "enemy",
+      "rounds": 11,
+      "commands": 33
+    },
+    {
+      "a": "Archer",
+      "b": "Warden",
+      "seed": "martial-1-6",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 20
+    },
+    {
+      "a": "Warden",
+      "b": "Archer",
+      "seed": "martial-1-6",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 20
+    },
+    {
+      "a": "Archer",
+      "b": "Reaper",
+      "seed": "martial-1-7",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Reaper",
+      "b": "Archer",
+      "seed": "martial-1-7",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Archer",
+      "b": "Gunslinger",
+      "seed": "martial-1-8",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Archer",
+      "seed": "martial-1-8",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Archer",
+      "b": "Ninja",
+      "seed": "martial-1-9",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 15
+    },
+    {
+      "a": "Ninja",
+      "b": "Archer",
+      "seed": "martial-1-9",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 15
+    },
+    {
+      "a": "Archer",
+      "b": "Samurai",
+      "seed": "martial-1-10",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 11
+    },
+    {
+      "a": "Samurai",
+      "b": "Archer",
+      "seed": "martial-1-10",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 11
+    },
+    {
+      "a": "Archer",
+      "b": "Pirate",
+      "seed": "martial-1-11",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 17
+    },
+    {
+      "a": "Pirate",
+      "b": "Archer",
+      "seed": "martial-1-11",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 17
+    },
+    {
+      "a": "Archer",
+      "b": "Brigadier",
+      "seed": "martial-1-12",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 10
+    },
+    {
+      "a": "Brigadier",
+      "b": "Archer",
+      "seed": "martial-1-12",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 10
+    },
+    {
+      "a": "Archer",
+      "b": "Privateer",
+      "seed": "martial-1-13",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 7
+    },
+    {
+      "a": "Privateer",
+      "b": "Archer",
+      "seed": "martial-1-13",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 7
+    },
+    {
+      "a": "Archer",
+      "b": "Spellblade",
+      "seed": "martial-1-14",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 16
+    },
+    {
+      "a": "Spellblade",
+      "b": "Archer",
+      "seed": "martial-1-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 16
+    },
+    {
+      "a": "Archer",
+      "b": "Skaldblade",
+      "seed": "martial-1-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Archer",
+      "seed": "martial-1-15",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Archer",
+      "b": "Shadowguard",
+      "seed": "martial-1-16",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 11
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Archer",
+      "seed": "martial-1-16",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 9
+    },
+    {
+      "a": "Archer",
+      "b": "Swashbuckler",
+      "seed": "martial-1-17",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 12
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Archer",
+      "seed": "martial-1-17",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 7
+    },
+    {
+      "a": "Scout",
+      "b": "Fighter",
+      "seed": "martial-2-3",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Fighter",
+      "b": "Scout",
+      "seed": "martial-2-3",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Scout",
+      "b": "Rogue",
+      "seed": "martial-2-4",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Rogue",
+      "b": "Scout",
+      "seed": "martial-2-4",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Scout",
+      "b": "Monk",
+      "seed": "martial-2-5",
+      "outcome": "ally",
+      "rounds": 9,
+      "commands": 27
+    },
+    {
+      "a": "Monk",
+      "b": "Scout",
+      "seed": "martial-2-5",
+      "outcome": "enemy",
+      "rounds": 9,
+      "commands": 27
+    },
+    {
+      "a": "Scout",
+      "b": "Warden",
+      "seed": "martial-2-6",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Warden",
+      "b": "Scout",
+      "seed": "martial-2-6",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Scout",
+      "b": "Reaper",
+      "seed": "martial-2-7",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Reaper",
+      "b": "Scout",
+      "seed": "martial-2-7",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Scout",
+      "b": "Gunslinger",
+      "seed": "martial-2-8",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 21
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Scout",
+      "seed": "martial-2-8",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 21
+    },
+    {
+      "a": "Scout",
+      "b": "Ninja",
+      "seed": "martial-2-9",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Ninja",
+      "b": "Scout",
+      "seed": "martial-2-9",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Scout",
+      "b": "Samurai",
+      "seed": "martial-2-10",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 9
+    },
+    {
+      "a": "Samurai",
+      "b": "Scout",
+      "seed": "martial-2-10",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 9
+    },
+    {
+      "a": "Scout",
+      "b": "Pirate",
+      "seed": "martial-2-11",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Pirate",
+      "b": "Scout",
+      "seed": "martial-2-11",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Scout",
+      "b": "Brigadier",
+      "seed": "martial-2-12",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Brigadier",
+      "b": "Scout",
+      "seed": "martial-2-12",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Scout",
+      "b": "Privateer",
+      "seed": "martial-2-13",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Privateer",
+      "b": "Scout",
+      "seed": "martial-2-13",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 11
+    },
+    {
+      "a": "Scout",
+      "b": "Spellblade",
+      "seed": "martial-2-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Spellblade",
+      "b": "Scout",
+      "seed": "martial-2-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Scout",
+      "b": "Skaldblade",
+      "seed": "martial-2-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Scout",
+      "seed": "martial-2-15",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Scout",
+      "b": "Shadowguard",
+      "seed": "martial-2-16",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Scout",
+      "seed": "martial-2-16",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Scout",
+      "b": "Swashbuckler",
+      "seed": "martial-2-17",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Scout",
+      "seed": "martial-2-17",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Fighter",
+      "b": "Rogue",
+      "seed": "martial-3-4",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Rogue",
+      "b": "Fighter",
+      "seed": "martial-3-4",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Fighter",
+      "b": "Monk",
+      "seed": "martial-3-5",
+      "outcome": "ally",
+      "rounds": 10,
+      "commands": 28
+    },
+    {
+      "a": "Monk",
+      "b": "Fighter",
+      "seed": "martial-3-5",
+      "outcome": "enemy",
+      "rounds": 10,
+      "commands": 28
+    },
+    {
+      "a": "Fighter",
+      "b": "Warden",
+      "seed": "martial-3-6",
+      "outcome": "ally",
+      "rounds": 11,
+      "commands": 38
+    },
+    {
+      "a": "Warden",
+      "b": "Fighter",
+      "seed": "martial-3-6",
+      "outcome": "enemy",
+      "rounds": 11,
+      "commands": 38
+    },
+    {
+      "a": "Fighter",
+      "b": "Reaper",
+      "seed": "martial-3-7",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Reaper",
+      "b": "Fighter",
+      "seed": "martial-3-7",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Fighter",
+      "b": "Gunslinger",
+      "seed": "martial-3-8",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 18
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Fighter",
+      "seed": "martial-3-8",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 18
+    },
+    {
+      "a": "Fighter",
+      "b": "Ninja",
+      "seed": "martial-3-9",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 16
+    },
+    {
+      "a": "Ninja",
+      "b": "Fighter",
+      "seed": "martial-3-9",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 16
+    },
+    {
+      "a": "Fighter",
+      "b": "Samurai",
+      "seed": "martial-3-10",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 19
+    },
+    {
+      "a": "Samurai",
+      "b": "Fighter",
+      "seed": "martial-3-10",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 19
+    },
+    {
+      "a": "Fighter",
+      "b": "Pirate",
+      "seed": "martial-3-11",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 22
+    },
+    {
+      "a": "Pirate",
+      "b": "Fighter",
+      "seed": "martial-3-11",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 24
+    },
+    {
+      "a": "Fighter",
+      "b": "Brigadier",
+      "seed": "martial-3-12",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 22
+    },
+    {
+      "a": "Brigadier",
+      "b": "Fighter",
+      "seed": "martial-3-12",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 22
+    },
+    {
+      "a": "Fighter",
+      "b": "Privateer",
+      "seed": "martial-3-13",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Privateer",
+      "b": "Fighter",
+      "seed": "martial-3-13",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Fighter",
+      "b": "Spellblade",
+      "seed": "martial-3-14",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 23
+    },
+    {
+      "a": "Spellblade",
+      "b": "Fighter",
+      "seed": "martial-3-14",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 23
+    },
+    {
+      "a": "Fighter",
+      "b": "Skaldblade",
+      "seed": "martial-3-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 26
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Fighter",
+      "seed": "martial-3-15",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Fighter",
+      "b": "Shadowguard",
+      "seed": "martial-3-16",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Fighter",
+      "seed": "martial-3-16",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Fighter",
+      "b": "Swashbuckler",
+      "seed": "martial-3-17",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 23
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Fighter",
+      "seed": "martial-3-17",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 23
+    },
+    {
+      "a": "Rogue",
+      "b": "Monk",
+      "seed": "martial-4-5",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 23
+    },
+    {
+      "a": "Monk",
+      "b": "Rogue",
+      "seed": "martial-4-5",
+      "outcome": "enemy",
+      "rounds": 8,
+      "commands": 24
+    },
+    {
+      "a": "Rogue",
+      "b": "Warden",
+      "seed": "martial-4-6",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Warden",
+      "b": "Rogue",
+      "seed": "martial-4-6",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Rogue",
+      "b": "Reaper",
+      "seed": "martial-4-7",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Reaper",
+      "b": "Rogue",
+      "seed": "martial-4-7",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Rogue",
+      "b": "Gunslinger",
+      "seed": "martial-4-8",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 19
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Rogue",
+      "seed": "martial-4-8",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 21
+    },
+    {
+      "a": "Rogue",
+      "b": "Ninja",
+      "seed": "martial-4-9",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Ninja",
+      "b": "Rogue",
+      "seed": "martial-4-9",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Rogue",
+      "b": "Samurai",
+      "seed": "martial-4-10",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Samurai",
+      "b": "Rogue",
+      "seed": "martial-4-10",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Rogue",
+      "b": "Pirate",
+      "seed": "martial-4-11",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Pirate",
+      "b": "Rogue",
+      "seed": "martial-4-11",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Rogue",
+      "b": "Brigadier",
+      "seed": "martial-4-12",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Brigadier",
+      "b": "Rogue",
+      "seed": "martial-4-12",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Rogue",
+      "b": "Privateer",
+      "seed": "martial-4-13",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Privateer",
+      "b": "Rogue",
+      "seed": "martial-4-13",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Rogue",
+      "b": "Spellblade",
+      "seed": "martial-4-14",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 19
+    },
+    {
+      "a": "Spellblade",
+      "b": "Rogue",
+      "seed": "martial-4-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 19
+    },
+    {
+      "a": "Rogue",
+      "b": "Skaldblade",
+      "seed": "martial-4-15",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 29
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Rogue",
+      "seed": "martial-4-15",
+      "outcome": "enemy",
+      "rounds": 8,
+      "commands": 29
+    },
+    {
+      "a": "Rogue",
+      "b": "Shadowguard",
+      "seed": "martial-4-16",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Rogue",
+      "seed": "martial-4-16",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Rogue",
+      "b": "Swashbuckler",
+      "seed": "martial-4-17",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Rogue",
+      "seed": "martial-4-17",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Monk",
+      "b": "Warden",
+      "seed": "martial-5-6",
+      "outcome": "enemy",
+      "rounds": 9,
+      "commands": 24
+    },
+    {
+      "a": "Warden",
+      "b": "Monk",
+      "seed": "martial-5-6",
+      "outcome": "ally",
+      "rounds": 9,
+      "commands": 24
+    },
+    {
+      "a": "Monk",
+      "b": "Reaper",
+      "seed": "martial-5-7",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 17
+    },
+    {
+      "a": "Reaper",
+      "b": "Monk",
+      "seed": "martial-5-7",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 17
+    },
+    {
+      "a": "Monk",
+      "b": "Gunslinger",
+      "seed": "martial-5-8",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Monk",
+      "seed": "martial-5-8",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 24
+    },
+    {
+      "a": "Monk",
+      "b": "Ninja",
+      "seed": "martial-5-9",
+      "outcome": "enemy",
+      "rounds": 8,
+      "commands": 23
+    },
+    {
+      "a": "Ninja",
+      "b": "Monk",
+      "seed": "martial-5-9",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 23
+    },
+    {
+      "a": "Monk",
+      "b": "Samurai",
+      "seed": "martial-5-10",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Samurai",
+      "b": "Monk",
+      "seed": "martial-5-10",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Monk",
+      "b": "Pirate",
+      "seed": "martial-5-11",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Pirate",
+      "b": "Monk",
+      "seed": "martial-5-11",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Monk",
+      "b": "Brigadier",
+      "seed": "martial-5-12",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Brigadier",
+      "b": "Monk",
+      "seed": "martial-5-12",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Monk",
+      "b": "Privateer",
+      "seed": "martial-5-13",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Privateer",
+      "b": "Monk",
+      "seed": "martial-5-13",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Monk",
+      "b": "Spellblade",
+      "seed": "martial-5-14",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Spellblade",
+      "b": "Monk",
+      "seed": "martial-5-14",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Monk",
+      "b": "Skaldblade",
+      "seed": "martial-5-15",
+      "outcome": "enemy",
+      "rounds": 28,
+      "commands": 84
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Monk",
+      "seed": "martial-5-15",
+      "outcome": "ally",
+      "rounds": 28,
+      "commands": 84
+    },
+    {
+      "a": "Monk",
+      "b": "Shadowguard",
+      "seed": "martial-5-16",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Monk",
+      "seed": "martial-5-16",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 20
+    },
+    {
+      "a": "Monk",
+      "b": "Swashbuckler",
+      "seed": "martial-5-17",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Monk",
+      "seed": "martial-5-17",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 17
+    },
+    {
+      "a": "Warden",
+      "b": "Reaper",
+      "seed": "martial-6-7",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Reaper",
+      "b": "Warden",
+      "seed": "martial-6-7",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Warden",
+      "b": "Gunslinger",
+      "seed": "martial-6-8",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 20
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Warden",
+      "seed": "martial-6-8",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 20
+    },
+    {
+      "a": "Warden",
+      "b": "Ninja",
+      "seed": "martial-6-9",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Ninja",
+      "b": "Warden",
+      "seed": "martial-6-9",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Warden",
+      "b": "Samurai",
+      "seed": "martial-6-10",
+      "outcome": "enemy",
+      "rounds": 9,
+      "commands": 29
+    },
+    {
+      "a": "Samurai",
+      "b": "Warden",
+      "seed": "martial-6-10",
+      "outcome": "ally",
+      "rounds": 9,
+      "commands": 29
+    },
+    {
+      "a": "Warden",
+      "b": "Pirate",
+      "seed": "martial-6-11",
+      "outcome": "enemy",
+      "rounds": 12,
+      "commands": 40
+    },
+    {
+      "a": "Pirate",
+      "b": "Warden",
+      "seed": "martial-6-11",
+      "outcome": "ally",
+      "rounds": 12,
+      "commands": 40
+    },
+    {
+      "a": "Warden",
+      "b": "Brigadier",
+      "seed": "martial-6-12",
+      "outcome": "ally",
+      "rounds": 14,
+      "commands": 47
+    },
+    {
+      "a": "Brigadier",
+      "b": "Warden",
+      "seed": "martial-6-12",
+      "outcome": "enemy",
+      "rounds": 14,
+      "commands": 47
+    },
+    {
+      "a": "Warden",
+      "b": "Privateer",
+      "seed": "martial-6-13",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 19
+    },
+    {
+      "a": "Privateer",
+      "b": "Warden",
+      "seed": "martial-6-13",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 19
+    },
+    {
+      "a": "Warden",
+      "b": "Spellblade",
+      "seed": "martial-6-14",
+      "outcome": "ally",
+      "rounds": 9,
+      "commands": 32
+    },
+    {
+      "a": "Spellblade",
+      "b": "Warden",
+      "seed": "martial-6-14",
+      "outcome": "enemy",
+      "rounds": 9,
+      "commands": 32
+    },
+    {
+      "a": "Warden",
+      "b": "Skaldblade",
+      "seed": "martial-6-15",
+      "outcome": "ally",
+      "rounds": 11,
+      "commands": 39
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Warden",
+      "seed": "martial-6-15",
+      "outcome": "enemy",
+      "rounds": 11,
+      "commands": 39
+    },
+    {
+      "a": "Warden",
+      "b": "Shadowguard",
+      "seed": "martial-6-16",
+      "outcome": "ally",
+      "rounds": 11,
+      "commands": 39
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Warden",
+      "seed": "martial-6-16",
+      "outcome": "enemy",
+      "rounds": 11,
+      "commands": 39
+    },
+    {
+      "a": "Warden",
+      "b": "Swashbuckler",
+      "seed": "martial-6-17",
+      "outcome": "enemy",
+      "rounds": 9,
+      "commands": 30
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Warden",
+      "seed": "martial-6-17",
+      "outcome": "ally",
+      "rounds": 9,
+      "commands": 30
+    },
+    {
+      "a": "Reaper",
+      "b": "Gunslinger",
+      "seed": "martial-7-8",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 21
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Reaper",
+      "seed": "martial-7-8",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 21
+    },
+    {
+      "a": "Reaper",
+      "b": "Ninja",
+      "seed": "martial-7-9",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Ninja",
+      "b": "Reaper",
+      "seed": "martial-7-9",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Reaper",
+      "b": "Samurai",
+      "seed": "martial-7-10",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Samurai",
+      "b": "Reaper",
+      "seed": "martial-7-10",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Reaper",
+      "b": "Pirate",
+      "seed": "martial-7-11",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Pirate",
+      "b": "Reaper",
+      "seed": "martial-7-11",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Reaper",
+      "b": "Brigadier",
+      "seed": "martial-7-12",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Brigadier",
+      "b": "Reaper",
+      "seed": "martial-7-12",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Reaper",
+      "b": "Privateer",
+      "seed": "martial-7-13",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Privateer",
+      "b": "Reaper",
+      "seed": "martial-7-13",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Reaper",
+      "b": "Spellblade",
+      "seed": "martial-7-14",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Spellblade",
+      "b": "Reaper",
+      "seed": "martial-7-14",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 21
+    },
+    {
+      "a": "Reaper",
+      "b": "Skaldblade",
+      "seed": "martial-7-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Reaper",
+      "seed": "martial-7-15",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Reaper",
+      "b": "Shadowguard",
+      "seed": "martial-7-16",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Reaper",
+      "seed": "martial-7-16",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Reaper",
+      "b": "Swashbuckler",
+      "seed": "martial-7-17",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Reaper",
+      "seed": "martial-7-17",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Ninja",
+      "seed": "martial-8-9",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 16
+    },
+    {
+      "a": "Ninja",
+      "b": "Gunslinger",
+      "seed": "martial-8-9",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 16
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Samurai",
+      "seed": "martial-8-10",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 14
+    },
+    {
+      "a": "Samurai",
+      "b": "Gunslinger",
+      "seed": "martial-8-10",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 14
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Pirate",
+      "seed": "martial-8-11",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 23
+    },
+    {
+      "a": "Pirate",
+      "b": "Gunslinger",
+      "seed": "martial-8-11",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 23
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Brigadier",
+      "seed": "martial-8-12",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Brigadier",
+      "b": "Gunslinger",
+      "seed": "martial-8-12",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 15
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Privateer",
+      "seed": "martial-8-13",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Privateer",
+      "b": "Gunslinger",
+      "seed": "martial-8-13",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Spellblade",
+      "seed": "martial-8-14",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 24
+    },
+    {
+      "a": "Spellblade",
+      "b": "Gunslinger",
+      "seed": "martial-8-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 24
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Skaldblade",
+      "seed": "martial-8-15",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 36
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Gunslinger",
+      "seed": "martial-8-15",
+      "outcome": "enemy",
+      "rounds": 8,
+      "commands": 36
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Shadowguard",
+      "seed": "martial-8-16",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 14
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Gunslinger",
+      "seed": "martial-8-16",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 14
+    },
+    {
+      "a": "Gunslinger",
+      "b": "Swashbuckler",
+      "seed": "martial-8-17",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 16
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Gunslinger",
+      "seed": "martial-8-17",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 14
+    },
+    {
+      "a": "Ninja",
+      "b": "Samurai",
+      "seed": "martial-9-10",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Samurai",
+      "b": "Ninja",
+      "seed": "martial-9-10",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Ninja",
+      "b": "Pirate",
+      "seed": "martial-9-11",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Pirate",
+      "b": "Ninja",
+      "seed": "martial-9-11",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Ninja",
+      "b": "Brigadier",
+      "seed": "martial-9-12",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 10
+    },
+    {
+      "a": "Brigadier",
+      "b": "Ninja",
+      "seed": "martial-9-12",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 10
+    },
+    {
+      "a": "Ninja",
+      "b": "Privateer",
+      "seed": "martial-9-13",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 9
+    },
+    {
+      "a": "Privateer",
+      "b": "Ninja",
+      "seed": "martial-9-13",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 9
+    },
+    {
+      "a": "Ninja",
+      "b": "Spellblade",
+      "seed": "martial-9-14",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 19
+    },
+    {
+      "a": "Spellblade",
+      "b": "Ninja",
+      "seed": "martial-9-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 19
+    },
+    {
+      "a": "Ninja",
+      "b": "Skaldblade",
+      "seed": "martial-9-15",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 30
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Ninja",
+      "seed": "martial-9-15",
+      "outcome": "enemy",
+      "rounds": 8,
+      "commands": 30
+    },
+    {
+      "a": "Ninja",
+      "b": "Shadowguard",
+      "seed": "martial-9-16",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Ninja",
+      "seed": "martial-9-16",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Ninja",
+      "b": "Swashbuckler",
+      "seed": "martial-9-17",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Ninja",
+      "seed": "martial-9-17",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Samurai",
+      "b": "Pirate",
+      "seed": "martial-10-11",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Pirate",
+      "b": "Samurai",
+      "seed": "martial-10-11",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Samurai",
+      "b": "Brigadier",
+      "seed": "martial-10-12",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 23
+    },
+    {
+      "a": "Brigadier",
+      "b": "Samurai",
+      "seed": "martial-10-12",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 23
+    },
+    {
+      "a": "Samurai",
+      "b": "Privateer",
+      "seed": "martial-10-13",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 11
+    },
+    {
+      "a": "Privateer",
+      "b": "Samurai",
+      "seed": "martial-10-13",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 8
+    },
+    {
+      "a": "Samurai",
+      "b": "Spellblade",
+      "seed": "martial-10-14",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Spellblade",
+      "b": "Samurai",
+      "seed": "martial-10-14",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Samurai",
+      "b": "Skaldblade",
+      "seed": "martial-10-15",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Samurai",
+      "seed": "martial-10-15",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Samurai",
+      "b": "Shadowguard",
+      "seed": "martial-10-16",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 16
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Samurai",
+      "seed": "martial-10-16",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 16
+    },
+    {
+      "a": "Samurai",
+      "b": "Swashbuckler",
+      "seed": "martial-10-17",
+      "outcome": "ally",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Samurai",
+      "seed": "martial-10-17",
+      "outcome": "enemy",
+      "rounds": 3,
+      "commands": 11
+    },
+    {
+      "a": "Pirate",
+      "b": "Brigadier",
+      "seed": "martial-11-12",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 19
+    },
+    {
+      "a": "Brigadier",
+      "b": "Pirate",
+      "seed": "martial-11-12",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 19
+    },
+    {
+      "a": "Pirate",
+      "b": "Privateer",
+      "seed": "martial-11-13",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Privateer",
+      "b": "Pirate",
+      "seed": "martial-11-13",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 18
+    },
+    {
+      "a": "Pirate",
+      "b": "Spellblade",
+      "seed": "martial-11-14",
+      "outcome": "ally",
+      "rounds": 6,
+      "commands": 20
+    },
+    {
+      "a": "Spellblade",
+      "b": "Pirate",
+      "seed": "martial-11-14",
+      "outcome": "enemy",
+      "rounds": 6,
+      "commands": 20
+    },
+    {
+      "a": "Pirate",
+      "b": "Skaldblade",
+      "seed": "martial-11-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 23
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Pirate",
+      "seed": "martial-11-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 22
+    },
+    {
+      "a": "Pirate",
+      "b": "Shadowguard",
+      "seed": "martial-11-16",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Pirate",
+      "seed": "martial-11-16",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Pirate",
+      "b": "Swashbuckler",
+      "seed": "martial-11-17",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Pirate",
+      "seed": "martial-11-17",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Brigadier",
+      "b": "Privateer",
+      "seed": "martial-12-13",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Privateer",
+      "b": "Brigadier",
+      "seed": "martial-12-13",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 14
+    },
+    {
+      "a": "Brigadier",
+      "b": "Spellblade",
+      "seed": "martial-12-14",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Spellblade",
+      "b": "Brigadier",
+      "seed": "martial-12-14",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 14
+    },
+    {
+      "a": "Brigadier",
+      "b": "Skaldblade",
+      "seed": "martial-12-15",
+      "outcome": "ally",
+      "rounds": 9,
+      "commands": 32
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Brigadier",
+      "seed": "martial-12-15",
+      "outcome": "enemy",
+      "rounds": 9,
+      "commands": 32
+    },
+    {
+      "a": "Brigadier",
+      "b": "Shadowguard",
+      "seed": "martial-12-16",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Brigadier",
+      "seed": "martial-12-16",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Brigadier",
+      "b": "Swashbuckler",
+      "seed": "martial-12-17",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Brigadier",
+      "seed": "martial-12-17",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 18
+    },
+    {
+      "a": "Privateer",
+      "b": "Spellblade",
+      "seed": "martial-13-14",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Spellblade",
+      "b": "Privateer",
+      "seed": "martial-13-14",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 15
+    },
+    {
+      "a": "Privateer",
+      "b": "Skaldblade",
+      "seed": "martial-13-15",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Privateer",
+      "seed": "martial-13-15",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 21
+    },
+    {
+      "a": "Privateer",
+      "b": "Shadowguard",
+      "seed": "martial-13-16",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Privateer",
+      "seed": "martial-13-16",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Privateer",
+      "b": "Swashbuckler",
+      "seed": "martial-13-17",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 11
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Privateer",
+      "seed": "martial-13-17",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 11
+    },
+    {
+      "a": "Spellblade",
+      "b": "Skaldblade",
+      "seed": "martial-14-15",
+      "outcome": "ally",
+      "rounds": 8,
+      "commands": 29
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Spellblade",
+      "seed": "martial-14-15",
+      "outcome": "enemy",
+      "rounds": 8,
+      "commands": 29
+    },
+    {
+      "a": "Spellblade",
+      "b": "Shadowguard",
+      "seed": "martial-14-16",
+      "outcome": "enemy",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Spellblade",
+      "seed": "martial-14-16",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Spellblade",
+      "b": "Swashbuckler",
+      "seed": "martial-14-17",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Spellblade",
+      "seed": "martial-14-17",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Shadowguard",
+      "seed": "martial-15-16",
+      "outcome": "enemy",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Skaldblade",
+      "seed": "martial-15-16",
+      "outcome": "ally",
+      "rounds": 7,
+      "commands": 25
+    },
+    {
+      "a": "Skaldblade",
+      "b": "Swashbuckler",
+      "seed": "martial-15-17",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Skaldblade",
+      "seed": "martial-15-17",
+      "outcome": "ally",
+      "rounds": 5,
+      "commands": 17
+    },
+    {
+      "a": "Shadowguard",
+      "b": "Swashbuckler",
+      "seed": "martial-16-17",
+      "outcome": "ally",
+      "rounds": 4,
+      "commands": 13
+    },
+    {
+      "a": "Swashbuckler",
+      "b": "Shadowguard",
+      "seed": "martial-16-17",
+      "outcome": "enemy",
+      "rounds": 5,
+      "commands": 17
+    }
+  ],
+  "summary": [
+    {
+      "n": "Knight",
+      "w": 32,
+      "l": 2,
+      "d": 0,
+      "winRate": 94.1,
+      "avgRounds": 5.65,
+      "skillUses": 122
+    },
+    {
+      "n": "Samurai",
+      "w": 32,
+      "l": 2,
+      "d": 0,
+      "winRate": 94.1,
+      "avgRounds": 4.71,
+      "skillUses": 108
+    },
+    {
+      "n": "Brigadier",
+      "w": 28,
+      "l": 6,
+      "d": 0,
+      "winRate": 82.4,
+      "avgRounds": 6.18,
+      "skillUses": 54
+    },
+    {
+      "n": "Swashbuckler",
+      "w": 28,
+      "l": 6,
+      "d": 0,
+      "winRate": 82.4,
+      "avgRounds": 4.68,
+      "skillUses": 79
+    },
+    {
+      "n": "Shadowguard",
+      "w": 26,
+      "l": 8,
+      "d": 0,
+      "winRate": 76.5,
+      "avgRounds": 5.26,
+      "skillUses": 42
+    },
+    {
+      "n": "Warden",
+      "w": 24,
+      "l": 10,
+      "d": 0,
+      "winRate": 70.6,
+      "avgRounds": 8.59,
+      "skillUses": 224
+    },
+    {
+      "n": "Fighter",
+      "w": 23,
+      "l": 11,
+      "d": 0,
+      "winRate": 67.6,
+      "avgRounds": 6.21,
+      "skillUses": 236
+    },
+    {
+      "n": "Privateer",
+      "w": 20,
+      "l": 14,
+      "d": 0,
+      "winRate": 58.8,
+      "avgRounds": 4.68,
+      "skillUses": 66
+    },
+    {
+      "n": "Reaper",
+      "w": 16,
+      "l": 18,
+      "d": 0,
+      "winRate": 47.1,
+      "avgRounds": 5,
+      "skillUses": 157
+    },
+    {
+      "n": "Gunslinger",
+      "w": 15,
+      "l": 19,
+      "d": 0,
+      "winRate": 44.1,
+      "avgRounds": 4.68,
+      "skillUses": 276
+    },
+    {
+      "n": "Pirate",
+      "w": 14,
+      "l": 20,
+      "d": 0,
+      "winRate": 41.2,
+      "avgRounds": 5.88,
+      "skillUses": 148
+    },
+    {
+      "n": "Spellblade",
+      "w": 13,
+      "l": 21,
+      "d": 0,
+      "winRate": 38.2,
+      "avgRounds": 5.5,
+      "skillUses": 141
+    },
+    {
+      "n": "Rogue",
+      "w": 10,
+      "l": 24,
+      "d": 0,
+      "winRate": 29.4,
+      "avgRounds": 4.91,
+      "skillUses": 152
+    },
+    {
+      "n": "Ninja",
+      "w": 8,
+      "l": 26,
+      "d": 0,
+      "winRate": 23.5,
+      "avgRounds": 4.41,
+      "skillUses": 148
+    },
+    {
+      "n": "Archer",
+      "w": 7,
+      "l": 27,
+      "d": 0,
+      "winRate": 20.6,
+      "avgRounds": 5.15,
+      "skillUses": 137
+    },
+    {
+      "n": "Scout",
+      "w": 7,
+      "l": 27,
+      "d": 0,
+      "winRate": 20.6,
+      "avgRounds": 4.94,
+      "skillUses": 148
+    },
+    {
+      "n": "Skaldblade",
+      "w": 3,
+      "l": 31,
+      "d": 0,
+      "winRate": 8.8,
+      "avgRounds": 8.56,
+      "skillUses": 263
+    },
+    {
+      "n": "Monk",
+      "w": 0,
+      "l": 34,
+      "d": 0,
+      "winRate": 0,
+      "avgRounds": 8.62,
+      "skillUses": 284
+    }
+  ]
+}

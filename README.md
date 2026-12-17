@@ -41,3 +41,7 @@ See [Core Mechanical Ruleset v0.1](docs/mechanical-ruleset-v0.1.md) and its [ina
 ## Approved isolated playtest
 
 Open [Ruleset Playtest](playtest.html) for the approved R01–R09 prototype. See [implementation and limitations](docs/playtest-v0.1.md). Existing modes are unchanged.
+
+## Martial ability playtest
+
+Open [Martial Playtest](martial-playtest.html). [Mechanical audit and provisional interpretations](docs/martial-playtest-v0.1.md) and [mirrored duel results](docs/martial-balance-v0.1.json). Earlier modes and saves remain separate.
