@@ -156,7 +156,7 @@ test('cross-mode large board save and blocked placement validation',()=>{
  a.applyBuilderMap({grid:{width:20,height:20},tiles:Array.from({length:20},()=>Array(20).fill('plain'))});
  a.importParty({allies:[{tpl:'Knight',pos:{x:0,y:0}}],enemies:[{tpl:'Magician',pos:{x:19,y:19}}]});a.startBattle();
  const save=a.snapshotBattle();b.restoreBattle(save);
- assert.equal(b.GRID.w,20);assert.equal(b.GRID.h,20);assert.deepEqual(b.snapshotBattle(),save);
+ assert.equal(b.GRID.shapeOptions.width,20);assert.equal(b.GRID.shapeOptions.height,20);assert.equal(b.GRID.w,a.GRID.w);assert.equal(b.GRID.h,a.GRID.h);assert.deepEqual(b.snapshotBattle(),save);
  const bad=JSON.parse(JSON.stringify(save));bad.grid.obstacles.push('0,0');
  assert.throws(()=>b.restoreBattle(bad));assert.deepEqual(b.snapshotBattle(),save);
 });
