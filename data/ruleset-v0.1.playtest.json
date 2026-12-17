@@ -1,0 +1,152 @@
+{
+  "version": "0.1-playtest.1",
+  "status": "owner-approved-isolated-playtest",
+  "baselineCommit": "4a847d47b30928bd810f9598589e3f34d7f8e8cd",
+  "active": false,
+  "attributes": [
+    "STR",
+    "DEX",
+    "CON",
+    "INT",
+    "WIS",
+    "CHA",
+    "FAE",
+    "DREAM"
+  ],
+  "battlefield": {
+    "grid": "hex",
+    "fog": false,
+    "terrain": {
+      "plain": {
+        "cost": 1,
+        "atk": 0,
+        "def": 0,
+        "pass": true
+      },
+      "road": {
+        "cost": 1,
+        "atk": 0,
+        "def": 0,
+        "pass": true
+      },
+      "forest": {
+        "cost": 2,
+        "atk": 0,
+        "def": 2,
+        "pass": true
+      },
+      "hill": {
+        "cost": 2,
+        "atk": 2,
+        "def": 0,
+        "pass": true
+      },
+      "swamp": {
+        "cost": 3,
+        "atk": -2,
+        "def": 0,
+        "pass": true
+      },
+      "water": {
+        "cost": null,
+        "atk": 0,
+        "def": 0,
+        "pass": false
+      }
+    }
+  },
+  "proposal": {
+    "ap": {
+      "sourceDefault": 2,
+      "refresh": "activation-start",
+      "basicCosts": {
+        "move": 1,
+        "strike": 1,
+        "defend": 1,
+        "disengage": 1,
+        "end": 0
+      },
+      "voluntaryDamageActionsPerActivation": 1,
+      "bonusCap": 1
+    },
+    "ep": {
+      "name": "Engagement Points",
+      "battleStart": 0,
+      "sourceDefaultCap": 1,
+      "activationRegen": 1,
+      "adjacentBonus": 1,
+      "sharedWithSkills": true,
+      "reactionCost": 1,
+      "carry": true
+    },
+    "movement": {
+      "budget": "source-MOV-per-activation",
+      "split": true,
+      "rootBlocksVoluntary": true
+    },
+    "initiative": {
+      "order": "effective-SPD-desc-then-stable-ID",
+      "queue": "fixed-per-round",
+      "quickdraw": "next-round-first"
+    },
+    "reactions": {
+      "maxPerCommand": 1,
+      "chains": false,
+      "disengageCancels": 1
+    },
+    "damage": {
+      "defenseFactor": 0.7,
+      "varianceMin": -2,
+      "varianceMax": 2,
+      "minimum": 1
+    },
+    "status": {
+      "duration": "subsequent-target-activations",
+      "sameNameStacking": false,
+      "cooldown": "subsequent-own-activations",
+      "staggerApPenalty": 1
+    },
+    "skills": {
+      "activeSlots": 3,
+      "zeroCostOncePerActivation": true,
+      "passivesSeparate": true,
+      "defaultFriendlyFire": false
+    },
+    "progression": {
+      "status": "approved-for-playtest",
+      "maxLevel": 20,
+      "xpStep": 100,
+      "advancedLevel": 5,
+      "prestigeLevel": 10,
+      "applyGrowth": false,
+      "skirmishPersistentXp": false
+    }
+  },
+  "unresolved": [
+    "D01",
+    "D02",
+    "D03",
+    "D04"
+  ],
+  "approved": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+  ],
+  "enabledOnlyIn": "playtest.html",
+  "prioritySkills": [
+    "Taunt",
+    "Shield Wall",
+    "Power Strike",
+    "Heal",
+    "Pinning Shot",
+    "Quickdraw",
+    "Life Leech"
+  ]
+}

@@ -44,5 +44,15 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_unified_save_v1')).snapshot.units.length),2);
   await page.setViewportSize({width:390,height:844});await page.locator('#board .cell').first().waitFor();await page.setViewportSize({width:1440,height:900});
  }
+ await page.goto(base+'playtest.html');
+ await page.locator('#ally option').first().waitFor({state:'attached'});
+ await page.locator('#start').click();
+ await page.locator('#board polygon').first().waitFor();assert.ok((await page.locator('#actor').innerText()).includes('AP 2'));
+ await page.locator('#ai-step').click();await page.locator('#save').click();
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_playtest_replay_v01')));assert.equal(saved.version,'0.1-playtest.1');assert.equal(saved.commands.length,1);
+ await page.reload();await page.locator('#ally option').first().waitFor({state:'attached'});await page.locator('#load').click();assert.ok((await page.locator('#status').innerText()).includes('Verified replay'));
+ await page.locator('#undo').click();await page.locator('#save').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_playtest_replay_v01')).commands.length),0);
+ await page.locator('#ai-battle').click();assert.ok((await page.locator('#battle-title').innerText()).includes('Result:'));
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('#board').isVisible());
  assert.deepEqual(errors,[],'browser JavaScript errors');console.log('Browser smoke passed.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

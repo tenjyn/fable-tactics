@@ -37,3 +37,7 @@ See [class registry and progression notes](docs/phase-3.md) and [full class audi
 ## Mechanical ruleset (draft)
 
 See [Core Mechanical Ruleset v0.1](docs/mechanical-ruleset-v0.1.md) and its [inactive proposed rules profile](data/ruleset-v0.1.proposed.json). No draft rules are activated in the game; owner approval and implementation tests are required.
+
+## Approved isolated playtest
+
+Open [Ruleset Playtest](playtest.html) for the approved R01–R09 prototype. See [implementation and limitations](docs/playtest-v0.1.md). Existing modes are unchanged.
