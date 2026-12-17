@@ -1,20 +1,27 @@
-# Fable Tactics
+# Fable Tactics — Unified Edition (integration preview)
 
-## Main Page
+Phase 1 establishes a single repository and imports the advanced hex-grid combat toolkit as the primary application. It does not replace the public deployment until reviewed and merged.
 
-Open `main.html` in a browser to learn the rules and how to start a match.
+## Start locally
 
-## Dashboard
+Serve this directory using a static HTTP server (e.g. `python -m http.server 8000`) and open `http://localhost:8000/`. The class compendium uses native JavaScript modules; do not open it directly with file://.
 
-The dashboard (`dashboard.html`) lets you inspect piece stats and launch a game.
+- Start: `start.html`
+- Combat: `combat-sim.html`
+- Quick Start: `quickstart.html`
+- Party Builder: `selector.html`
+- Game Setup: `game-setup.html`
+- Battlemap Builder: `board-builder.html`
+- Unit Icons: `unit-icons.html`
+- Class Compendium: `class-compendium.html`
 
-## Testing
+## Imported components
 
-Install dependencies and run the test suite with:
+- Primary Combat pages and combat class data retain their original rules and file layout.
+- `src/core/engine.mjs` is the experimental Tactical Fable engine, staged for Phase 2; it is not yet used by Combat.
+- `data/class-progression.mjs` contains extracted class advancement records; the class compendium reads these and the existing combat roster without changing either.
+- `src/characters/ClassExplorer.jsx` retains the extracted React reference component; the browser-ready compendium uses vanilla JS instead.
+- `legacy/` preserves original source snapshots, including the known-broken classic and experimental apps. They are not supported play modes yet.
+- The original Jest tests and lockfile live in `legacy/classic/`; run `npm ci && npm test` there. These tests cover the original engine only.
 
-```bash
-npm install
-npm test
-```
-
-The test suite uses [Jest](https://jestjs.io/) to cover core game engine functions such as setup, movement, and combat resolution.
+See [source provenance](docs/source-snapshots.json) and [integration notes](docs/phase-1.md). No class tier or balance decisions were made in this phase.
