@@ -1,6 +1,11 @@
+import {createGrid} from './grid.mjs';
+import {TERRAIN,normalizeBuilderTerrainId,sanitizeTerrainId} from './terrain.mjs';
+import {createPathfinding} from './pathfinding.mjs';
+import {createRules} from './combat-state.mjs';
+import {nextInitiative} from './rules.mjs';
+import {performAiTurn} from './ai.mjs';
 import { createSession, createSave, parseSave, SAVE_KEY } from '../core/session.mjs';
 import { normalizeParty, normalizeMap, PARTY_KEY, ENCOUNTER_KEY, MAP_KEY, escapeHtml } from '../core/contracts.mjs';
-import { calculateDamage, compareInitiative, nextInitiative } from './rules.mjs';
 const MODE=document.body.dataset.combatMode || 'advanced';
 const session=createSession(new URLSearchParams(location.search).get('seed') ?? String(Date.now()));
 let aiEpoch=0, aiTimer=null;
@@ -57,20 +62,7 @@ const SPRITES = (()=>{
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const rand=(a,b)=>Math.floor(session.random()*(b-a+1))+a;
 const choice=(arr)=>arr[Math.floor(session.random()*arr.length)];
-const GRID = {
-  shapeKey:'hex',
-  shapeOptions:{ radius:4 },
-  radius: 4,
-  w: 0,
-  h: 0,
-  cell: 72,
-  desiredCell: 72,
-  originX: 0,
-  originY: 0,
-  playable: new Set(),
-  obstacles: new Set(),
-  terrain: new Map(),
-};
+const {GRID, key, SQRT3, BOARD_SHAPES, findBoardShape, setGridShape, setGridRadius, isPlayableHex, hasObs, offsetToAxial, axialToOffset, offsetToCube, cubeToOffset, centerHex, inBounds, hexDistance, dist, inRange, isAdjacent, hexNeighbors, nearestPlayable, computeHexGeometry, hexPolygonPoints, lineCells, clearLine}=createGrid(MODE);
 let boardHintDefault='';
 const MOVE_PREVIEW={
   active:false,
@@ -79,260 +71,7 @@ const MOVE_PREVIEW={
   destKey:null,
   cost:null,
 };
-const key=(x,y)=>`${x},${y}`;
-const SQRT3 = Math.sqrt(3);
-const HEX_AXIAL_DIRS = [
-  {q:+1,r:0},
-  {q:+1,r:-1},
-  {q:0,r:-1},
-  {q:-1,r:0},
-  {q:-1,r:+1},
-  {q:0,r:+1},
-];
-function axialToOffsetRaw(q,r){
-  const x = q;
-  const y = r + (q - (q & 1)) / 2;
-  return {x,y};
-}
-function offsetToAxialRaw(x,y){
-  const q = x;
-  const r = y - (x - (x & 1)) / 2;
-  return {q,r};
-}
-function makeEmptyMask(){
-  return {originX:0, originY:0, width:0, height:0, playable:new Set()};
-}
-function maskFromOffsets(offsets){
-  if(!offsets || !offsets.length) return makeEmptyMask();
-  const unique=[];
-  const seen=new Set();
-  for(const pos of offsets){
-    if(!pos) continue;
-    const x=Math.round(pos.x);
-    const y=Math.round(pos.y);
-    const k=`${x},${y}`;
-    if(seen.has(k)) continue;
-    seen.add(k);
-    unique.push({x,y});
-  }
-  if(!unique.length) return makeEmptyMask();
-  let minX=Infinity, maxX=-Infinity, minY=Infinity, maxY=-Infinity;
-  for(const {x,y} of unique){
-    if(x<minX) minX=x;
-    if(x>maxX) maxX=x;
-    if(y<minY) minY=y;
-    if(y>maxY) maxY=y;
-  }
-  const width = maxX - minX + 1;
-  const height = maxY - minY + 1;
-  const playable=new Set();
-  const normalized=unique.map(({x,y})=>{
-    const nx=x-minX;
-    const ny=y-minY;
-    playable.add(key(nx,ny));
-    return {x:nx,y:ny};
-  });
-  const centerX=(width-1)/2;
-  const centerY=(height-1)/2;
-  let origin=normalized[0];
-  let best=Infinity;
-  for(const pos of normalized){
-    const dx=pos.x-centerX;
-    const dy=pos.y-centerY;
-    const d=Math.hypot(dx,dy);
-    if(d<best){ best=d; origin=pos; }
-  }
-  return {
-    originX:origin.x,
-    originY:origin.y,
-    width,
-    height,
-    playable,
-  };
-}
-function maskFromAxials(axials){
-  if(!axials || !axials.length) return makeEmptyMask();
-  const offsets=axials.map(({q,r})=>axialToOffsetRaw(q,r));
-  return maskFromOffsets(offsets);
-}
-function computeHexMask(radius){
-  const r=Math.max(1, Math.floor(radius));
-  const coords=[];
-  for(let q=-r; q<=r; q++){
-    const rMin=Math.max(-r, -q-r);
-    const rMax=Math.min(r, -q+r);
-    for(let n=rMin; n<=rMax; n++){
-      coords.push({q, r:n});
-    }
-  }
-  return maskFromAxials(coords);
-}
-function computeParallelogramMask(width,height){
-  const w=Math.max(1, Math.floor(width));
-  const h=Math.max(1, Math.floor(height));
-  const minQ=-Math.floor((w-1)/2);
-  const minR=-Math.floor((h-1)/2);
-  const maxQ=minQ + w - 1;
-  const maxR=minR + h - 1;
-  const coords=[];
-  for(let q=minQ; q<=maxQ; q++){
-    for(let r=minR; r<=maxR; r++){
-      coords.push({q,r});
-    }
-  }
-  return maskFromAxials(coords);
-}
-function computeRingMask(radius, thickness){
-  const outer=Math.max(1, Math.floor(radius));
-  const outerMask=computeHexMask(outer);
-  const gap=Math.max(0, Math.floor(thickness));
-  if(gap<=0 || gap>=outer) return outerMask;
-  const innerMask=computeHexMask(outer-gap);
-  const playable=new Set();
-  for(const cell of outerMask.playable){
-    if(!innerMask.playable.has(cell)) playable.add(cell);
-  }
-  return {
-    originX:outerMask.originX,
-    originY:outerMask.originY,
-    width:outerMask.width,
-    height:outerMask.height,
-    playable,
-  };
-}
-function computeCustomMask(layout){
-  if(typeof layout!=='string') return makeEmptyMask();
-  const rows=layout
-    .replace(/\r/g,'')
-    .split('\n')
-    .map(row=>row.replace(/\s+$/,''));
-  const offsets=[];
-  rows.forEach((row, yIdx)=>{
-    for(let xIdx=0; xIdx<row.length; xIdx++){
-      const ch=row[xIdx];
-      if(ch==='#' || ch==='X' || ch==='x' || ch==='1'){
-        offsets.push({x:xIdx, y:yIdx});
-      }
-    }
-  });
-  return maskFromOffsets(offsets);
-}
-const BOARD_SHAPES=[
-  {
-    key:'hex',
-    label:'Hexagon',
-    controls:['radius'],
-    defaults:{ radius:4 },
-    sanitize(options){
-      const radius=Math.max(2, Math.min(6, Number.isFinite(options.radius)?Math.floor(options.radius):4));
-      return { radius };
-    },
-    create(options){
-      return computeHexMask(options.radius);
-    },
-  },
-  {
-    key:'parallelogram',
-    label:'Parallelogram',
-    controls:['width','height'],
-    defaults:{ width:9, height:9 },
-    sanitize(options){
-      const width=Math.max(3, Math.min(MODE==='quickstart'?15:30, Number.isFinite(options.width)?Math.floor(options.width):9));
-      const height=Math.max(3, Math.min(MODE==='quickstart'?15:30, Number.isFinite(options.height)?Math.floor(options.height):9));
-      return { width, height };
-    },
-    create(options){
-      return computeParallelogramMask(options.width, options.height);
-    },
-  },
-  {
-    key:'ring',
-    label:'Ring',
-    controls:['radius','thickness'],
-    defaults:{ radius:4, thickness:1 },
-    sanitize(options){
-      const radius=Math.max(2, Math.min(6, Number.isFinite(options.radius)?Math.floor(options.radius):4));
-      const thickness=Math.max(1, Math.min(radius-1, Number.isFinite(options.thickness)?Math.floor(options.thickness):1));
-      return { radius, thickness };
-    },
-    create(options){
-      return computeRingMask(options.radius, options.thickness);
-    },
-  },
-  {
-    key:'custom',
-    label:'Custom Layout',
-    controls:['layout'],
-    defaults:{ layout:'..###..\n.#####.\n..###..' },
-    sanitize(options){
-      const raw=typeof options.layout==='string' ? options.layout : '';
-      const layout=raw.replace(/\r/g,'').split('\n').map(row=>row.replace(/\s+$/,'')).join('\n').trim();
-      return { layout };
-    },
-    create(options){
-      return computeCustomMask(options.layout);
-    },
-  },
-];
-function findBoardShape(key){
-  return BOARD_SHAPES.find(shape=>shape.key===key) || BOARD_SHAPES[0];
-}
-function setGridShape(shapeKey, rawOptions){
-  const shape=findBoardShape(shapeKey);
-  const merged={...shape.defaults};
-  if(GRID.shapeKey===shape.key && GRID.shapeOptions){
-    Object.assign(merged, GRID.shapeOptions);
-  }
-  if(rawOptions) Object.assign(merged, rawOptions);
-  const options=shape.sanitize ? shape.sanitize(merged) : merged;
-  const mask=shape.create ? shape.create(options) : makeEmptyMask();
-  if(!mask.playable || mask.playable.size===0){
-    console.warn('Board shape produced no playable cells.');
-    return false;
-  }
-  GRID.shapeKey=shape.key;
-  GRID.shapeOptions=options;
-  if(typeof options.radius==='number') GRID.radius=options.radius;
-  GRID.originX=mask.originX;
-  GRID.originY=mask.originY;
-  GRID.w=mask.width;
-  GRID.h=mask.height;
-  GRID.playable=mask.playable;
-  return true;
-}
-function setGridRadius(radius){
-  setGridShape('hex', { radius });
-}
-setGridShape(GRID.shapeKey, GRID.shapeOptions);
-const isPlayableHex=(x,y)=>GRID.playable.has(key(x,y));
-const hasObs=(x,y)=>isPlayableHex(x,y) && GRID.obstacles.has(key(x,y));
-function offsetToAxial(x,y){
-  const adjX = x - GRID.originX;
-  const adjY = y - GRID.originY;
-  const q = adjX;
-  const r = adjY - (adjX - (adjX & 1)) / 2;
-  return {q,r};
-}
-function axialToOffset(q,r){
-  const x = q + GRID.originX;
-  const y = r + (q - (q & 1)) / 2 + GRID.originY;
-  return {x,y};
-}
-function offsetToCube(x,y){
-  const axial = offsetToAxial(x,y);
-  const q = axial.q;
-  const r = axial.r;
-  return {x:q, y:-q - r, z:r};
-}
-function cubeToOffset(cube){
-  return axialToOffset(cube.x, cube.z);
-}
-function centerHex(){
-  return axialToOffset(0,0);
-}
-function inBounds(x,y){
-  return isPlayableHex(x,y);
-}
+
 function clampGridState(){
   const isPlayableKey=(k)=>{
     const [x,y]=k.split(',').map(Number);
@@ -349,128 +88,11 @@ function clampGridState(){
     }
   }
 }
-function hexDistance(a,b){
-  const ac = offsetToCube(a.x,a.y);
-  const bc = offsetToCube(b.x,b.y);
-  return Math.max(
-    Math.abs(ac.x - bc.x),
-    Math.abs(ac.y - bc.y),
-    Math.abs(ac.z - bc.z)
-  );
-}
-const dist=(a,b)=>hexDistance(a,b);
-const inRange=(u,t,r)=>hexDistance(u.pos,t.pos)<=r;
-const isAdjacent=(a,b)=>hexDistance(a,b)===1;
-function hexNeighbors(x,y){
-  const axial = offsetToAxial(x,y);
-  return HEX_AXIAL_DIRS.map(dir=>axialToOffset(axial.q + dir.q, axial.r + dir.r));
-}
-function nearestPlayable(x,y){
-  if(isPlayableHex(x,y)) return {x,y};
-  let best=null, bestDist=Infinity;
-  for(const k of GRID.playable){
-    const [px,py]=k.split(',').map(Number);
-    const cand={x:px,y:py};
-    const d=dist({x, y}, cand);
-    if(d<bestDist){
-      bestDist=d;
-      best=cand;
-    }
-  }
-  return best;
-}
-function computeHexGeometry(cellSize){
-  const cellHeight = cellSize * SQRT3 / 2;
-  const hasCells = GRID.playable.size > 0;
-  if(!hasCells){
-    return { positions:[], width:0, height:0, offsetX:0, offsetY:0, cellHeight };
-  }
-  const positions=[];
-  let minLeft=Infinity, minTop=Infinity, maxRight=-Infinity, maxBottom=-Infinity;
-  for(let y=0;y<GRID.h;y++){
-    positions[y]=[];
-    for(let x=0;x<GRID.w;x++){
-      if(!isPlayableHex(x,y)){
-        positions[y][x]=null;
-        continue;
-      }
-      const axial = offsetToAxial(x,y);
-      const centerX = (cellSize * 0.75) * axial.q;
-      const centerY = cellHeight * (axial.r + axial.q/2);
-      const left = centerX - cellSize/2;
-      const top = centerY - cellHeight/2;
-      const right = left + cellSize;
-      const bottom = top + cellHeight;
-      positions[y][x]={left, top};
-      if(left<minLeft) minLeft=left;
-      if(top<minTop) minTop=top;
-      if(right>maxRight) maxRight=right;
-      if(bottom>maxBottom) maxBottom=bottom;
-    }
-  }
-  return {
-    positions,
-    width: maxRight - minLeft,
-    height: maxBottom - minTop,
-    offsetX: -minLeft,
-    offsetY: -minTop,
-    cellHeight
-  };
-}
 
 let BOARD_BASE_ID=0;
-function hexPolygonPoints(cx, cy, radius){
-  const pts=[];
-  for(let i=0;i<6;i++){
-    const angle=Math.PI/180*(60*i - 30);
-    const x=cx + radius*Math.cos(angle);
-    const y=cy + radius*Math.sin(angle);
-    pts.push(`${x.toFixed(2)},${y.toFixed(2)}`);
-  }
-  return pts.join(' ');
-}
-const TERRAIN = {
-  plain:{cost:1, atk:0, def:0, pass:true},
-  forest:{cost:2, atk:0, def:+2, pass:true},
-  hill:{cost:2, atk:+2, def:0, pass:true},
-  road:{cost:1, atk:0, def:0, pass:true},
-  swamp:{cost:3, atk:-2, def:0, pass:true},
-  water:{cost:999, atk:0, def:0, pass:false},
-};
-
-const BUILDER_TERRAIN_ALIASES = {
-  plain:'plain',
-  plains:'plain',
-  open:'plain',
-  forest:'forest',
-  woods:'forest',
-  cover:'forest',
-  hill:'hill',
-  stone:'hill',
-  rocky:'hill',
-  road:'road',
-  path:'road',
-  trail:'road',
-  swamp:'swamp',
-  marsh:'swamp',
-  hazard:'swamp',
-  difficult:'swamp',
-  water:'water',
-  river:'water'
-};
-
-function normalizeBuilderTerrainId(id, fallback = 'plain'){
-  if(!id) return fallback;
-  const safe = String(id).trim().toLowerCase();
-  if(!safe || safe === 'default' || safe === 'null' || safe === 'undefined' || safe === 'base'){
-    return fallback;
-  }
-  if(BUILDER_TERRAIN_ALIASES[safe]) return BUILDER_TERRAIN_ALIASES[safe];
-  if(TERRAIN[safe]) return safe;
-  return fallback;
-}
 
 function applyBuilderMap(payload){
+  if(G.phase==='battle')throw new Error('Finish or reset the current battle before changing the map.');
   const data = normalizeMap(payload);
   if(!data || typeof data !== 'object'){
     throw new Error('Map payload must be an object.');
@@ -507,6 +129,7 @@ function applyBuilderMap(payload){
     throw new Error('Unable to configure grid shape from imported map.');
   }
 
+  session.clearHistory();
   GRID.obstacles.clear();
   GRID.terrain.clear();
   const base = sanitizeTerrainId(baseId);
@@ -535,10 +158,7 @@ function applyBuilderMap(payload){
   render();
 }
 
-function sanitizeTerrainId(id, fallback = 'plain'){
-  const normalized = normalizeBuilderTerrainId(id, fallback);
-  return TERRAIN[normalized] ? normalized : fallback;
-}
+
 function tAt(x,y){ return TERRAIN[GRID.terrain.get(key(x,y))||'plain']; }
 function tNameAt(x,y){ return GRID.terrain.get(key(x,y))||'plain'; }
 function shortName(n){ return n.replace(/\(.*?\)/,'').trim().split(' ')[0]; }
@@ -546,45 +166,7 @@ function getUnitAt(x,y){ return G.units.find(u=>!u.dead && u.pos && u.pos.x===x 
 function isOccupied(x,y){ return !!getUnitAt(x,y); }
 
 /* ========= LOS ========= */
-const lerp=(a,b,t)=>a + (b - a) * t;
-function cubeLerp(a,b,t){
-  return {
-    x: lerp(a.x,b.x,t),
-    y: lerp(a.y,b.y,t),
-    z: lerp(a.z,b.z,t)
-  };
-}
-function cubeRound(c){
-  let rx=Math.round(c.x), ry=Math.round(c.y), rz=Math.round(c.z);
-  const xDiff=Math.abs(rx-c.x), yDiff=Math.abs(ry-c.y), zDiff=Math.abs(rz-c.z);
-  if(xDiff>yDiff && xDiff>zDiff){
-    rx = -ry - rz;
-  }else if(yDiff>zDiff){
-    ry = -rx - rz;
-  }else{
-    rz = -rx - ry;
-  }
-  return {x:rx,y:ry,z:rz};
-}
-function lineCells(a,b){
-  const start=offsetToCube(a.x,a.y);
-  const end=offsetToCube(b.x,b.y);
-  const N=hexDistance(a,b);
-  const cells=[];
-  if(N<=1) return cells;
-  for(let i=1;i<N;i++){
-    const t=i/N;
-    const cube=cubeLerp(start,end,t);
-    const rounded=cubeRound(cube);
-    const pos=cubeToOffset(rounded);
-    cells.push(pos);
-  }
-  return cells;
-}
-function clearLine(a,b){
-  for(const c of lineCells(a,b)){ if(hasObs(c.x,c.y)) return false; }
-  return true;
-}
+
 
 /* ========= Status & Abilities ========= */
 const StatusLib={
@@ -1008,25 +590,7 @@ function makeUnit(tplKey, team, pos){
 const G={ phase:"setup", units:[], acting:null, round:1, moveMode:false, moveTargets:null, auto:false, obstacleMode:false, terrainMode:false };
 
 /* ========= Damage / Effective Stats ========= */
-function effAtk(u){ const t=u.pos? tAt(u.pos.x,u.pos.y) : TERRAIN.plain; return u.stats.atk + (u.temp.atkBuff||0) + (t.atk||0); }
-function effDef(u){ const t=u.pos? tAt(u.pos.x,u.pos.y) : TERRAIN.plain; return u.stats.def + (u.temp.defBonus||0) + (u.temp.defend?2:0) + (t.def||0); }
-function computeDamage(atk,def){ return calculateDamage(atk,def,rand); }
-function applyDamage(target,dmg,log,msg){
-  let remaining=dmg;
-  if(target.temp.shield && remaining>0){
-    const used=Math.min(target.temp.shield, remaining);
-    target.temp.shield -= used;
-    remaining -= used;
-    log(`${escapeHtml(target.name)}'s shield absorbs <span class="heal">${used}</span>.`);
-  }
-  if(remaining>0){
-    target.hp=clamp(target.hp-remaining,0,target.stats.maxHp);
-    if(msg) log(msg);
-    if(target.hp===0){ target.dead=true; log(`<b>${escapeHtml(target.name)}</b> is defeated.`); }
-  } else {
-    if(msg) log(msg.replace(/for.+/, 'but it was fully absorbed.'));
-  }
-}
+const {effAtk,effDef,computeDamage,applyDamage,living,anyLiving,initiativeScore,initiativeOrder}=createRules({tAt,TERRAIN,rand,clamp,escapeHtml,G});
 function addStatus(u,key,log){
   const tpl=StatusLib[key];
   if(!tpl) return;
@@ -1054,12 +618,8 @@ function cleanupStatusesEnd(u,log){
 }
 
 /* ========= Turn & Teams ========= */
-function living(team){ return G.units.filter(u=>u.team===team && !u.dead); }
-function anyLiving(team){ return living(team).length>0; }
-function initiativeOrder(){
-  return G.units.filter(u=>!u.dead).sort(compareInitiative);
-}
 
+const {neighbors,computeReachableHexes,aStar}=createPathfinding({hexNeighbors,inBounds,hasObs,tAt,isOccupied,getUnitAt,key,dist});
 /* ========= DOM ========= */
 const BOARD=document.getElementById('board');
 const PHASE=document.getElementById('phaseTitle');
@@ -1373,11 +933,11 @@ function readBoardShapeOptions(){
   }
   if(shape.controls?.includes('width') && gridWInput){
     const width=parseInt(gridWInput.value,10);
-    if(Number.isFinite(width)) options.width=width;
+    if(Number.isFinite(width)) options.width=Math.min(MODE==='quickstart'?15:30,width);
   }
   if(shape.controls?.includes('height') && gridHInput){
     const height=parseInt(gridHInput.value,10);
-    if(Number.isFinite(height)) options.height=height;
+    if(Number.isFinite(height)) options.height=Math.min(MODE==='quickstart'?15:30,height);
   }
   if(shape.controls?.includes('layout') && boardLayoutInput){
     const raw = boardLayoutInput.value || '';
@@ -1387,6 +947,7 @@ function readBoardShapeOptions(){
 }
 
 function applyBoardSettings(){
+  if(G.phase==='battle')return;
   const {shapeKey, options} = readBoardShapeOptions();
   const ok = setGridShape(shapeKey, options);
   if(!ok){
@@ -1832,7 +1393,7 @@ function renderBoard(){
           });
           cell.onclick=()=>{
             if(G.acting.statuses.some(s=>s.key==='Root')){ log(`${escapeHtml(G.acting.name)} is rooted and cannot move.`); return; }
-            if(!moveTargets.has(mk)){ return; }
+            if(G.phase!=='battle'||G.auto||G.acting?.team!=='ally'||G.acting.dead||!G.moveMode||!computeReachableHexes(G.acting)?.has(mk)||getUnitAt(x,y)){ return; }
             const beforeAdj = adjacentEnemies(G.acting).filter(e=>e.ep>0);
             G.acting.pos={x,y};
             const afterAdj = adjacentEnemies(G.acting);
@@ -2207,7 +1768,7 @@ loadPresetBtn?.addEventListener('click', ()=>{
   if(key) applyScenario(key);
 });
 
-clearBtn?.addEventListener('click', ()=>{ G.units=[]; render(); });
+clearBtn?.addEventListener('click', ()=>{ if(G.phase!=='battle'){G.units=[];G.acting=null;session.clearHistory();render();} });
 
 function importParty(raw){
   if(G.phase==='battle')throw new Error('Reset or finish the current battle before importing a party.');
@@ -2234,11 +1795,14 @@ fromSelectorBtn?.addEventListener('click', () => {
 
 function startBattle(){
   if(G.phase==='battle')return;
-  const a=living('ally').length, e=living('enemy').length;
+  const a=G.units.filter(u=>u.team==='ally').length, e=G.units.filter(u=>u.team==='enemy').length;
   if(a===0 || e===0){ alert("Place at least one Ally and one Enemy."); return; }
   cancelAI(); session.clearHistory();
   G.phase="battle"; G.round=1; G.acting=null; G.moveMode=false; G.moveTargets=null;
-  for(const u of G.units){ u.dead=false; u.hp=u.stats.maxHp; u.statuses=[]; u.temp={defBonus:0,defend:false,atkBuff:0,spdBuff:0,shield:0,quickdraw:false}; for(const a of u.abilities) a.cd=0; if(!u.pos){ autoPlace(u); } }
+  const occupied=new Set();
+  for(const u of G.units){if(u.pos){const k=key(u.pos.x,u.pos.y);if(!isPlayableHex(u.pos.x,u.pos.y)||hasObs(u.pos.x,u.pos.y)||!tAt(u.pos.x,u.pos.y).pass||occupied.has(k))u.pos=null;else occupied.add(k);}}
+  for(const u of G.units){ u.dead=false; u.hp=u.stats.maxHp; u.ep=0; u.statuses=[]; u.temp={defBonus:0,defend:false,atkBuff:0,spdBuff:0,shield:0,quickdraw:false}; for(const a of u.abilities) a.cd=0; }
+  for(const u of G.units){if(!u.pos)autoPlace(u);}
   if(G.units.some(u=>!u.pos)){G.phase='setup';alert('There are not enough free, passable tiles for every unit. Adjust the board or party.');render();return;}
   log("<i>The battle begins.</i>");
   nextTurn_init();
@@ -2448,7 +2012,7 @@ function nextTurn_advance(){
   const next=nextInitiative(G.units,G.acting);
   if(!next.actor)return endBattle();
   G.acting=next.actor;
-  if(next.wrapped) G.round++;
+  if(next.wrapped)G.round++;
   render(); startTurn();
 }
 function startTurn(){
@@ -2487,88 +2051,6 @@ function adjacentEnemies(u){
 }
 
 /* ========= A* (occupancy-aware) ========= */
-function neighbors(p, goal){
-  const out=[];
-  for(const nb of hexNeighbors(p.x,p.y)){
-    const {x,y}=nb;
-    if(!inBounds(x,y)) continue;
-    if(hasObs(x,y)) continue;
-    const terr=tAt(x,y);
-    if(!terr.pass) continue;
-    if(!(goal && x===goal.x && y===goal.y) && isOccupied(x,y)) continue;
-    out.push({x,y, cost: terr.cost});
-  }
-  return out;
-}
-
-function computeReachableHexes(unit){
-  if(!unit || !unit.pos) return null;
-  const maxMove = unit.mov ?? 0;
-  const startKey = key(unit.pos.x, unit.pos.y);
-  const costs = new Map([[startKey, 0]]);
-  if(maxMove<=0) return costs;
-  const frontier=[{x:unit.pos.x,y:unit.pos.y,cost:0}];
-  while(frontier.length){
-    frontier.sort((a,b)=>a.cost-b.cost);
-    const current=frontier.shift();
-    for(const nb of hexNeighbors(current.x,current.y)){
-      const {x:nx,y:ny}=nb;
-      if(!inBounds(nx,ny)) continue;
-      if(hasObs(nx,ny)) continue;
-      const terr=tAt(nx,ny);
-      if(!terr.pass) continue;
-      const occupant=getUnitAt(nx,ny);
-      if(occupant && occupant.id!==unit.id) continue;
-      const stepCost = terr.cost ?? 1;
-      const newCost = current.cost + stepCost;
-      if(newCost>maxMove) continue;
-      const nk=key(nx,ny);
-      if(newCost < (costs.get(nk) ?? Infinity)){
-        costs.set(nk,newCost);
-        frontier.push({x:nx,y:ny,cost:newCost});
-      }
-    }
-  }
-  return costs;
-}
-function aStar(start,goal){
-  const gScore=new Map(), fScore=new Map(), came=new Map();
-  const open=new Set([key(start.x,start.y)]);
-  gScore.set(key(start.x,start.y),0);
-  fScore.set(key(start.x,start.y), dist(start,goal));
-
-  function lowest(){
-    let bestK=null, best=Infinity;
-    for(const k of open){
-      const f=fScore.get(k) ?? Infinity;
-      if(f<best){ best=f; bestK=k; }
-    }
-    return bestK;
-  }
-  while(open.size){
-    const curK=lowest();
-    const [cx,cy]=curK.split(',').map(Number);
-    if(cx===goal.x && cy===goal.y){
-      const path=[]; let k=curK;
-      while(k){ const [x,y]=k.split(',').map(Number); path.push({x,y}); k=came.get(k); }
-      path.reverse();
-      return path;
-    }
-    open.delete(curK);
-    for(const nb of neighbors({x:cx,y:cy}, goal)){
-      const nk=key(nb.x,nb.y);
-      const tentative = (gScore.get(curK) ?? Infinity) + nb.cost;
-      if(tentative < (gScore.get(nk) ?? Infinity)){
-        came.set(nk, curK);
-        gScore.set(nk, tentative);
-        const h = dist({x:nb.x,y:nb.y}, goal);
-        fScore.set(nk, tentative + h);
-        if(!open.has(nk)) open.add(nk);
-      }
-    }
-  }
-  return null;
-}
 
 /* ========= AI ========= */
 function aiAct(){
@@ -2577,117 +2059,9 @@ function aiAct(){
   aiTimer=setTimeout(()=>{
     aiTimer=null;
     if(token!==aiEpoch||G.phase!=='battle'||G.acting?.id!==u.id||u.dead||(!G.auto&&u.team==='ally'))return;
-    const foes=living(u.team==='ally'?'enemy':'ally');
-    const ready=u.abilities.filter(a=>a.cd===0).map(a=>({a,tpl:AbilityLib[a.key]}));
-
-    // Support if useful
-    const allyPool=living(u.team);
-    const lowAlly = allyPool.slice().sort((a,b)=>(a.hp/a.stats.maxHp)-(b.hp/b.stats.maxHp))[0];
-    const canHeal = ready.find(x=>x.tpl===AbilityLib.Heal) && lowAlly && inRange(u,lowAlly,3) && clearLine(u.pos,lowAlly.pos) && lowAlly.hp<=lowAlly.stats.maxHp-10;
-    if(canHeal){ AbilityLib.Heal.use(u, lowAlly, log); ready.find(x=>x.tpl===AbilityLib.Heal).a.cd=AbilityLib.Heal.cooldown; render(); return endTurn(); }
-    const canShield = ready.find(x=>x.tpl===AbilityLib.Shield) && lowAlly && inRange(u,lowAlly,3) && clearLine(u.pos,lowAlly.pos) && (lowAlly.temp.shield||0)<8;
-    if(canShield){ AbilityLib.Shield.use(u, lowAlly, log); ready.find(x=>x.tpl===AbilityLib.Shield).a.cd=AbilityLib.Shield.cooldown; render(); return endTurn(); }
-
-    // Offensive ability
-    const damaging=ready.filter(x=>x.tpl?.target==='enemy');
-    const usable=damaging.find(x=>foes.some(t=>inRange(u,t,x.tpl.range||1) && (x.tpl.range===1 || clearLine(u.pos,t.pos))));
-    if(usable){
-      const rng=usable.tpl.range||1;
-      const cands=foes.filter(t=>inRange(u,t,rng) && (rng===1 || clearLine(u.pos,t.pos)));
-      const t=choice(cands);
-      usable.tpl.use(u,t,log); usable.a.cd=usable.tpl.cooldown||0; render(); return endTurn();
-    }
-
-    // Basic attack
-    const attackables=foes.filter(t=>inRange(u,t,u.range) && (u.range===1 || clearLine(u.pos,t.pos)));
-    if(attackables.length){
-      const t=attackables.slice().sort((a,b)=> (effDef(a)) - (effDef(b)) )[0];
-      const atk=effAtk(u), def=effDef(t);
-      const dmg=computeDamage(atk,def);
-      applyDamage(t,dmg,log,`${escapeHtml(u.name)} attacks ${escapeHtml(t.name)} for <span class="dmg">-${dmg}</span>.`);
-      render(); return endTurn();
-    }
-
-    // Disengage if threatened by EP and low HP
-    const adjThreats = adjacentEnemies(u).filter(e=>e.ep>0);
-    if(adjThreats.length && u.hp <= Math.ceil(u.stats.maxHp*0.35)){
-      u.temp.disengaged=true;
-      log(`${escapeHtml(u.name)} disengages to avoid punishment.`);
-      render(); return endTurn();
-    }
-
-    // Move via A* on the hex grid
-    const target=foes.slice().sort((a,b)=>dist(u.pos,a.pos)-dist(u.pos,b.pos))[0];
-    if(target){
-      const maxMove=u.mov ?? 0;
-      if(maxMove>0){
-        const path = aStar(u.pos, target.pos);
-        if(path && path.length>=2){
-          let remaining=maxMove;
-          let dest=null;
-          for(let i=1;i<path.length;i++){
-            const step=path[i];
-            const occ=getUnitAt(step.x,step.y);
-            if(occ && occ.id!==u.id) break;
-            const stepCost=tAt(step.x,step.y).cost ?? 1;
-            if(stepCost>remaining) break;
-            remaining-=stepCost;
-            dest={x:step.x,y:step.y};
-          }
-          if(dest){
-            const beforeAdj=adjacentEnemies(u).filter(e=>e.ep>0);
-            u.pos=dest;
-            const afterAdj=adjacentEnemies(u);
-            const provoking=beforeAdj.filter(e=>!afterAdj.some(a=>a.id===e.id));
-            if(provoking.length && !u.temp.disengaged){
-              const e=provoking[0];
-              e.ep=Math.max(0,e.ep-1);
-              const atk=effAtk(e);
-              const def=effDef(u);
-              const dmg=computeDamage(atk,def);
-              applyDamage(u,dmg,log,`${escapeHtml(e.name)} makes an <b>engagement strike</b> on ${escapeHtml(u.name)} for <span class="dmg">-${dmg}</span>.`);
-              if(u.dead){ render(); return endTurn(); }
-            }
-            log(`${escapeHtml(u.name)} advances via terrain to (${dest.x},${dest.y}).`);
-            render(); return endTurn();
-          }
-        }
-        let best=null;
-        let bestDist=Infinity;
-        for(const nb of hexNeighbors(u.pos.x,u.pos.y)){
-          const {x:nx,y:ny}=nb;
-          if(!inBounds(nx,ny)) continue;
-          if(hasObs(nx,ny)) continue;
-          const terr=tAt(nx,ny);
-          if(!terr.pass) continue;
-          if((terr.cost ?? 1)>maxMove) continue;
-          if(getUnitAt(nx,ny)) continue;
-          const d=dist({x:nx,y:ny}, target.pos);
-          if(d<bestDist){ bestDist=d; best={x:nx,y:ny}; }
-        }
-        if(best){
-          const beforeAdj=adjacentEnemies(u).filter(e=>e.ep>0);
-          u.pos=best;
-          const afterAdj=adjacentEnemies(u);
-          const provoking=beforeAdj.filter(e=>!afterAdj.some(a=>a.id===e.id));
-          if(provoking.length && !u.temp.disengaged){
-            const e=provoking[0];
-            e.ep=Math.max(0,e.ep-1);
-            const atk=effAtk(e);
-            const def=effDef(u);
-            const dmg=computeDamage(atk,def);
-            applyDamage(u,dmg,log,`${escapeHtml(e.name)} makes an <b>engagement strike</b> on ${escapeHtml(u.name)} for <span class="dmg">-${dmg}</span>.`);
-            if(u.dead){ render(); return endTurn(); }
-          }
-          log(`${escapeHtml(u.name)} inches forward across the hexes.`);
-          render(); return endTurn();
-        }
-      }
-    }
-    u.temp.defend=true; log(`${escapeHtml(u.name)} defends.`); render(); endTurn();
-  }, 250);
+    performAiTurn(u,{living,AbilityLib,inRange,clearLine,choice,log,render,endTurn,effAtk,effDef,computeDamage,applyDamage,adjacentEnemies,dist,aStar,getUnitAt,tAt,hexNeighbors,inBounds,hasObs,escapeHtml});
+  },250);
 }
-
 
 /* ========= Shared session state and UI ========= */
 function snapshotBattle(){
@@ -2723,7 +2097,7 @@ function restoreBattle(raw){
     if(u.pos!=null){
       if(!Number.isInteger(u.pos.x)||!Number.isInteger(u.pos.y)||!validKey(key(u.pos.x,u.pos.y)))throw new Error('Invalid saved position');
       const p=key(u.pos.x,u.pos.y);
-      if(!u.dead){if(positions.has(p))throw new Error('Units overlap in the saved battle');positions.add(p);}
+      if(!u.dead){if(positions.has(p)||obstacles.has(p)||!(TERRAIN[terrain.get(p)||'plain']?.pass))throw new Error('Invalid or overlapping saved unit placement');positions.add(p);}
     }else if(s.phase==='battle'&&!u.dead)throw new Error('Living combatant has no position');
     return {...u,dataset:T};
   });

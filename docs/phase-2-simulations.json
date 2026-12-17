@@ -1,0 +1,16 @@
+{
+  "count": 1000,
+  "counts": {
+    "ally": 492,
+    "enemy": 508,
+    "draw": 0,
+    "capped": 0,
+    "stalled": 0
+  },
+  "errors": [],
+  "classesCovered": 57,
+  "maxTurns": 116,
+  "meanTurns": 26.27,
+  "capCases": [],
+  "method": "Actual shared combat runtime and AI, simulated DOM, queued timers drained synchronously, 400-turn cap, varied team sizes 1–4 and mixed passable terrain on one-third of maps; both page modes; no browser rendering. Distinct legacy RNG seeds via unique codepoints."
+}
