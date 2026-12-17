@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createSession,createSave,parseSave,SAVE_KEY} from '../src/core/session.mjs';
 import {normalizeParty,normalizeMap,escapeHtml,PARTY_KEY,ENCOUNTER_KEY,MAP_KEY} from '../src/core/contracts.mjs';
+import {calculateDamage,compareInitiative,nextInitiative} from '../src/combat/rules.mjs';
 import {CLASS_DATA} from '../data/class-progression.mjs';
 const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
@@ -39,7 +40,7 @@ test('active entry points and JavaScript syntax',()=>{
   }
   for(const m of html.matchAll(/<script(?: type="module")?>\s*([\s\S]*?)<\/script>/g))new Function('"use strict";\n'+m[1].replace(/^import .*;\n/gm,''));
  }
- for(const p of ['src/combat/runtime.mjs','src/core/engine.mjs','src/core/session.mjs','src/core/contracts.mjs','src/characters/compendium.mjs','data/class-progression.mjs','class-data.js']){
+ for(const p of ['src/combat/runtime.mjs','src/combat/rules.mjs','src/core/engine.mjs','src/core/session.mjs','src/core/contracts.mjs','src/characters/compendium.mjs','data/class-progression.mjs','class-data.js']){
   const r=spawnSync(process.execPath,['--check',fileURLToPath(new URL(p,root))],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);
  }
  for(const p of ['combat-sim.html','quickstart.html'])assert.ok(read(p).includes('src/combat/runtime.mjs'));
@@ -53,9 +54,9 @@ function harness(mode,path){
  const ids=new Map([...read(path).matchAll(/\bid="([^"]+)"/g)].map(x=>[x[1],new Elem()]));
  const doc={body:{dataset:{combatMode:mode}},getElementById:id=>ids.get(id)??null,querySelectorAll:()=>[],createElement:()=>new Elem(),createElementNS:()=>new Elem()};
  const alerts=[],store=new Map(),timers=new Map();let seq=0;
- const bindings={window:win,document:doc,location:{search:'?seed=phase2-smoke'},URLSearchParams,Image:class{},setTimeout:fn=>{timers.set(++seq,fn);return seq;},clearTimeout:n=>timers.delete(n),getComputedStyle:()=>({paddingLeft:'0',paddingRight:'0',getPropertyValue:()=>''}),alert:x=>alerts.push(x),confirm:()=>true,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},createSession,createSave,parseSave,SAVE_KEY,normalizeParty,normalizeMap,escapeHtml,PARTY_KEY,ENCOUNTER_KEY,MAP_KEY};
+ const bindings={window:win,document:doc,location:{search:'?seed=phase2-smoke'},URLSearchParams,Image:class{},setTimeout:fn=>{timers.set(++seq,fn);return seq;},clearTimeout:n=>timers.delete(n),getComputedStyle:()=>({paddingLeft:'0',paddingRight:'0',getPropertyValue:()=>''}),alert:x=>alerts.push(x),confirm:()=>true,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},createSession,createSave,parseSave,SAVE_KEY,normalizeParty,normalizeMap,escapeHtml,PARTY_KEY,ENCOUNTER_KEY,MAP_KEY,calculateDamage,compareInitiative,nextInitiative};
  const runtime=new Function(...Object.keys(bindings),'"use strict";\n'+read('src/combat/runtime.mjs').replace(/^import .*;\n/gm,'')+'\nreturn {G,GRID,session,importParty,applyBuilderMap,startBattle,snapshotBattle,restoreBattle,computeDamage,endTurn,endBattle,render,cancelAI};')(...Object.values(bindings));
- return {ids,runtime,alerts};
+ return {ids,runtime,alerts,timers};
 }
 for(const [mode,path] of [['advanced','combat-sim.html'],['quickstart','quickstart.html']])test(mode+' simulated DOM lifecycle',()=>{
  const {ids,runtime,alerts}=harness(mode,path);
@@ -67,4 +68,42 @@ for(const [mode,path] of [['advanced','combat-sim.html'],['quickstart','quicksta
  runtime.restoreBattle(saved);assert.equal(runtime.computeDamage(15,8),damage);assert.equal(runtime.G.units[0].name,'Knight & friend');
  runtime.endTurn();assert.equal(runtime.G.phase,'battle');assert.ok(runtime.session.canUndo);
  runtime.endBattle();assert.equal(runtime.G.phase,'ended');assert.equal(ids.get('attackBtn').disabled,true);assert.deepEqual(alerts,[]);
+});
+
+test('defeated actor retains initiative anchor and wrap is correct',()=>{
+ const unit=(id,spd,dead=false)=>({id,stats:{spd},temp:{},dead});
+ const a=unit('a',20),b=unit('b',15,true),c=unit('c',10),d=unit('d',5,true);
+ assert.equal(nextInitiative([a,b,c,d],b).actor,c);
+ assert.equal(nextInitiative([a,b,c,d],b).wrapped,false);
+ assert.equal(nextInitiative([a,b,c,d],d).actor,a);
+ assert.equal(nextInitiative([a,b,c,d],d).wrapped,true);
+ assert.equal(nextInitiative([b],b).actor,null);
+ assert.equal(compareInitiative(unit('a',10),unit('b',10)),-1);
+});
+test('1000 seeded damage calculations are deterministic and bounded',()=>{
+ const a=createSession('phase4'),b=createSession('phase4');
+ const draw=s=>(min,max)=>min+Math.floor(s.random()*(max-min+1));
+ for(let i=0;i<1000;i++){
+  const atk=i%70+1,def=i%83+1,base=Math.max(1,atk-Math.floor(def*0.7));
+  const value=calculateDamage(atk,def,draw(a));
+  assert.equal(value,calculateDamage(atk,def,draw(b)));
+  assert.ok(value>=Math.max(1,base-2)&&value<=base+2);
+ }
+});
+test('autoplay executes bounded seeded combat turns without invalid living units',()=>{
+ const run=()=>{
+  const {runtime:r,timers,alerts}=harness('advanced','combat-sim.html');
+  r.importParty({allies:[{tpl:'Knight'}],enemies:[{tpl:'Magician'}]});
+  r.G.auto=true;r.startBattle();
+  let turns=0;
+  while(r.G.phase==='battle'&&turns<120&&timers.size){
+   const [id,fn]=timers.entries().next().value;timers.delete(id);fn();turns++;
+   const living=r.G.units.filter(u=>!u.dead);
+   assert.equal(new Set(living.map(u=>u.pos.x+','+u.pos.y)).size,living.length);
+   assert.ok(r.G.units.every(u=>Number.isFinite(u.hp)&&u.hp>=0&&u.hp<=u.stats.maxHp));
+  }
+  assert.ok(turns>0);assert.deepEqual(alerts,[]);r.cancelAI();
+  return {turns,phase:r.G.phase,round:r.G.round,units:r.G.units.map(u=>({id:u.id,hp:u.hp,pos:u.pos,dead:u.dead}))};
+ };
+ assert.deepEqual(run(),run());
 });
