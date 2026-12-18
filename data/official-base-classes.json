@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "status": "official",
+  "approvedDate": "2026-12-18",
+  "title": "Fable Tactics Official Base Class Roster",
+  "conventionalBaseClassCount": 31,
+  "categories": [
+    {
+      "id": "combat",
+      "name": "Combat",
+      "classes": [
+        {
+          "id": "class:fighter",
+          "name": "Fighter",
+          "identity": "Weapon mastery and adaptable combat stances"
+        },
+        {
+          "id": "class:warden",
+          "name": "Warden",
+          "identity": "Heavy defense, zone denial and crowd control"
+        },
+        {
+          "id": "class:knight",
+          "name": "Knight",
+          "identity": "Frontline protection and interception"
+        },
+        {
+          "id": "class:scout",
+          "name": "Scout",
+          "identity": "Reconnaissance, mobility and flanking"
+        },
+        {
+          "id": "class:monk",
+          "name": "Monk",
+          "identity": "Martial arts, chi and reactive defense"
+        },
+        {
+          "id": "class:samurai",
+          "name": "Samurai",
+          "identity": "Disciplined dueling and precision strikes"
+        },
+        {
+          "id": "class:rogue",
+          "name": "Rogue",
+          "identity": "Opportunistic damage, deception and sabotage"
+        },
+        {
+          "id": "class:ninja",
+          "name": "Ninja",
+          "identity": "Infiltration, supernatural stealth and rapid execution"
+        },
+        {
+          "id": "class:archer",
+          "name": "Archer",
+          "identity": "Long-range combat and ranged suppression"
+        },
+        {
+          "id": "class:gunslinger",
+          "name": "Gunslinger",
+          "identity": "Precision damage, critical strikes and quickdraw"
+        },
+        {
+          "id": "class:pirate",
+          "name": "Pirate",
+          "identity": "Disarming, aggression and morale disruption"
+        },
+        {
+          "id": "class:magician",
+          "name": "Magician",
+          "identity": "Arcane magic and elemental manipulation"
+        },
+        {
+          "id": "class:warlock",
+          "name": "Warlock",
+          "identity": "Forbidden magic, supernatural pacts and sacrifice"
+        },
+        {
+          "id": "class:druid",
+          "name": "Druid",
+          "identity": "Nature magic, shapeshifting and environmental control"
+        },
+        {
+          "id": "class:shaman",
+          "name": "Shaman",
+          "identity": "Spiritual magic, totems and ancestral powers"
+        },
+        {
+          "id": "class:necromancer",
+          "name": "Necromancer",
+          "identity": "Death magic, undead summons and soul manipulation"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "classes": [
+        {
+          "id": "class:bard",
+          "name": "Bard",
+          "identity": "Music, inspiration and battlefield amplification"
+        },
+        {
+          "id": "class:cleric",
+          "name": "Cleric",
+          "identity": "Divine healing, purification and protection"
+        },
+        {
+          "id": "class:dancer",
+          "name": "Dancer",
+          "identity": "Movement, evasion and action manipulation"
+        },
+        {
+          "id": "class:commander",
+          "name": "Commander",
+          "identity": "Tactical orders, formations and coordination"
+        },
+        {
+          "id": "class:librarian",
+          "name": "Librarian",
+          "identity": "Research, knowledge, historical records and analysis"
+        },
+        {
+          "id": "class:beastmaster",
+          "name": "Beastmaster",
+          "identity": "Animal companions and coordinated combat"
+        },
+        {
+          "id": "class:herbalist",
+          "name": "Herbalist",
+          "identity": "Remedies, stimulants, medicines and toxins"
+        },
+        {
+          "id": "class:oracle",
+          "name": "Oracle",
+          "identity": "Foresight, divination and fate manipulation"
+        },
+        {
+          "id": "class:witch",
+          "name": "Witch",
+          "identity": "Rituals, curses, charms and familiars"
+        }
+      ]
+    },
+    {
+      "id": "utility",
+      "name": "Utility",
+      "classes": [
+        {
+          "id": "class:merchant",
+          "name": "Merchant",
+          "identity": "Economics, bargaining and resource management"
+        },
+        {
+          "id": "class:engineer",
+          "name": "Engineer",
+          "identity": "Construction, invention, tinkering and mechanical devices"
+        },
+        {
+          "id": "class:diplomat",
+          "name": "Diplomat",
+          "identity": "Negotiation, persuasion and political influence"
+        },
+        {
+          "id": "class:cartographer",
+          "name": "Cartographer",
+          "identity": "Navigation, terrain manipulation and spatial knowledge"
+        },
+        {
+          "id": "class:runesmith",
+          "name": "Runesmith",
+          "identity": "Enchantments, runic inscriptions and magical seals"
+        },
+        {
+          "id": "class:tailor",
+          "name": "Tailor",
+          "identity": "Garments, disguises and specialized equipment"
+        }
+      ]
+    }
+  ],
+  "independentCharacterClassifications": [
+    {
+      "id": "folk-companion",
+      "name": "Folk Companion",
+      "conventionalBaseClass": false,
+      "progression": "Independent framework; specific archetypes and mechanics remain to be approved.",
+      "distinctFrom": "Beastmaster-summoned or commanded creatures"
+    }
+  ],
+  "approvedIdentityConsolidations": [
+    {
+      "former": "Archivist",
+      "retainedBase": "Librarian"
+    },
+    {
+      "former": "Tinker",
+      "retainedBase": "Engineer"
+    },
+    {
+      "former": "Scrapper",
+      "retainedBase": "Engineer"
+    }
+  ],
+  "nonBaseLegacyIdentitiesPendingTierAssignment": [
+    "Chaplain",
+    "Soothsayer",
+    "Caretaker",
+    "Chanter",
+    "Chronicler",
+    "Quartermaster",
+    "Courier",
+    "Mechanist",
+    "Navigator",
+    "Reaper",
+    "Symphonist",
+    "Brigadier",
+    "Privateer",
+    "Spellblade",
+    "Skaldblade",
+    "Essentier",
+    "Shadowguard",
+    "Torchbearer",
+    "Swashbuckler",
+    "Riftwarden",
+    "Artificer",
+    "Trapper",
+    "Signalist"
+  ],
+  "notes": [
+    "Ninja and Rogue are separate official base classes.",
+    "Spellblade retains its existing Magician advanced-path record but its full runtime profile classification remains subject to reconciliation.",
+    "Membership of the official base roster is approved; exact advancement parents and abilities for the other legacy profiles have not been approved by this decision.",
+    "Preserve legacy profiles, skill definitions, advancement trees, runtime saves and existing mechanics until migration is explicitly implemented and tested.",
+    "93 advanced paths and 279 prestige paths are planning targets, not approved individual trees or unique name counts."
+  ]
+}

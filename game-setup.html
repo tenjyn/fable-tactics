@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fable Tactics – Game Setup</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+    :root {
+      --bg:#120d07;
+      --bg-accent:#1d1409;
+      --parchment:#f4e7cb;
+      --parchment-deep:#e6d4aa;
+      --ink:#2f1c0f;
+      --ink-soft:#4a2b17;
+      --muted:#8c7358;
+      --muted-strong:#5b3d24;
+      --accent:#c39a3d;
+      --accent-strong:#e1c269;
+      --accent-soft:rgba(195,154,61,.22);
+      --panel-border:#d8bc85;
+      --panel-shadow:rgba(9,5,2,.45);
+      --ally:#6d9348;
+      --enemy:#b55252;
+    }
+    * {
+      box-sizing:border-box;
+      font-family:'Cormorant Garamond', 'Times New Roman', serif;
+    }
+    body {
+      margin:0;
+      min-height:100vh;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(195,154,61,.18) 0%, transparent 44%),
+        radial-gradient(circle at 82% 0%, rgba(138,92,38,.25) 0%, transparent 52%),
+        linear-gradient(180deg, #1a1209 0%, #130c06 55%, #1d1408 100%);
+      position:relative;
+      overflow-x:hidden;
+    }
+    body::before {
+      content:"";
+      position:fixed;
+      inset:-160px;
+      background:
+        radial-gradient(rgba(255,244,214,.08) 1px, transparent 1px),
+        repeating-linear-gradient(125deg, rgba(90,58,26,.05) 0 16px, transparent 16px 32px);
+      background-size:120px 120px, 240px 240px;
+      opacity:.45;
+      pointer-events:none;
+      mix-blend-mode:screen;
+      z-index:-2;
+    }
+    a { color:var(--accent); }
+    a:hover { color:var(--accent-strong); }
+    header {
+      padding:18px 24px;
+      border-bottom:2px solid rgba(195,154,61,.35);
+      background:linear-gradient(135deg, rgba(67,41,19,.95), rgba(40,23,11,.95));
+      position:sticky;
+      top:0;
+      z-index:6;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+      box-shadow:0 14px 22px rgba(7,4,2,.45);
+    }
+    header h1 {
+      margin:0;
+      font-family:'Cinzel','Cormorant Garamond',serif;
+      font-size:20px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:var(--accent-strong);
+      flex:1 0 auto;
+    }
+    nav {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    nav .nav-btn {
+      color:var(--muted-strong);
+      text-decoration:none;
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid rgba(195,154,61,.45);
+      background:linear-gradient(180deg, rgba(245,231,197,.92), rgba(228,206,162,.88));
+      box-shadow:0 6px 14px rgba(12,6,2,.35);
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
+    }
+    nav .nav-btn:hover {
+      transform:translateY(-1px);
+      color:var(--ink);
+      border-color:rgba(225,193,112,.75);
+      box-shadow:0 10px 18px rgba(10,5,2,.45);
+    }
+    nav .nav-btn.active {
+      color:var(--ink);
+      border-color:rgba(225,193,112,.9);
+      box-shadow:0 0 0 2px rgba(225,193,112,.3), 0 12px 20px rgba(12,5,2,.45);
+    }
+    main {
+      max-width:1260px;
+      margin:0 auto;
+      padding:28px 24px 58px;
+      display:grid;
+      gap:22px;
+      grid-template-columns:1.1fr 0.9fr;
+      grid-template-areas:
+        "builder details"
+        "library details";
+      position:relative;
+    }
+    main::before {
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:30px;
+      background:
+        radial-gradient(circle at 16% 8%, rgba(225,193,112,.26), transparent 60%),
+        radial-gradient(circle at 88% 20%, rgba(124,93,42,.18), transparent 62%);
+      opacity:.6;
+      z-index:-1;
+    }
+    .panel {
+      background:linear-gradient(180deg, rgba(245,231,197,.96), rgba(228,209,172,.95));
+      border:1px solid var(--panel-border);
+      border-radius:18px;
+      padding:22px;
+      box-shadow:0 26px 44px var(--panel-shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .panel::before {
+      content:"";
+      position:absolute;
+      inset:1px;
+      border-radius:16px;
+      background:linear-gradient(160deg, rgba(255,255,255,.58), rgba(243,226,191,.82));
+      mix-blend-mode:multiply;
+      opacity:.45;
+      z-index:-1;
+    }
+    .panel::after {
+      content:"";
+      position:absolute;
+      inset:auto -24% -48%;
+      height:72%;
+      background:radial-gradient(circle, rgba(195,154,61,.28) 0%, transparent 68%);
+      opacity:0;
+      transition:opacity .35s ease;
+      pointer-events:none;
+    }
+    .panel:hover::after { opacity:.75; }
+    .panel-lead {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .panel-copy {
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      max-width:520px;
+    }
+    .panel-copy h2 {
+      margin:0;
+      font-size:26px;
+      font-family:'Cinzel','Cormorant Garamond',serif;
+      letter-spacing:.04em;
+      color:var(--ink-soft);
+    }
+    .panel-copy p { margin:0; font-size:16px; line-height:1.6; color:var(--ink); }
+    .panel-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .panel-actions .badge {
+      font-size:11px;
+      letter-spacing:.32em;
+      text-transform:uppercase;
+      color:var(--ink);
+      background:rgba(225,193,112,.3);
+      border:1px solid rgba(225,193,112,.6);
+      border-radius:999px;
+      padding:4px 10px;
+    }
+    .eyebrow {
+      font-size:13px;
+      letter-spacing:.3em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin:0;
+    }
+    h2 {
+      margin:0 0 12px;
+      font-size:14px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-family:'Cinzel','Cormorant Garamond',serif;
+    }
+    h2::after {
+      content:"";
+      display:block;
+      margin-top:8px;
+      width:52px;
+      height:2px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(195,154,61,.6), transparent);
+    }
+    .small { font-size:12px; color:var(--muted); }
+    .mono { font-family:'JetBrains Mono','Fira Mono','Cormorant Garamond',monospace; letter-spacing:.05em; }
+    .divider { height:1px; background:rgba(155,126,84,.5); margin:14px 0; border-radius:999px; }
+
+    .metric-group {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:stretch;
+      min-width:240px;
+    }
+    .metric-card {
+      flex:1 1 120px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(195,154,61,.55);
+      background:linear-gradient(180deg, rgba(248,235,209,.95), rgba(230,206,170,.92));
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      box-shadow:0 12px 26px rgba(12,6,3,.28);
+    }
+    .metric-card.muted {
+      border-style:dashed;
+      border-color:rgba(195,154,61,.4);
+      color:var(--muted);
+      background:rgba(248,235,209,.7);
+      box-shadow:none;
+    }
+    .metric-card.ally {
+      border-color:rgba(133,168,96,.6);
+      background:linear-gradient(180deg, rgba(226,240,204,.92), rgba(204,224,184,.9));
+    }
+    .metric-card.enemy {
+      border-color:rgba(180,88,82,.55);
+      background:linear-gradient(180deg, rgba(244,214,206,.9), rgba(226,188,180,.88));
+    }
+    .metric-label {
+      font-size:11px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .metric-value {
+      font-size:24px;
+      font-weight:600;
+      font-family:'Cinzel','Cormorant Garamond',serif;
+      color:var(--ink-soft);
+    }
+
+    button {
+      background:linear-gradient(180deg, rgba(133,88,36,.92), rgba(92,57,24,.9));
+      color:#fdf7e3;
+      border:1px solid rgba(141,99,40,.6);
+      padding:10px 16px;
+      border-radius:11px;
+      cursor:pointer;
+      font-weight:600;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    button::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(225,193,112,.28), transparent 60%);
+      opacity:0;
+      transition:opacity .2s ease;
+      pointer-events:none;
+    }
+    button:hover {
+      border-color:rgba(225,193,112,.75);
+      transform:translateY(-1px);
+      box-shadow:0 12px 22px rgba(20,10,4,.35);
+    }
+    button:hover::after { opacity:.55; }
+    button.primary {
+      background:linear-gradient(180deg, rgba(195,154,61,.95), rgba(150,101,32,.9));
+      border-color:rgba(225,193,112,.75);
+      color:#2f1c0f;
+    }
+    button.ghost {
+      background:linear-gradient(180deg, rgba(248,235,205,.88), rgba(231,210,172,.86));
+      border-color:rgba(195,154,61,.55);
+      color:var(--ink-soft);
+    }
+
+    .list-controls {
+      margin:18px 0 12px;
+      padding:16px 18px;
+      border-radius:14px;
+      border:1px solid rgba(195,154,61,.45);
+      background:linear-gradient(180deg, rgba(248,235,208,.9), rgba(233,210,173,.88));
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      align-items:flex-end;
+      justify-content:space-between;
+      box-shadow:0 16px 28px rgba(12,6,3,.25);
+    }
+    .list-search {
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:220px;
+      flex:1 1 280px;
+    }
+    .list-search span {
+      font-size:11px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .filter-chip-row { display:flex; gap:10px; flex-wrap:wrap; }
+    .filter-chip {
+      padding:7px 14px;
+      border-radius:999px;
+      border:1px solid rgba(195,154,61,.45);
+      background:rgba(248,235,208,.88);
+      color:var(--muted-strong);
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:all .2s ease;
+      box-shadow:0 6px 12px rgba(0,0,0,.18);
+    }
+    .filter-chip:hover { border-color:rgba(225,193,112,.8); color:var(--ink); }
+    .filter-chip.active {
+      border-color:rgba(133,168,96,.65);
+      background:rgba(226,240,204,.9);
+      color:var(--ally);
+      box-shadow:0 10px 18px rgba(62,82,40,.28);
+    }
+
+    label { font-size:12px; color:var(--muted-strong); display:flex; flex-direction:column; gap:6px; letter-spacing:.05em; }
+    input[type="text"], input[type="number"] {
+      padding:10px 12px;
+      background:rgba(248,235,208,.92);
+      color:var(--ink);
+      border:1px solid rgba(195,154,61,.55);
+      border-radius:10px;
+      box-shadow:inset 0 2px 6px rgba(0,0,0,.12);
+      font-size:13px;
+      transition:border-color .18s ease, box-shadow .18s ease;
+    }
+    input[type="text"]:focus-visible,
+    input[type="number"]:focus-visible,
+    textarea:focus-visible {
+      outline:none;
+      border-color:rgba(225,193,112,.9);
+      box-shadow:0 0 0 1px rgba(225,193,112,.35), 0 12px 24px rgba(86,62,28,.35);
+    }
+    select {
+      appearance:none;
+      padding:12px 40px 12px 14px;
+      min-height:42px;
+      background:rgba(248,235,205,.9);
+      color:var(--ink);
+      border:1px solid rgba(195,154,61,.55);
+      border-radius:12px;
+      box-shadow:inset 0 2px 6px rgba(0,0,0,.12);
+      font-weight:600;
+      letter-spacing:.02em;
+      transition:border-color .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 8"><path fill="%23c39a3d" d="M1.3.7 6 5.4 10.7.7 12 2 6 8 0 2z"/></svg>');
+      background-repeat:no-repeat;
+      background-size:14px 10px;
+      background-position:right 14px center;
+    }
+    select:focus-visible {
+      outline:none;
+      border-color:rgba(225,193,112,.85);
+      box-shadow:0 0 0 1px rgba(225,193,112,.35), 0 14px 28px rgba(86,62,28,.35);
+    }
+    select:hover { border-color:rgba(225,193,112,.75); }
+    textarea {
+      min-height:68px;
+      padding:12px 14px;
+      background:rgba(248,235,208,.92);
+      color:var(--ink);
+      border:1px solid rgba(195,154,61,.55);
+      border-radius:12px;
+      box-shadow:inset 0 2px 6px rgba(0,0,0,.12);
+      transition:border-color .18s ease, box-shadow .18s ease;
+      resize:vertical;
+    }
+    .form-row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+    #newUnitForm { display:flex; flex-direction:column; gap:16px; }
+    .form-row > label { min-width:160px; flex:1; }
+
+    #encounterList {
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:14px;
+    }
+    .unit-item {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:11px 13px;
+      border-radius:12px;
+      border:1px solid rgba(195,154,61,.5);
+      background:linear-gradient(120deg, rgba(248,235,208,.92), rgba(232,210,176,.9));
+      box-shadow:0 10px 18px rgba(12,6,3,.25);
+      position:relative;
+      cursor:pointer;
+      transition:border-color .18s ease, transform .18s ease;
+    }
+    .unit-item:hover { border-color:rgba(225,193,112,.8); transform:translateY(-2px); }
+    .unit-item.active {
+      border-color:rgba(133,168,96,.75);
+      box-shadow:0 14px 26px rgba(62,82,40,.32);
+    }
+    .unit-marker {
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(195,154,61,.9), rgba(150,101,32,.88));
+      border:1px solid rgba(141,99,40,.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:600;
+      font-size:18px;
+      text-transform:uppercase;
+      box-shadow:0 8px 14px rgba(12,6,3,.35);
+      color:#2f1c0f;
+    }
+    .unit-meta { display:flex; flex-direction:column; gap:2px; }
+    .unit-meta span { font-size:12px; color:var(--muted); }
+    .badge {
+      font-size:11px;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(195,154,61,.45);
+      background:rgba(248,235,208,.85);
+      color:var(--muted-strong);
+      text-transform:uppercase;
+      letter-spacing:.12em;
+    }
+    .badge.ally { color:var(--ally); border-color:rgba(133,168,96,.55); }
+    .badge.enemy { color:var(--enemy); border-color:rgba(180,88,82,.55); }
+    .unit-actions { margin-left:auto; display:flex; flex-direction:column; gap:6px; }
+
+    .class-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .class-card {
+      border-radius:12px;
+      border:1px solid rgba(195,154,61,.45);
+      background:linear-gradient(180deg, rgba(248,235,208,.94), rgba(233,210,171,.92));
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      font-size:12px;
+      box-shadow:0 12px 22px rgba(12,6,3,.22);
+    }
+    .class-card strong { font-size:15px; color:var(--ink-soft); font-family:'Cinzel','Cormorant Garamond',serif; }
+    .class-card .statline { display:flex; flex-wrap:wrap; gap:6px; }
+
+    .type-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-top:18px; }
+    .type-card {
+      border-radius:12px;
+      border:1px solid rgba(195,154,61,.45);
+      background:linear-gradient(180deg, rgba(248,235,208,.9), rgba(230,206,170,.88));
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      font-size:12px;
+      box-shadow:0 12px 22px rgba(12,6,3,.2);
+    }
+    .type-card h4 { margin:0; font-size:16px; display:flex; align-items:center; gap:8px; font-family:'Cinzel','Cormorant Garamond',serif; color:var(--ink-soft); }
+
+    .empty-state {
+      padding:24px;
+      text-align:center;
+      border-radius:12px;
+      border:1px dashed rgba(195,154,61,.45);
+      background:rgba(248,235,208,.75);
+      color:var(--muted);
+      font-style:italic;
+    }
+    .encounter-export {
+      margin-top:16px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .encounter-export textarea { width:100%; min-height:120px; font-size:12px; }
+    #encounterJson {
+      margin-top:12px;
+      background:rgba(248,235,208,.9);
+      border:1px solid rgba(195,154,61,.45);
+      border-radius:12px;
+      padding:14px;
+      line-height:1.5;
+      box-shadow:inset 0 2px 8px rgba(0,0,0,.12);
+    }
+
+    @media (max-width: 1180px) {
+      main {
+        grid-template-columns:1fr;
+        grid-template-areas:
+          "builder"
+          "details"
+          "library";
+        padding:24px 20px 52px;
+        gap:20px;
+      }
+      .panel { padding:20px; }
+      .panel-lead { flex-direction:column; align-items:flex-start; }
+    }
+    @media (max-width: 900px) {
+      header { flex-wrap:wrap; align-items:flex-start; gap:16px; padding:16px 20px; }
+      header h1 { flex:1 0 100%; text-align:center; }
+      nav { width:100%; flex-wrap:wrap; gap:8px; justify-content:center; }
+      nav .nav-btn { padding:7px 12px; letter-spacing:.18em; }
+      .metric-group { width:100%; }
+    }
+    @media (max-width: 720px) {
+      main { padding:20px 16px 44px; gap:18px; }
+      .panel { padding:16px; }
+      .panel-copy { max-width:none; }
+      .metric-group { flex-direction:column; }
+      .list-controls { flex-direction:column; align-items:stretch; gap:10px; }
+      .filter-chip-row { justify-content:space-between; }
+      .unit-actions { flex-direction:row; }
+      .unit-actions button { flex:1; }
+      .type-grid { grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); }
+    }
+  </style>
+
+<link rel="stylesheet" href="src/ui/shared.css">
+</head>
+<body>
+  <header>
+    <h1>Fable Tactics • Game Setup</h1>
+    <nav>
+      <a href="start.html" class="nav-btn">Start</a>
+      <a href="game-setup.html" class="nav-btn active">Game Setup</a>
+      <a href="selector.html" class="nav-btn">Party Builder</a>
+      <a href="combat-sim.html" class="nav-btn">Combat Sim</a>
+      <a href="quickstart.html" class="nav-btn">Quick Start</a>
+      <a href="board-builder.html" class="nav-btn">Map Builder</a>
+      <a href="unit-icons.html" class="nav-btn">Unit Icons</a>
+      <a href="class-compendium.html" class="nav-btn">Class Compendium</a>
+      <a href="character-workshop.html" class="nav-btn">Character Workshop</a>
+    </nav>
+  </header>
+  <main>
+    <section class="panel" id="builderPanel">
+      <div class="panel-lead">
+        <div class="panel-copy">
+          <h2>Encounter Builder</h2>
+          <div class="small">Assemble allied and enemy squads, assign their battlefield roles, and capture notes for your session. Select a unit to see full class details and customize their entry.</div>
+        </div>
+        <div class="metric-group" id="encounterSnapshot">
+          <div class="metric-card muted">
+            <span class="metric-label">Encounter Snapshot</span>
+            <span class="metric-value">Add units</span>
+            <div class="small">Track allies, enemies, and overall squad balance as you plan.</div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <form id="newUnitForm">
+        <div class="form-row">
+          <label>Unit Name
+            <input type="text" id="unitName" placeholder="e.g. Captain Rowan" required />
+          </label>
+          <label>Team
+            <select id="unitTeam">
+              <option value="ally">Allies</option>
+              <option value="enemy">Enemies</option>
+            </select>
+          </label>
+          <label>Class
+            <select id="unitClass"></select>
+          </label>
+          <label>Unit Type
+            <select id="unitType"></select>
+          </label>
+          <label>Level
+            <input type="number" id="unitLevel" value="1" min="1" max="20" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label style="flex:1 1 260px">Encounter Notes
+            <textarea id="unitNotes" placeholder="Unique abilities, goals, morale triggers..."></textarea>
+          </label>
+          <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start; justify-content:flex-end;">
+            <button class="primary" type="submit">Add Unit</button>
+            <button class="ghost" type="button" id="clearFormBtn">Clear</button>
+          </div>
+        </div>
+      </form>
+      <div class="list-controls">
+        <label class="list-search">
+          <span>Search Units</span>
+          <input type="search" id="unitSearch" placeholder="Search by name, class, or role..." />
+        </label>
+        <div class="filter-chip-row" role="group" aria-label="Filter units by team">
+          <button type="button" class="filter-chip active" data-team-filter="all">All Units</button>
+          <button type="button" class="filter-chip" data-team-filter="ally">Allies</button>
+          <button type="button" class="filter-chip" data-team-filter="enemy">Enemies</button>
+        </div>
+      </div>
+      <div class="summary-grid" id="encounterSummary"></div>
+      <ul id="encounterList"></ul>
+      <div class="encounter-export">
+        <button id="exportBtn" type="button">Export Encounter JSON</button>
+        <button id="clearEncounterBtn" type="button" class="ghost">Remove All Units</button>
+      </div>
+      <textarea id="encounterJson" class="mono" readonly placeholder="Exported encounter data will appear here."></textarea>
+    </section>
+
+    <section class="panel" id="detailsPanel">
+      <h2>Unit Details</h2>
+      <div id="detailsContent" class="empty-state">Select a unit from the encounter list to review stats, adjust its entry, and view key class abilities.</div>
+    </section>
+
+    <section class="panel" id="libraryPanel">
+      <h2>Class &amp; Unit Library</h2>
+      <div class="small">Browse every available class and battlefield role. Filter by name, category, or stats as a quick reference while planning encounters.</div>
+      <div id="classSearchRow">
+        <label style="min-width:220px; flex:1">Search Classes
+          <input type="text" id="classSearch" placeholder="Filter by class name or skill..." />
+        </label>
+        <label style="width:220px">Category
+          <select id="classCategory">
+            <option value="all">All Categories</option>
+            <option value="combat">Combat Units</option>
+            <option value="support">Support Units</option>
+            <option value="utility">Utility Units</option>
+          </select>
+        </label>
+        <label style="width:220px">Sort By
+          <select id="classSort">
+            <option value="name">Name</option>
+            <option value="hp">Max HP</option>
+            <option value="mov">Movement</option>
+            <option value="str">Strength</option>
+            <option value="int">Intellect</option>
+          </select>
+        </label>
+      </div>
+      <div id="classGrid"></div>
+      <div class="divider"></div>
+      <div class="small">Battlefield Roles</div>
+      <div class="type-grid" id="unitTypeGrid"></div>
+    </section>
+  </main>
+  <script src="class-data.js"></script>
+  <script type="module">
+import {getCombatProfiles} from "./src/characters/registry.mjs";
+import {normalizeParty,ENCOUNTER_KEY,escapeHtml} from './src/core/contracts.mjs';
+    const CLASS_DATA = getCombatProfiles(window.FABLE_DATA);
+    const CLASS_LOOKUP = new Map(CLASS_DATA.map(entry => [entry.name, entry]));
+    const UNIT_TYPES = [
+      { id:'vanguard', icon:'🛡️', name:'Vanguard', description:'Frontline guardians who hold chokepoints and draw enemy pressure. Ideal for protecting fragile allies and anchoring formations.', highlights:['High CON or defensive abilities','Forces foes to engage them','Excellent for narrow terrain'], suggested:['Knight','Warden','Brigadier','Shield-focused Fighter'] },
+      { id:'skirmisher', icon:'⚔️', name:'Skirmisher', description:'Mobile melee combatants who dart between targets and disrupt backlines. They excel at harassing enemies that overextend.', highlights:['High MOV and DEX','Access to mobility or disengage skills','Punishes isolated foes'], suggested:['Rogue','Ninja','Swashbuckler','Monk'] },
+      { id:'artillery', icon:'🏹', name:'Artillery', description:'Ranged specialists that lay down consistent pressure from afar. Keep them protected while they rain damage or control zones.', highlights:['Reliable ranged attacks','Often fragile in close quarters','Benefits from elevation and spotters'], suggested:['Archer','Magician','Gunslinger','Engineer'] },
+      { id:'controller', icon:'🌀', name:'Controller', description:'Masters of area denial and crowd control. Controllers alter the flow of battle with terrain effects, summons, or status conditions.', highlights:['Inflicts roots, slows, or forced movement','Creates hazards or allies','Combos with vanguards to trap enemies'], suggested:['Druid','Warlock','Engineer','Riftwarden','Shaman'] },
+      { id:'support', icon:'✨', name:'Support', description:'Keep the party alive and empowered. Supports heal, cleanse, and boost their allies when the fight gets rough.', highlights:['Provides healing or buffs','Often midline positioning','Pairs well with aggressive strikers'], suggested:['Cleric','Druid','Symphonist','Torchbearer'] },
+      { id:'commander', icon:'🎖️', name:'Commander', description:'Leaders who manipulate initiative, morale, and team tactics. They shine in longer encounters where their calls swing momentum.', highlights:['Grants extra actions or bonuses','Bolsters morale or imposes debuffs','Coordinates combined attacks'], suggested:['Brigadier','Skaldblade','Privateer','Essentier'] }
+    ];
+
+    const state = {
+      units: [],
+      selectedId: null,
+      filters: {
+        team: 'all',
+        query: ''
+      }
+    };
+
+    const unitClassSelect = document.getElementById('unitClass');
+    const unitTypeSelect = document.getElementById('unitType');
+    const encounterList = document.getElementById('encounterList');
+    const encounterSummary = document.getElementById('encounterSummary');
+    const encounterSnapshot = document.getElementById('encounterSnapshot');
+    const encounterJson = document.getElementById('encounterJson');
+    const detailsContent = document.getElementById('detailsContent');
+    const unitSearchInput = document.getElementById('unitSearch');
+    const teamFilterButtons = document.querySelectorAll('[data-team-filter]');
+
+    function populateSelectors() {
+      CLASS_DATA.sort((a, b) => a.name.localeCompare(b.name));
+      CLASS_DATA.forEach(entry => {
+        const opt = document.createElement('option');
+        opt.value = entry.name;
+        opt.textContent = entry.name;
+        unitClassSelect.append(opt);
+      });
+
+      UNIT_TYPES.forEach(type => {
+        const opt = document.createElement('option');
+        opt.value = type.id;
+        opt.textContent = `${type.name}`;
+        unitTypeSelect.append(opt);
+      });
+    }
+
+    function randomId() {
+      return 'u_' + Math.random().toString(36).slice(2, 9);
+    }
+
+    function resetForm() {
+      document.getElementById('unitName').value = '';
+      document.getElementById('unitTeam').value = 'ally';
+      document.getElementById('unitClass').selectedIndex = 0;
+      document.getElementById('unitType').selectedIndex = 0;
+      document.getElementById('unitLevel').value = 1;
+      document.getElementById('unitNotes').value = '';
+    }
+
+    function teamLabel(team) {
+      return team === 'ally' ? 'Ally' : 'Enemy';
+    }
+
+    function typeLabel(typeId) {
+      const found = UNIT_TYPES.find(t => t.id === typeId);
+      return found ? found.name : typeId;
+    }
+
+    function createUnitFromForm() {
+      const name = document.getElementById('unitName').value.trim();
+      const team = document.getElementById('unitTeam').value;
+      const clazz = document.getElementById('unitClass').value;
+      const typeId = document.getElementById('unitType').value;
+      const level = Number(document.getElementById('unitLevel').value) || 1;
+      const notes = document.getElementById('unitNotes').value.trim();
+      return { id: randomId(), name, team, clazz, typeId, level, notes };
+    }
+
+    function renderEncounterSummary() {
+      if (!state.units.length) {
+        encounterSummary.innerHTML = '';
+        if (encounterSnapshot) {
+          encounterSnapshot.innerHTML = `
+            <div class="metric-card muted">
+              <span class="metric-label">Encounter Snapshot</span>
+              <span class="metric-value">Add units</span>
+              <div class="small">Track allies, enemies, and overall squad balance as you plan.</div>
+            </div>
+          `;
+        }
+        return;
+      }
+      const totals = state.units.reduce((acc, unit) => {
+        acc.total++;
+        acc[unit.team]++;
+        acc.types[unit.typeId] = (acc.types[unit.typeId] || 0) + 1;
+        return acc;
+      }, { total: 0, ally: 0, enemy: 0, types: {} });
+
+      if (encounterSnapshot) {
+        encounterSnapshot.innerHTML = `
+          <div class="metric-card">
+            <span class="metric-label">Total Units</span>
+            <span class="metric-value">${totals.total}</span>
+            <div class="small">Currently in this encounter</div>
+          </div>
+          <div class="metric-card ally">
+            <span class="metric-label">Allies</span>
+            <span class="metric-value">${totals.ally}</span>
+            <div class="small">Friendly combatants ready</div>
+          </div>
+          <div class="metric-card enemy">
+            <span class="metric-label">Enemies</span>
+            <span class="metric-value">${totals.enemy}</span>
+            <div class="small">Opposition forces prepared</div>
+          </div>
+        `;
+      }
+
+      const fragments = [
+        `<div class="summary-card"><strong>Total Units</strong><span class="mono">${totals.total}</span></div>`,
+        `<div class="summary-card"><strong>Allies</strong><span class="mono">${totals.ally}</span></div>`,
+        `<div class="summary-card"><strong>Enemies</strong><span class="mono">${totals.enemy}</span></div>`
+      ];
+
+      const typeCards = Object.entries(totals.types).map(([typeId, count]) => {
+        return `<div class="summary-card"><strong>${typeLabel(typeId)}</strong><span class="mono">${count}</span></div>`;
+      });
+
+      encounterSummary.innerHTML = fragments.concat(typeCards).join('');
+    }
+
+    function updateFilterControls() {
+      teamFilterButtons.forEach(button => {
+        if (button.dataset.teamFilter === state.filters.team) {
+          button.classList.add('active');
+        } else {
+          button.classList.remove('active');
+        }
+      });
+    }
+
+    function renderEncounterList() {
+      encounterList.innerHTML = '';
+      updateFilterControls();
+
+      const hasUnits = state.units.length > 0;
+      const query = state.filters.query.toLowerCase();
+      const filteredUnits = state.units.filter(unit => {
+        if (state.filters.team !== 'all' && unit.team !== state.filters.team) {
+          return false;
+        }
+        if (query) {
+          const haystack = [unit.name, unit.clazz, typeLabel(unit.typeId)].join(' ').toLowerCase();
+          return haystack.includes(query);
+        }
+        return true;
+      });
+
+      if (!filteredUnits.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = hasUnits
+          ? 'No units match your current search or team filter. Clear the filters to review every squad member again.'
+          : 'No units added yet. Use the form above to add allies and enemies to this encounter.';
+        encounterList.append(empty);
+        renderEncounterSummary();
+        if (!hasUnits) {
+          detailsContent.className = 'empty-state';
+          detailsContent.textContent = 'Select a unit from the encounter list to review stats, adjust its entry, and view key class abilities.';
+        }
+        return;
+      }
+
+      filteredUnits.forEach(unit => {
+        const li = document.createElement('li');
+        li.className = 'unit-item' + (state.selectedId === unit.id ? ' active' : '');
+        li.dataset.id = unit.id;
+
+        const marker = document.createElement('div');
+        marker.className = 'unit-marker';
+        marker.style.borderColor = unit.team === 'ally' ? 'rgba(127,230,162,.65)' : 'rgba(255,155,155,.65)';
+        marker.style.color = unit.team === 'ally' ? 'var(--ally)' : 'var(--enemy)';
+        marker.textContent = unit.name ? unit.name.charAt(0).toUpperCase() : unit.clazz.charAt(0).toUpperCase();
+
+        const meta = document.createElement('div');
+        meta.className = 'unit-meta';
+        const title = document.createElement('strong');
+        title.textContent = unit.name || unit.clazz;
+        const subtitle = document.createElement('span');
+        subtitle.textContent = `${unit.clazz} • ${typeLabel(unit.typeId)} • Lv ${unit.level}`;
+        const badges = document.createElement('div');
+        badges.className = 'chip-row';
+        const teamBadge = document.createElement('span');
+        teamBadge.className = 'badge ' + unit.team;
+        teamBadge.textContent = teamLabel(unit.team);
+        badges.append(teamBadge);
+        meta.append(title, subtitle, badges);
+
+        const actions = document.createElement('div');
+        actions.className = 'unit-actions';
+        const selectBtn = document.createElement('button');
+        selectBtn.type = 'button';
+        selectBtn.textContent = 'View';
+        selectBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          selectUnit(unit.id);
+        });
+        const duplicateBtn = document.createElement('button');
+        duplicateBtn.type = 'button';
+        duplicateBtn.textContent = 'Clone';
+        duplicateBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          duplicateUnit(unit.id);
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'ghost';
+        deleteBtn.textContent = 'Remove';
+        deleteBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          removeUnit(unit.id);
+        });
+        actions.append(selectBtn, duplicateBtn, deleteBtn);
+
+        li.append(marker, meta, actions);
+        li.addEventListener('click', () => selectUnit(unit.id));
+        encounterList.append(li);
+      });
+      renderEncounterSummary();
+    }
+
+    function selectUnit(id) {
+      state.selectedId = id;
+      renderEncounterList();
+      renderDetails();
+    }
+
+    function removeUnit(id) {
+      const index = state.units.findIndex(u => u.id === id);
+      if (index >= 0) {
+        state.units.splice(index, 1);
+      }
+      if (state.selectedId === id) {
+        state.selectedId = null;
+      }
+      renderEncounterList();
+      renderDetails();
+      updateExport();
+    }
+
+    function updateExport() {
+      if (!state.units.length) {
+        encounterJson.value = '';
+        return;
+      }
+      const exportData = {
+        createdAt: new Date().toISOString(),
+        format:'fable-tactics-encounter',
+        version:1,
+        unitCount: state.units.length,
+        units: state.units.map(unit => ({ ...unit }))
+      };
+      encounterJson.value = JSON.stringify(exportData, null, 2);
+    }
+
+    function renderDetails() {
+      if (!state.selectedId) {
+        detailsContent.className = 'empty-state';
+        detailsContent.textContent = 'Select a unit from the encounter list to review stats, adjust its entry, and view key class abilities.';
+        return;
+      }
+      const unit = state.units.find(u => u.id === state.selectedId);
+      if (!unit) {
+        state.selectedId = null;
+        renderDetails();
+        return;
+      }
+      const classInfo = CLASS_LOOKUP.get(unit.clazz);
+      if (!classInfo) {
+        detailsContent.className = 'empty-state';
+        detailsContent.textContent = 'Class data not found. Try re-adding this unit.';
+        return;
+      }
+
+      const container = document.createElement('div');
+      container.style.display = 'flex';
+      container.style.flexDirection = 'column';
+      container.style.gap = '16px';
+
+      const header = document.createElement('div');
+      header.style.display = 'flex';
+      header.style.flexDirection = 'column';
+      header.style.gap = '6px';
+      const title = document.createElement('h3');
+      title.textContent = unit.name || unit.clazz;
+      const subtitle = document.createElement('div');
+      subtitle.className = 'small';
+      subtitle.textContent = `${unit.clazz} • ${typeLabel(unit.typeId)} • Level ${unit.level} • ${teamLabel(unit.team)}`;
+      header.append(title, subtitle);
+
+      const editForm = document.createElement('form');
+      editForm.id = 'editForm';
+      editForm.style.display = 'flex';
+      editForm.style.flexDirection = 'column';
+      editForm.style.gap = '12px';
+
+      const editRow1 = document.createElement('div');
+      editRow1.className = 'form-row';
+
+      const nameField = document.createElement('label');
+      nameField.textContent = 'Display Name';
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.value = unit.name;
+      nameInput.placeholder = unit.clazz;
+      nameField.append(nameInput);
+
+      const teamField = document.createElement('label');
+      teamField.textContent = 'Team';
+      const teamSelect = document.createElement('select');
+      teamSelect.innerHTML = '<option value="ally">Allies</option><option value="enemy">Enemies</option>';
+      teamSelect.value = unit.team;
+      teamField.append(teamSelect);
+
+      const classField = document.createElement('label');
+      classField.textContent = 'Class';
+      const classSelect = document.createElement('select');
+      CLASS_DATA.forEach(entry => {
+        const opt = document.createElement('option');
+        opt.value = entry.name;
+        opt.textContent = entry.name;
+        classSelect.append(opt);
+      });
+      classSelect.value = unit.clazz;
+      classField.append(classSelect);
+
+      const typeField = document.createElement('label');
+      typeField.textContent = 'Unit Type';
+      const typeSelect = document.createElement('select');
+      UNIT_TYPES.forEach(type => {
+        const opt = document.createElement('option');
+        opt.value = type.id;
+        opt.textContent = type.name;
+        typeSelect.append(opt);
+      });
+      typeSelect.value = unit.typeId;
+      typeField.append(typeSelect);
+
+      const levelField = document.createElement('label');
+      levelField.textContent = 'Level';
+      const levelInput = document.createElement('input');
+      levelInput.type = 'number';
+      levelInput.min = '1';
+      levelInput.max = '20';
+      levelInput.value = unit.level;
+      levelField.append(levelInput);
+
+      editRow1.append(nameField, teamField, classField, typeField, levelField);
+
+      const notesField = document.createElement('label');
+      notesField.textContent = 'Encounter Notes';
+      const notesArea = document.createElement('textarea');
+      notesArea.value = unit.notes;
+      notesArea.placeholder = 'Special tactics, morale triggers, loot, conditions...';
+      notesField.append(notesArea);
+
+      const buttonRow = document.createElement('div');
+      buttonRow.style.display = 'flex';
+      buttonRow.style.gap = '12px';
+      buttonRow.style.flexWrap = 'wrap';
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'submit';
+      saveBtn.className = 'primary';
+      saveBtn.textContent = 'Save Changes';
+      const duplicateBtn = document.createElement('button');
+      duplicateBtn.type = 'button';
+      duplicateBtn.textContent = 'Duplicate';
+      duplicateBtn.addEventListener('click', () => duplicateUnit(unit.id));
+      buttonRow.append(saveBtn, duplicateBtn);
+
+      editForm.append(editRow1, notesField, buttonRow);
+
+      editForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        unit.name = nameInput.value.trim();
+        unit.team = teamSelect.value;
+        unit.clazz = classSelect.value;
+        unit.typeId = typeSelect.value;
+        unit.level = Number(levelInput.value) || 1;
+        unit.notes = notesArea.value.trim();
+        state.selectedId = unit.id;
+        renderEncounterList();
+        updateExport();
+        renderDetails();
+      });
+
+      container.append(header, editForm);
+
+      const statBlock = document.createElement('div');
+      statBlock.innerHTML = '<div class="small">Class Overview</div>';
+
+      const categoryRow = document.createElement('div');
+      categoryRow.className = 'chip-row';
+      const categoryChip = document.createElement('span');
+      const category = classInfo.category || 'Combat';
+      categoryChip.className = `chip category-badge category-${category.toLowerCase()}`;
+      categoryChip.textContent = `${category} Unit`;
+      categoryRow.append(categoryChip);
+      statBlock.append(categoryRow);
+
+      const statsGrid = document.createElement('div');
+      statsGrid.className = 'stat-grid';
+      Object.entries(classInfo.stats).forEach(([key, val]) => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        card.innerHTML = `<strong>${key}</strong><span class="mono">${val}</span>`;
+        statsGrid.append(card);
+      });
+
+      const resourcesGrid = document.createElement('div');
+      resourcesGrid.className = 'stat-grid';
+      Object.entries(classInfo.resources).forEach(([key, val]) => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        card.innerHTML = `<strong>${key}</strong><span class="mono">${val}</span>`;
+        resourcesGrid.append(card);
+      });
+
+      const attuneGrid = document.createElement('div');
+      attuneGrid.className = 'stat-grid';
+      Object.entries(classInfo.attunement).forEach(([key, val]) => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        card.innerHTML = `<strong>${key}</strong><span class="mono">${val}</span>`;
+        attuneGrid.append(card);
+      });
+
+      const skillSection = document.createElement('div');
+      const skillTitle = document.createElement('div');
+      skillTitle.className = 'small';
+      skillTitle.textContent = 'Starting Skills';
+      const skillChips = document.createElement('div');
+      skillChips.className = 'chip-row';
+      classInfo.startingSkills.forEach(skill => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = skill;
+        skillChips.append(chip);
+      });
+      skillSection.append(skillTitle, skillChips);
+
+      const notesSection = document.createElement('div');
+      notesSection.className = 'small';
+      notesSection.innerHTML = `<strong>Notes:</strong> ${unit.notes ? escapeHtml(unit.notes) : 'No additional notes recorded.'}`;
+
+      container.append(statBlock, statsGrid);
+
+      const resourceLabel = document.createElement('div');
+      resourceLabel.className = 'small';
+      resourceLabel.textContent = 'Resources';
+      container.append(resourceLabel, resourcesGrid);
+
+      const attuneLabel = document.createElement('div');
+      attuneLabel.className = 'small';
+      attuneLabel.textContent = 'Attunement';
+      container.append(attuneLabel, attuneGrid);
+
+      container.append(skillSection, notesSection);
+
+      detailsContent.className = '';
+      detailsContent.innerHTML = '';
+      detailsContent.append(container);
+    }
+
+    function duplicateUnit(id) {
+      const unit = state.units.find(u => u.id === id);
+      if (!unit) return;
+      const clone = { ...unit, id: randomId(), name: unit.name ? unit.name + ' (Copy)' : unit.name };
+      state.units.push(clone);
+      state.selectedId = clone.id;
+      renderEncounterList();
+      updateExport();
+      renderDetails();
+    }
+
+    document.getElementById('newUnitForm').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const newUnit = createUnitFromForm();
+      if (!newUnit.name) {
+        newUnit.name = newUnit.clazz;
+      }
+      state.units.push(newUnit);
+      state.selectedId = newUnit.id;
+      resetForm();
+      renderEncounterList();
+      renderDetails();
+      updateExport();
+    });
+
+    document.getElementById('clearFormBtn').addEventListener('click', () => {
+      resetForm();
+    });
+
+    document.getElementById('clearEncounterBtn').addEventListener('click', () => {
+      if (state.units.length && confirm('Remove all units from this encounter?')) {
+        state.units = [];
+        state.selectedId = null;
+        renderEncounterList();
+        renderDetails();
+        updateExport();
+      }
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      updateExport();
+      if (!encounterJson.value) {
+        alert('Add units to the encounter before exporting.');
+        return;
+      }
+      navigator.clipboard.writeText(encounterJson.value).then(() => {
+        alert('Encounter JSON copied to clipboard.');
+      }).catch(() => {
+        alert('Encounter JSON ready below. Copy it manually if clipboard write failed.');
+      });
+    });
+
+
+    const saveEncounter=document.createElement('button');saveEncounter.type='button';saveEncounter.id='ftSaveEncounter';saveEncounter.textContent='Save Encounter for Combat';
+    document.getElementById('exportBtn').after(saveEncounter);
+    saveEncounter.addEventListener('click',()=>{try{if(!state.units.length)throw new Error('Add units before saving.');updateExport();const raw=JSON.parse(encounterJson.value);normalizeParty(raw,CLASS_DATA.map(c=>c.name));localStorage.setItem(ENCOUNTER_KEY,JSON.stringify(raw));alert('Encounter saved. Use Load Saved Encounter in Combat Simulator or Quick Start. Level, role and notes are retained as reference metadata.');}catch(e){alert(e.message);}});
+    function renderClassGrid() {
+      const grid = document.getElementById('classGrid');
+      const search = document.getElementById('classSearch').value.trim().toLowerCase();
+      const sortBy = document.getElementById('classSort').value;
+      const categoryFilterEl = document.getElementById('classCategory');
+      const categoryFilter = categoryFilterEl ? categoryFilterEl.value : 'all';
+      let entries = CLASS_DATA.slice();
+
+      if (search) {
+        entries = entries.filter(entry => {
+          if (entry.name.toLowerCase().includes(search)) return true;
+          return entry.startingSkills.some(skill => skill.toLowerCase().includes(search));
+        });
+      }
+
+      if (categoryFilter !== 'all') {
+        entries = entries.filter(entry => (entry.category || 'Combat').toLowerCase() === categoryFilter);
+      }
+
+      entries.sort((a, b) => {
+        switch (sortBy) {
+          case 'hp':
+            return b.resources.HP - a.resources.HP;
+          case 'mov':
+            return b.resources.MOV - a.resources.MOV;
+          case 'str':
+            return b.stats.STR - a.stats.STR;
+          case 'int':
+            return b.stats.INT - a.stats.INT;
+          default:
+            return a.name.localeCompare(b.name);
+        }
+      });
+
+      grid.innerHTML = '';
+      entries.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'class-card';
+        const title = document.createElement('strong');
+        title.textContent = entry.name;
+        const statline = document.createElement('div');
+        statline.className = 'statline';
+        const category = entry.category || 'Combat';
+        const categorySlug = category.toLowerCase();
+        statline.innerHTML = `
+          <span class="pill category-badge category-${categorySlug}">${category}</span>
+          <span class="pill">HP ${entry.resources.HP}</span>
+          <span class="pill">MOV ${entry.resources.MOV}</span>
+          <span class="pill">STR ${entry.stats.STR}</span>
+          <span class="pill">INT ${entry.stats.INT}</span>
+        `;
+        const skills = document.createElement('div');
+        skills.className = 'chip-row';
+        entry.startingSkills.forEach(skill => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.textContent = skill;
+          skills.append(chip);
+        });
+        card.append(title, statline, skills);
+        card.addEventListener('click', () => {
+          const found = state.units.find(u => u.clazz === entry.name);
+          if (found) {
+            selectUnit(found.id);
+          } else {
+            document.getElementById('unitClass').value = entry.name;
+            document.getElementById('unitName').focus();
+          }
+        });
+        grid.append(card);
+      });
+
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'No classes match your filters. Clear the search or category filter to view all options again.';
+        grid.append(empty);
+      }
+    }
+
+    function renderUnitTypes() {
+      const grid = document.getElementById('unitTypeGrid');
+      grid.innerHTML = '';
+      UNIT_TYPES.forEach(type => {
+        const card = document.createElement('div');
+        card.className = 'type-card';
+        const title = document.createElement('h4');
+        title.innerHTML = `${type.icon} ${type.name}`;
+        const desc = document.createElement('div');
+        desc.textContent = type.description;
+        const highlights = document.createElement('div');
+        highlights.className = 'small';
+        highlights.innerHTML = '<strong>Highlights</strong>';
+        const highlightList = document.createElement('ul');
+        highlightList.style.paddingLeft = '18px';
+        highlightList.style.margin = '4px 0 0';
+        type.highlights.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          highlightList.append(li);
+        });
+        const suggested = document.createElement('div');
+        suggested.className = 'small';
+        suggested.innerHTML = `<strong>Suggested Classes:</strong> ${type.suggested.join(', ')}`;
+        card.append(title, desc, highlights, highlightList, suggested);
+        grid.append(card);
+      });
+    }
+
+    unitSearchInput.addEventListener('input', (event) => {
+      state.filters.query = event.target.value.trim();
+      renderEncounterList();
+    });
+
+    teamFilterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const next = button.dataset.teamFilter;
+        if (next === state.filters.team) return;
+        state.filters.team = next;
+        renderEncounterList();
+      });
+    });
+
+    document.getElementById('classSearch').addEventListener('input', () => {
+      renderClassGrid();
+    });
+    document.getElementById('classSort').addEventListener('change', () => {
+      renderClassGrid();
+    });
+    document.getElementById('classCategory').addEventListener('change', () => {
+      renderClassGrid();
+    });
+
+    populateSelectors();
+    renderEncounterList();
+    renderClassGrid();
+    renderUnitTypes();
+  </script>
+</body>
+</html>

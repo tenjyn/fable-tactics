@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fable Tactics – Sprites + HP/EP Bars</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+  :root {
+    --bg:#120d07;
+    --bg-accent:#1d1409;
+    --parchment:#f4e7cb;
+    --parchment-deep:#e6d4aa;
+    --ink:#2f1c0f;
+    --ink-soft:#4a2b17;
+    --muted:#8c7358;
+    --muted-strong:#5b3d24;
+    --accent:#c39a3d;
+    --accent-strong:#e1c269;
+    --accent-soft:rgba(195,154,61,.22);
+    --panel-border:#d8bc85;
+    --panel-shadow:rgba(10,6,3,.45);
+    --ally:#6d9348;
+    --enemy:#b55252;
+  }
+  * {
+    box-sizing:border-box;
+    font-family:'Cormorant Garamond', 'Times New Roman', serif;
+  }
+  body {
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 20% 6%, rgba(195,154,61,.16) 0%, transparent 46%),
+      radial-gradient(circle at 80% 0%, rgba(131,89,42,.22) 0%, transparent 54%),
+      linear-gradient(180deg, #1a1209 0%, #130c06 60%, #1d1408 100%);
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before {
+    content:"";
+    position:fixed;
+    inset:-160px;
+    background:
+      radial-gradient(rgba(255,244,214,.08) 1px, transparent 1px),
+      repeating-linear-gradient(130deg, rgba(90,58,26,.05) 0 16px, transparent 16px 32px);
+    background-size:120px 120px, 240px 240px;
+    opacity:.45;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    z-index:-2;
+  }
+  a { color:var(--accent); }
+  a:hover { color:var(--accent-strong); }
+  header {
+    padding:18px 24px;
+    border-bottom:2px solid rgba(195,154,61,.35);
+    background:linear-gradient(135deg, rgba(67,41,19,.95), rgba(40,23,11,.95));
+    position:sticky;
+    top:0;
+    z-index:6;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    box-shadow:0 14px 24px rgba(7,4,2,.45);
+  }
+  header h1 {
+    margin:0;
+    font-family:'Cinzel','Cormorant Garamond',serif;
+    font-size:20px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--accent-strong);
+    flex:1 0 auto;
+  }
+  header nav {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  header nav .nav-btn {
+    color:var(--muted-strong);
+    text-decoration:none;
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid rgba(195,154,61,.45);
+    background:linear-gradient(180deg, rgba(245,231,197,.92), rgba(228,206,162,.88));
+    box-shadow:0 6px 14px rgba(12,6,2,.35);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
+  }
+  header nav .nav-btn:hover {
+    transform:translateY(-1px);
+    color:var(--ink);
+    border-color:rgba(225,193,112,.75);
+    box-shadow:0 10px 18px rgba(10,5,2,.45);
+  }
+  header nav .nav-btn.active {
+    color:var(--ink);
+    border-color:rgba(225,193,112,.9);
+    box-shadow:0 0 0 2px rgba(225,193,112,.3), 0 12px 20px rgba(12,5,2,.45);
+  }
+  main {
+    max-width:min(1600px, 96vw);
+    margin:0 auto;
+    padding:28px 26px 64px;
+    display:grid;
+    gap:22px;
+    grid-template-columns:minmax(0, 1.15fr) minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-areas:
+      "quick board controls"
+      "quick board log"
+      "quick board side";
+    align-items:start;
+    position:relative;
+  }
+  main::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:30px;
+    background:
+      radial-gradient(circle at 14% 8%, rgba(225,193,112,.26), transparent 60%),
+      radial-gradient(circle at 86% 18%, rgba(124,93,42,.18), transparent 62%);
+    opacity:.6;
+    z-index:-1;
+  }
+  .panel {
+    background:linear-gradient(180deg, rgba(245,231,197,.96), rgba(228,209,172,.95));
+    border:1px solid var(--panel-border);
+    border-radius:18px;
+    padding:18px 18px 20px;
+    box-shadow:0 24px 40px var(--panel-shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .panel::before {
+    content:"";
+    position:absolute;
+    inset:1px;
+    border-radius:16px;
+    background:linear-gradient(160deg, rgba(255,255,255,.55), rgba(243,226,191,.82));
+    mix-blend-mode:multiply;
+    opacity:.45;
+    z-index:-1;
+  }
+  .panel::after {
+    content:"";
+    position:absolute;
+    inset:auto -24% -50%;
+    height:72%;
+    background:radial-gradient(circle, rgba(195,154,61,.28) 0%, transparent 70%);
+    opacity:0;
+    transition:opacity .35s ease;
+    pointer-events:none;
+  }
+  .panel:hover::after { opacity:.75; }
+  h2 {
+    margin:0 0 12px;
+    font-size:14px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-family:'Cinzel','Cormorant Garamond',serif;
+  }
+  h2::after {
+    content:"";
+    display:block;
+    margin-top:8px;
+    width:52px;
+    height:2px;
+    border-radius:999px;
+    background:linear-gradient(90deg, rgba(195,154,61,.6), transparent);
+  }
+  .small { font-size:12px; color:var(--muted); }
+  .mono { font-family:'JetBrains Mono', 'Fira Mono', 'Cormorant Garamond', monospace; letter-spacing:.05em; }
+  .divider { height:1px; background:rgba(155,126,84,.55); margin:12px 0; border-radius:999px; }
+
+  .board { grid-area:board; }
+  .side { grid-area:side; display:grid; gap:18px; }
+  .controls { grid-area:controls; display:flex; flex-direction:column; gap:18px; align-items:stretch; }
+  .log {
+    grid-area:log;
+    max-height:340px;
+    overflow:auto;
+    background:rgba(244,230,199,.9);
+    border:1px solid rgba(195,154,61,.45);
+    border-radius:16px;
+    box-shadow:inset 0 0 18px rgba(0,0,0,.08);
+    padding:16px;
+  }
+  .log pre {
+    margin:0;
+    font-family:'JetBrains Mono', 'Fira Mono', 'Cormorant Garamond', monospace;
+    color:var(--ink-soft);
+    font-size:13px;
+    line-height:1.4;
+  }
+
+  .unit {
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    margin:6px 0;
+    background:linear-gradient(120deg, rgba(247,233,205,.95), rgba(232,210,176,.92));
+    border:1px solid rgba(195,154,61,.55);
+    border-radius:14px;
+    box-shadow:0 10px 20px rgba(12,6,3,.28);
+  }
+  .unit::after {
+    content:"";
+    position:absolute;
+    inset:auto 20px -6px;
+    height:1px;
+    border-radius:999px;
+    background:linear-gradient(90deg, rgba(195,154,61,.45), transparent 70%);
+    opacity:.5;
+    pointer-events:none;
+  }
+  .unit.dead { opacity:.55; filter:grayscale(.6); }
+  .badge {
+    font-size:11px;
+    padding:3px 8px;
+    border-radius:999px;
+    border:1px solid rgba(195,154,61,.45);
+    color:var(--muted-strong);
+    background:rgba(225,193,112,.25);
+  }
+  .hpbar {
+    width:100%;
+    height:14px;
+    background:rgba(233,214,178,.85);
+    border-radius:7px;
+    overflow:hidden;
+    border:1px solid rgba(195,154,61,.55);
+    position:relative;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.12);
+  }
+  .hpbar::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, rgba(255,255,255,.18), rgba(255,255,255,0));
+    mix-blend-mode:screen;
+    pointer-events:none;
+  }
+  .hp { height:100%; background:linear-gradient(90deg, rgba(195,154,61,.95), #6d9348); box-shadow:0 0 12px rgba(195,154,61,.35); }
+  .row { display:flex; gap:10px; align-items:center; width:100%; }
+  .col { flex:1; }
+  .stats { font-size:12px; color:var(--muted); }
+  .tag { font-size:11px; padding:2px 6px; border-radius:6px; background:rgba(225,193,112,.25); border:1px solid rgba(195,154,61,.45); margin-left:4px; }
+  .turnbar { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0; }
+  .pill {
+    font-size:11px;
+    padding:4px 10px;
+    border-radius:999px;
+    border:1px solid rgba(195,154,61,.55);
+    background:rgba(247,232,203,.9);
+    box-shadow:0 2px 6px rgba(0,0,0,.18);
+  }
+  .pill.active {
+    border-color:rgba(225,193,112,.85);
+    color:var(--accent);
+    box-shadow:0 0 12px rgba(195,154,61,.35);
+  }
+
+  button {
+    background:linear-gradient(180deg, rgba(133,88,36,.92), rgba(92,57,24,.9));
+    color:#fdf7e3;
+    border:1px solid rgba(141,99,40,.6);
+    padding:10px 16px;
+    border-radius:11px;
+    cursor:pointer;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  button::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, rgba(225,193,112,.28), transparent 60%);
+    opacity:0;
+    transition:opacity .2s ease;
+    pointer-events:none;
+  }
+  button:hover {
+    border-color:rgba(225,193,112,.75);
+    transform:translateY(-1px);
+    box-shadow:0 12px 22px rgba(20,10,4,.35);
+  }
+  button:hover::after { opacity:.55; }
+  button.primary {
+    background:linear-gradient(180deg, rgba(195,154,61,.95), rgba(150,101,32,.92));
+    border-color:rgba(225,193,112,.75);
+    color:#2f1c0f;
+  }
+  button.ghost {
+    background:linear-gradient(180deg, rgba(248,235,205,.88), rgba(231,210,172,.86));
+    border-color:rgba(195,154,61,.55);
+    color:var(--ink-soft);
+  }
+  button.warn {
+    background:linear-gradient(180deg, rgba(138,50,40,.92), rgba(102,36,28,.9));
+    border-color:rgba(166,64,54,.7);
+  }
+  button:disabled { opacity:.6; cursor:not-allowed; box-shadow:none; transform:none; }
+  button:disabled::after { display:none; }
+  button.nav-btn {
+    padding:8px 14px;
+    border-radius:999px;
+    letter-spacing:.22em;
+    font-size:12px;
+    font-weight:600;
+    background:linear-gradient(180deg, rgba(245,231,197,.92), rgba(228,206,162,.88));
+    border:1px solid rgba(195,154,61,.45);
+    color:var(--muted-strong);
+    box-shadow:0 6px 14px rgba(12,6,2,.3);
+    transform:none;
+    transition:border-color .18s ease, background .18s ease, color .18s ease;
+  }
+  button.nav-btn::after { display:none; }
+  button.nav-btn.primary {
+    color:#2f1c0f;
+    background:linear-gradient(180deg, rgba(195,154,61,.95), rgba(150,101,32,.9));
+    border-color:rgba(225,193,112,.75);
+  }
+  button.nav-btn:hover { transform:none; }
+  .btn-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .controls .btn-row { flex-direction:column; align-items:stretch; }
+  .controls .btn-row button { width:100%; text-align:center; }
+  .targetRow { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .controls .targetRow { flex-direction:column; }
+  .controls .targetRow > * { width:100%; }
+  .targetBtn {
+    padding:8px 12px;
+    font-size:12px;
+    border-radius:9px;
+    background:linear-gradient(180deg, rgba(236,220,188,.9), rgba(223,202,166,.88));
+    border:1px solid rgba(195,154,61,.5);
+    box-shadow:0 6px 12px rgba(0,0,0,.18);
+  }
+
+  label { font-size:12px; color:var(--muted-strong); letter-spacing:.05em; }
+  input[type="text"], input[type="number"], select, textarea {
+    padding:8px 10px;
+    background:rgba(248,235,205,.92);
+    border:1px solid rgba(195,154,61,.55);
+    border-radius:10px;
+    color:var(--ink);
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.08);
+  }
+  textarea { width:100%; min-height:96px; }
+
+  .legend { display:flex; gap:10px; flex-wrap:wrap; margin:8px 0; }
+  .legend .lg { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted-strong); background:rgba(248,235,205,.85); padding:4px 8px; border-radius:8px; border:1px solid rgba(195,154,61,.45); }
+
+  .board-shape-row { gap:12px; }
+  .board-shape-row select { min-width:160px; }
+  .board-shape-opt { display:none; }
+  .board-shape-opt input { width:72px; }
+  .board-layout { width:100%; min-height:112px; margin-top:6px; }
+  .small.muted { color:var(--muted); }
+
+  .dot {
+    width:16px;
+    height:16px;
+    border-radius:6px;
+    border:1px solid rgba(140,110,70,.7);
+    box-shadow:0 2px 4px rgba(0,0,0,.15);
+    position:relative;
+    overflow:hidden;
+    --tile-fill:linear-gradient(160deg, rgba(164,142,96,.95), rgba(150,126,88,.92));
+    --terrain-size:160% 160%;
+    background:var(--tile-fill);
+  }
+  .dot::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    background-image:var(--terrain-art);
+    background-size:var(--terrain-size);
+    background-position:center;
+    background-repeat:no-repeat;
+    opacity:var(--terrain-opacity);
+    pointer-events:none;
+  }
+
+  .grid {
+    --cell: 72px;
+    --hex-h: calc(var(--cell) * 0.8660254);
+    --hex-gap: 0px;
+    position:relative;
+    display:block;
+    padding:0;
+    min-height:var(--hex-h);
+  }
+  .grid::before { display:none; }
+
+  .board-base {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    filter:drop-shadow(0 20px 38px rgba(12,6,3,.38));
+  }
+  .board-base .tiles { mix-blend-mode:normal; }
+  .board-base .tile {
+    fill:var(--board-fill, url(#boardBaseFill));
+    stroke:rgba(195,154,61,.48);
+    stroke-width:1.4;
+    stroke-linejoin:round;
+  }
+  .board-base .tile-border {
+    fill:none;
+    stroke:rgba(19,10,4,.35);
+    stroke-width:2.4;
+    stroke-linejoin:round;
+  }
+
+  .cell {
+    position:absolute;
+    width:var(--cell);
+    height:var(--hex-h);
+    clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display:grid;
+    place-items:center;
+    color:#fff;
+    text-shadow:0 2px 4px rgba(0,0,0,.45);
+    --tile-fill:linear-gradient(160deg, rgba(164,142,96,.95), rgba(150,126,88,.92));
+    background:var(--tile-fill);
+  }
+  .cell::before {
+    content:"";
+    position:absolute;
+    inset:4px;
+    border-radius:8px;
+    background:linear-gradient(140deg, rgba(255,247,220,.25), rgba(184,150,94,.2));
+    box-shadow:inset 0 -16px 28px rgba(86,64,36,.4);
+    opacity:.9;
+  }
+  .cell::after {
+    content:"";
+    position:absolute;
+    inset:8px;
+    border-radius:6px;
+    background-image:var(--terrain-art);
+    background-size:var(--terrain-size);
+    background-position:center;
+    background-repeat:no-repeat;
+    opacity:var(--terrain-opacity);
+  }
+  .cell .token { position:relative; z-index:4; }
+  .cell span { position:relative; z-index:5; }
+
+  .cell.obstacle {
+    background:linear-gradient(150deg, rgba(96,58,34,.92), rgba(72,44,26,.94));
+    filter:drop-shadow(0 16px 32px rgba(60,32,14,.45));
+    --terrain-opacity:0;
+  }
+  .cell.obstacle::before {
+    background:
+      linear-gradient(135deg, rgba(225,193,112,.22), rgba(72,44,26,0) 65%),
+      linear-gradient(150deg, rgba(116,78,48,.9), rgba(72,44,26,.94));
+    box-shadow:
+      inset 0 0 0 1px rgba(140,98,54,.45),
+      inset 0 -20px 32px rgba(42,24,12,.6);
+  }
+  .cell.obstacle::after {
+    inset:2px;
+    border-radius:8px;
+    background:
+      radial-gradient(circle at 32% 34%, rgba(216,180,116,.7) 0 52%, transparent 64%),
+      radial-gradient(circle at 68% 70%, rgba(148,104,52,.65) 0 46%, transparent 60%),
+      linear-gradient(135deg, rgba(162,118,68,.55), rgba(102,68,34,.65));
+    box-shadow:0 0 18px rgba(120,88,48,.4);
+    opacity:1;
+  }
+
+  :where(.cell,.dot).t-plain {
+    --tile-fill:linear-gradient(160deg, rgba(164,142,96,.95), rgba(150,126,88,.92));
+    --terrain-art:
+      radial-gradient(circle at 30% 36%, rgba(150,176,112,.32) 0 32%, transparent 42%),
+      radial-gradient(circle at 70% 64%, rgba(128,156,94,.24) 0 24%, transparent 36%),
+      linear-gradient(150deg, rgba(182,214,150,.18), rgba(164,142,96,0) 65%);
+    --terrain-size:140% 140%, 120% 120%, 100% 100%;
+    --terrain-opacity:.6;
+  }
+  :where(.cell,.dot).t-forest {
+    --tile-fill:linear-gradient(155deg, rgba(84,110,64,.95), rgba(60,82,48,.9));
+    --terrain-art:
+      radial-gradient(circle at 28% 34%, rgba(92,140,84,.88) 0 36%, transparent 46%),
+      radial-gradient(circle at 70% 32%, rgba(66,104,72,.82) 0 32%, transparent 44%),
+      radial-gradient(circle at 50% 74%, rgba(38,74,48,.75) 0 30%, transparent 42%);
+    --terrain-size:140% 140%, 120% 120%, 120% 120%;
+    --terrain-opacity:.92;
+  }
+  .cell.t-forest::before { box-shadow: inset 0 0 0 1px rgba(92,140,84,.32), inset 0 -18px 30px rgba(26,46,32,.55); }
+  .dot.t-forest { box-shadow: inset 0 0 0 1px rgba(92,140,84,.26); }
+  :where(.cell,.dot).t-hill {
+    --tile-fill:linear-gradient(150deg, rgba(166,126,78,.94), rgba(126,88,48,.9));
+    --terrain-art:
+      radial-gradient(circle at 50% 68%, rgba(214,176,112,.85) 0 42%, transparent 52%),
+      radial-gradient(circle at 50% 78%, rgba(148,110,62,.74) 0 60%, transparent 70%),
+      linear-gradient(160deg, rgba(236,204,140,.4), rgba(148,110,62,0) 70%);
+    --terrain-size:130% 130%, 160% 160%, 100% 100%;
+    --terrain-opacity:.9;
+  }
+  .cell.t-hill::before { box-shadow: inset 0 0 0 1px rgba(212,174,110,.34), inset 0 -18px 28px rgba(84,54,26,.58); }
+  .dot.t-hill { box-shadow: inset 0 0 0 1px rgba(212,174,110,.26); }
+  :where(.cell,.dot).t-road {
+    --tile-fill:linear-gradient(155deg, rgba(156,138,108,.92), rgba(134,114,86,.88));
+    --terrain-art:
+      linear-gradient(0deg, rgba(221,207,180,.75) 48%, rgba(221,207,180,0) 50%, rgba(221,207,180,.75) 52%),
+      linear-gradient(90deg, rgba(142,120,88,.8) 0 14%, transparent 14% 86%, rgba(142,120,88,.8) 86% 100%),
+      repeating-linear-gradient(0deg, rgba(134,114,86,.45) 0 8px, rgba(134,114,86,0) 8px 16px);
+    --terrain-size:100% 100%, 100% 100%, 200% 200%;
+    --terrain-opacity:.82;
+  }
+  .cell.t-road::before { box-shadow: inset 0 0 0 1px rgba(164,144,114,.32), inset 0 -18px 30px rgba(102,82,56,.54); }
+  .dot.t-road { box-shadow: inset 0 0 0 1px rgba(164,144,114,.22); }
+  :where(.cell,.dot).t-swamp {
+    --tile-fill:linear-gradient(150deg, rgba(88,96,66,.92), rgba(62,70,48,.9));
+    --terrain-art:
+      radial-gradient(circle at 38% 36%, rgba(122,150,88,.6) 0 38%, transparent 50%),
+      radial-gradient(circle at 68% 68%, rgba(94,120,72,.68) 0 32%, transparent 46%),
+      radial-gradient(circle at 50% 56%, rgba(162,190,110,.25) 0 72%, transparent 82%);
+    --terrain-size:140% 140%, 130% 130%, 150% 150%;
+    --terrain-opacity:.86;
+  }
+  .cell.t-swamp::before { box-shadow: inset 0 0 0 1px rgba(118,146,92,.28), inset 0 -18px 30px rgba(44,56,32,.55); }
+  .dot.t-swamp { box-shadow: inset 0 0 0 1px rgba(118,146,92,.2); }
+  :where(.cell,.dot).t-water {
+    --tile-fill:linear-gradient(160deg, rgba(70,98,122,.94), rgba(52,76,96,.9));
+    --terrain-art:
+      radial-gradient(circle at 32% 32%, rgba(112,162,198,.68) 0 36%, transparent 52%),
+      radial-gradient(circle at 68% 66%, rgba(78,128,170,.72) 0 42%, transparent 58%),
+      repeating-radial-gradient(circle at 50% 50%, rgba(198,226,244,.35) 0 6%, rgba(198,226,244,0) 6% 14%);
+    --terrain-size:130% 130%, 150% 150%, 220% 220%;
+    --terrain-opacity:.9;
+  }
+  .cell.t-water::before { box-shadow: inset 0 0 0 1px rgba(108,154,192,.32), inset 0 -18px 32px rgba(48,70,88,.56); }
+  .dot.t-water { box-shadow: inset 0 0 0 1px rgba(108,154,192,.24); }
+
+  .cell.move-ok {
+    outline:2px dashed rgba(195,154,61,.85);
+    outline-offset:-6px;
+    filter:drop-shadow(0 20px 36px rgba(84,62,32,.45));
+  }
+  .cell.move-ok::before {
+    box-shadow:
+      inset 0 0 0 1px rgba(195,154,61,.45),
+      inset 0 -16px 28px rgba(120,92,52,.48),
+      0 0 18px rgba(195,154,61,.28);
+  }
+  .cell.place {
+    outline:2px dashed rgba(225,193,112,.9);
+    outline-offset:-6px;
+    cursor:pointer;
+    transform:translateY(-3px);
+    filter:drop-shadow(0 24px 40px rgba(92,70,34,.5));
+  }
+  .cell.place::before {
+    box-shadow:
+      inset 0 0 0 1px rgba(225,193,112,.6),
+      inset 0 -16px 28px rgba(140,102,48,.55),
+      0 0 22px rgba(225,193,112,.38);
+  }
+
+  @media (max-width: 1280px) {
+    main {
+      grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "quick board"
+        "quick board"
+        "controls side"
+        "log log";
+      padding:24px 20px 52px;
+    }
+    .panel.quickstart { position:static; max-height:none; }
+    .log { max-height:none; }
+  }
+  @media (max-width: 960px) {
+    header { gap:14px; }
+    header h1 { flex:1 0 100%; text-align:center; }
+    header nav { width:100%; justify-content:center; gap:8px; }
+    header nav .nav-btn { padding:7px 12px; letter-spacing:.18em; }
+    main {
+      grid-template-columns:minmax(0, 1fr);
+      grid-template-areas:
+        "quick"
+        "board"
+        "controls"
+        "side"
+        "log";
+      padding:22px 18px 46px;
+      gap:20px;
+    }
+    .side { gap:16px; }
+    .controls { gap:16px; }
+    .grid { --cell: 64px; gap:8px; padding:16px; }
+  }
+  @media (max-width: 720px) {
+    header { padding:16px 18px; }
+    main {
+      padding:20px 16px 42px;
+      gap:18px;
+    }
+    .panel { padding:16px; }
+    h2 { font-size:13px; }
+    h2::after { width:40px; }
+    .btn-row { flex-direction:column; width:100%; }
+    .btn-row button { width:100%; }
+    .targetRow { flex-direction:column; }
+    .targetRow > * { width:100%; }
+    .grid { --cell: 56px; gap:7px; padding:14px; }
+    .legend { gap:8px; }
+  }
+  @media (max-width: 520px) {
+    header nav .nav-btn { flex:1 1 calc(50% - 6px); justify-content:center; text-align:center; }
+    .grid { --cell: 48px; gap:6px; padding:12px; }
+    .unit { flex-wrap:wrap; }
+    .unit .row { flex-direction:column; align-items:flex-start; gap:6px; }
+    .controls .btn-row { gap:8px; }
+  }
+</style>
+
+<link rel="stylesheet" href="src/ui/shared.css">
+</head>
+<body data-combat-mode="quickstart">
+  <header>
+    <h1>Fable Tactics • Sprites + Terrain + A*</h1>
+    <nav>
+      <a href="start.html" class="nav-btn">Start</a>
+      <a href="game-setup.html" class="nav-btn">Game Setup</a>
+      <a href="selector.html" class="nav-btn">Party Builder</a>
+      <a href="combat-sim.html" class="nav-btn">Combat Sim</a>
+      <button id="quickSetupBtn" class="nav-btn active" type="button" aria-controls="setupPanel">Quick Start</button>
+      <a href="board-builder.html" class="nav-btn">Map Builder</a>
+      <a href="unit-icons.html" class="nav-btn">Unit Icons</a>
+      <a href="class-compendium.html" class="nav-btn">Class Compendium</a>
+      <a href="character-workshop.html" class="nav-btn">Character Workshop</a>
+      <button id="navStartBtn" class="nav-btn primary" type="button">Start Battle</button>
+      <button id="navAutoBtn" class="nav-btn" type="button" title="Let the AI play for you">Auto Battle</button>
+    </nav>
+    <button id="resetBtn" class="warn" type="button">Reset Board</button>
+  </header>
+  <section class="ft-session" aria-label="Battle session controls">
+  <span id="ftSeed" aria-live="polite">Seed</span>
+  <button id="ftSave" type="button">Save Battle</button><button id="ftLoad" type="button">Load Battle</button>
+  <button id="ftUndo" type="button" disabled>Previous Turn</button><button id="ftRedo" type="button" disabled>Next Turn</button><button id="ftResume" type="button">Resume AI Turn</button>
+  <button id="ftExport" type="button">Export Save</button><label>Import Save <input id="ftImport" type="file" accept=".json,application/json"></label>
+  <button id="ftEncounter" type="button">Load Saved Encounter</button><button id="ftMap" type="button">Load Saved Map</button>
+  <small>Turn checkpoints are available within this session; loading a save begins a new checkpoint history.</small>
+</section>
+<main>
+    <section class="panel quickstart" id="setupPanel">
+      <div class="quickstart-top">
+        <h2>Quick Start</h2>
+        <p class="quickstart-description small">Choose build/team. Toggle obstacle or terrain painting or reshape the arena. Water is impassable. Obstacles block LOS.</p>
+      </div>
+      <div class="divider"></div>
+
+      <div class="btn-row" style="margin-bottom:8px">
+        <label><input type="radio" name="team" value="ally" checked> Allies</label>
+        <label><input type="radio" name="team" value="enemy"> Enemies</label>
+      </div>
+
+      <div class="quickstart-header">
+        <span class="quickstart-title">Quick Start Builds</span>
+        <span class="quickstart-hint small">Search or filter to find the right party template</span>
+      </div>
+
+      <div class="quickstart-controls">
+        <div class="search-field">
+          <label for="buildSearch" class="sr-only">Search builds</label>
+          <input id="buildSearch" type="search" placeholder="Search builds…" autocomplete="off">
+        </div>
+        <div class="filter-stack">
+          <div class="filter-group" role="group" aria-label="Filter by role">
+            <span class="filter-label small">Role</span>
+            <div class="chip-row">
+              <button type="button" class="chip active" data-role-filter="all">All</button>
+              <button type="button" class="chip" data-role-filter="Combat">Combat</button>
+              <button type="button" class="chip" data-role-filter="Support">Support</button>
+              <button type="button" class="chip" data-role-filter="Utility">Utility</button>
+            </div>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter by attack type">
+            <span class="filter-label small">Range</span>
+            <div class="chip-row">
+              <button type="button" class="chip active" data-range-filter="all">All</button>
+              <button type="button" class="chip" data-range-filter="melee">Melee</button>
+              <button type="button" class="chip" data-range-filter="ranged">Ranged</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="buildRow"></div>
+
+      <div class="divider"></div>
+
+      <!-- Grid size + zoom -->
+      <div class="btn-row" style="flex-wrap:wrap; align-items:center">
+        <div class="small">Grid:</div>
+        <label class="small">W <input id="gridW" type="number" min="3" max="15" value="9"></label>
+        <label class="small">H <input id="gridH" type="number" min="3" max="15" value="9"></label>
+        <button id="applyGridBtn" class="ghost">Apply</button>
+
+        <div class="small" style="margin-left:16px">Zoom:</div>
+        <input id="zoomRange" type="range" min="16" max="96" value="72" step="2">
+        <span id="zoomVal" class="small mono">72px</span>
+      </div>
+
+      <div class="btn-row board-shape-row" style="flex-wrap:wrap; align-items:center">
+        <div class="small">Shape:</div>
+        <select id="boardShape">
+          <option value="hex">Hexagon</option>
+          <option value="parallelogram">Parallelogram</option>
+          <option value="ring">Ring</option>
+          <option value="custom">Custom Layout</option>
+        </select>
+        <label class="small board-shape-opt" data-shape-opt="radius">Radius <input id="boardRadius" type="number" min="2" max="6" value="4"></label>
+        <label class="small board-shape-opt" data-shape-opt="thickness">Ring Thickness <input id="boardThickness" type="number" min="1" max="5" value="1"></label>
+      </div>
+
+      <div class="board-shape-opt" data-shape-opt="layout">
+        <label for="boardLayout" class="small">Custom Layout (# = tile, . = gap)</label>
+        <textarea id="boardLayout" class="board-layout" placeholder="Example:\n..###..\n.#####.\n..###.."></textarea>
+        <div class="small muted">Rows map to offset coordinates; use <strong>#</strong> for playable hexes.</div>
+      </div>
+
+      <div class="btn-row">
+        <button id="obstacleBtn" class="ghost">Obstacle Mode: OFF</button>
+        <button id="clearObsBtn" class="ghost">Clear Obstacles</button>
+      </div>
+
+      <div class="btn-row" style="align-items:center">
+        <button id="terrainBtn" class="ghost">Terrain Mode: OFF</button>
+        <select id="terrainType">
+          <option value="plain">Plain</option>
+          <option value="forest">Forest (+2 DEF, cost 2)</option>
+          <option value="hill">Hill (+2 ATK, cost 2)</option>
+          <option value="road">Road (cost 1)</option>
+          <option value="swamp">Swamp (-2 ATK, cost 3)</option>
+          <option value="water">Water (impassable)</option>
+        </select>
+      </div>
+
+      <div class="legend">
+        <div class="lg"><span class="dot t-forest"></span>Forest</div>
+        <div class="lg"><span class="dot t-hill"></span>Hill</div>
+        <div class="lg"><span class="dot t-road"></span>Road</div>
+        <div class="lg"><span class="dot t-swamp"></span>Swamp</div>
+        <div class="lg"><span class="dot t-water"></span>Water</div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="btn-row preset-row">
+        <div class="preset-picker">
+          <label for="presetSelect" class="sr-only">Choose a quick scenario</label>
+          <select id="presetSelect" aria-describedby="presetDescription"></select>
+        </div>
+        <button id="loadPresetBtn" class="ghost">Load Scenario</button>
+        <button id="fromSelectorBtn" class="ghost">Preset: From Selector</button>
+        <button id="clearBtn" class="ghost">Clear Units</button>
+        <button id="startBtn" class="primary">Start Battle</button>
+      </div>
+      <div id="presetDescription" class="small preset-description"></div>
+    </section>
+
+    <section class="panel board">
+      <h2 id="phaseTitle">Setup: Place Units & Terrain</h2>
+      <div id="board" class="grid"></div>
+      <div id="boardHint" class="small"></div>
+    </section>
+
+    <section class="side">
+      <section class="panel" id="partyPanel" style="display:none">
+        <h2>Allies</h2>
+        <div id="partyList"></div>
+        <div class="divider"></div>
+        <div>
+          <div class="small">Turn Order</div>
+          <div id="turnbar" class="turnbar"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="enemyPanel" style="display:none">
+        <h2>Enemies</h2>
+        <div id="enemyList"></div>
+        <div class="divider"></div>
+        <div class="small">Melee needs adjacency. Ranged/support need LOS. Terrain modifies ATK/DEF and path cost.</div>
+      </section>
+    </section>
+
+    <section class="panel controls">
+      <div class="col">
+        <h2>Actions</h2>
+        <div id="actionRow" class="btn-row">
+          <button id="attackBtn" class="primary" disabled>Attack</button>
+          <button id="abilityBtn" disabled>Ability</button>
+          <button id="defendBtn" disabled>Defend</button>
+          <button id="disengageBtn" disabled>Disengage</button>
+          <button id="moveBtn" disabled>Move</button>
+          <button id="endBtn" disabled>End Turn</button>
+          <button id="autoBtn" title="Let the AI play for you" disabled>Auto-Play</button>
+        </div>
+        <div id="abilityRow" class="targetRow"></div>
+        <div id="targetRow" class="targetRow"></div>
+      </div>
+    </section>
+
+    <section class="panel log">
+      <h2>Combat Log</h2>
+      <div id="log"></div>
+    </section>
+  </main>
+
+<script src="class-data.js"></script>
+<script type="module" src="src/combat/runtime.mjs"></script>
+</body>
+</html>

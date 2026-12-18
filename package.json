@@ -1,15 +1,12 @@
 {
-  "name": "fable-tactics",
-  "version": "1.0.0",
-  "description": "",
-  "main": "app.js",
+  "name": "fable-tactics-unified",
+  "private": true,
+  "version": "0.3.0-alpha.3",
   "scripts": {
-    "test": "jest"
+    "test": "node --test tests/phase2.test.mjs tests/playtest.test.mjs tests/martial.test.mjs",
+    "test:browser": "node tests/browser-smoke.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "jest": "^29.0.0"
+  "engines": {
+    "node": ">=20"
   }
 }
