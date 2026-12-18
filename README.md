@@ -45,3 +45,7 @@ Open [Ruleset Playtest](playtest.html) for the approved R01–R09 prototype. See
 ## Martial ability playtest
 
 Open [Martial Playtest](martial-playtest.html). [Mechanical audit and provisional interpretations](docs/martial-playtest-v0.1.md) and [mirrored duel results](docs/martial-balance-v0.1.json). Earlier modes and saves remain separate.
+
+## Official class canon — December 18, 2026
+
+The [official base-class roster](data/official-base-classes.json) establishes 31 conventional base classes (16 Combat, 9 Support, 6 Utility) and an independent Folk Companion classification. It supersedes historical base-class counts and classifications in earlier design notes. Ninja and Rogue remain independent; Archivist is consolidated into Librarian, and Tinker and Scrapper into Engineer. All existing playable templates and advancement records remain preserved while runtime migration and individual progression decisions are pending. The historical registry and playtest may still expose legacy profiles; they do not define the official starting roster.
