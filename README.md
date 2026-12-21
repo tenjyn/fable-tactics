@@ -48,4 +48,8 @@ Open [Martial Playtest](martial-playtest.html). [Mechanical audit and provisiona
 
 ## Official class canon — December 18, 2026
 
-The [official base-class roster](data/official-base-classes.json) establishes 31 conventional base classes (16 Combat, 9 Support, 6 Utility) and an independent Folk Companion classification. It supersedes historical base-class counts and classifications in earlier design notes. Ninja and Rogue remain independent; Archivist is consolidated into Librarian, and Tinker and Scrapper into Engineer. All existing playable templates and advancement records remain preserved while runtime migration and individual progression decisions are pending. The historical registry and playtest may still expose legacy profiles; they do not define the official starting roster.
+The [official base-class roster](data/official-base-classes.json) establishes 32 conventional base classes (16 Combat, 10 Support, 6 Utility) and an independent Folk Companion classification. It supersedes historical base-class counts and classifications in earlier design notes. Ninja and Rogue remain independent; Archivist is independent and also a Librarian advancement (D02, December 20); Tinker and Scrapper remain consolidated into Engineer. All existing playable templates and advancement records remain preserved while runtime migration and individual progression decisions are pending. The historical registry and playtest may still expose legacy profiles; they do not define the official starting roster.
+
+## Phase III design ratification — December 20, 2026
+
+[D01–D09 decisions](data/phase-3-decisions.json) are approved. Spellblade is a playable Magician advancement; Mechanist remains lore-only. Registry official metadata is separate from historical source classification. No automatic growth, equipment or advancement unlocks are applied.

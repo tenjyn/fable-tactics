@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "status": "official",
   "approvedDate": "2026-12-18",
   "title": "Fable Tactics Official Base Class Roster",
-  "conventionalBaseClassCount": 31,
+  "conventionalBaseClassCount": 32,
   "categories": [
     {
       "id": "combat",
@@ -121,6 +121,11 @@
           "identity": "Research, knowledge, historical records and analysis"
         },
         {
+          "id": "class:archivist",
+          "name": "Archivist",
+          "identity": "Preservation, retrieval and interpretation of historical records; also a Librarian advancement route"
+        },
+        {
           "id": "class:beastmaster",
           "name": "Beastmaster",
           "identity": "Animal companions and coordinated combat"
@@ -190,10 +195,6 @@
   ],
   "approvedIdentityConsolidations": [
     {
-      "former": "Archivist",
-      "retainedBase": "Librarian"
-    },
-    {
       "former": "Tinker",
       "retainedBase": "Engineer"
     },
@@ -210,13 +211,11 @@
     "Chronicler",
     "Quartermaster",
     "Courier",
-    "Mechanist",
     "Navigator",
     "Reaper",
     "Symphonist",
     "Brigadier",
     "Privateer",
-    "Spellblade",
     "Skaldblade",
     "Essentier",
     "Shadowguard",
@@ -228,10 +227,30 @@
     "Signalist"
   ],
   "notes": [
-    "Ninja and Rogue are separate official base classes.",
-    "Spellblade retains its existing Magician advanced-path record but its full runtime profile classification remains subject to reconciliation.",
-    "Membership of the official base roster is approved; exact advancement parents and abilities for the other legacy profiles have not been approved by this decision.",
-    "Preserve legacy profiles, skill definitions, advancement trees, runtime saves and existing mechanics until migration is explicitly implemented and tested.",
-    "93 advanced paths and 279 prestige paths are planning targets, not approved individual trees or unique name counts."
+    "Ninja and Rogue remain separate.",
+    "D02 supersedes the December 18 Archivist consolidation; independent class interpreted as conventional base, in Support.",
+    "Shared titles may have multiple parent-specific paths; exact prerequisites remain pending.",
+    "Preserve all legacy profiles, skills, saves and source trees.",
+    "96 advanced and 288 prestige paths are illustrative planning targets only if three paths per tier are retained."
+  ],
+  "revisedDate": "2026-12-20",
+  "approvedTierAssignments": [
+    {
+      "name": "Spellblade",
+      "tier": "advanced",
+      "parent": "Magician",
+      "playable": true
+    },
+    {
+      "name": "Archivist",
+      "tier": "base-and-advanced",
+      "parent": "Librarian",
+      "playable": true
+    },
+    {
+      "name": "Mechanist",
+      "tier": "lore-only",
+      "playable": false
+    }
   ]
 }

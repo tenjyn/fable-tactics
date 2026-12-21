@@ -6,7 +6,7 @@
 - 168 distinct starting skills, 171 total class assignments, all with metadata and handlers. All 168 direct handler fixture invocations completed without invalid health or overlapping units. This is a handler-level smoke test, not confirmation of intended effect fidelity, target rules, resource costs or balance. See phase-3-class-audit.json for all 57 stat records and all 168 skill records. The compendium exposes design vs implementation and audit flags.
 - Character Workshop: local versioned roster, manual XP, proposed level preview, path planning, JSON import/export, transfer to Party Builder using unchanged combat templates. Invalid paths and lore-only battle entries are rejected. No XP, advancement, equipment or stat modifiers are applied to combat.
 
-## Decisions requiring owner approval
+## Historical proposals (superseded by ratification below)
 | ID | Issue | Proposed policy (not canon) |
 |---|---|---|
 | D01 | Spellblade: Magician advancement and playable roster | Keep both identities for now; decide whether this is a playable advanced class, independent base class, or dual route. |
@@ -26,3 +26,7 @@
 
 ## Release
 Integration branch only; no merge, source archival or public deployment. Proposed package designation v0.3.0-alpha.1 is internal, not a public release.
+
+## Owner ratification — 2026-12-20
+
+All D01–D09 approved. See [machine-readable decisions](../data/phase-3-decisions.json) and [official roster](../data/official-base-classes.json). D02 supersedes the earlier Archivist consolidation; independent is interpreted as a Support base class plus Librarian advancement. Registry now exposes `official` classification metadata separately from historical `classification`. Existing profile order, path IDs and saved character validation are unchanged. D03 permits shared titles, not automatic merging of path IDs or invented prerequisites. D05–D07 use the previously approved isolated rules and XP profile; D08 and D09 require separately tested implementation. No production promotion.

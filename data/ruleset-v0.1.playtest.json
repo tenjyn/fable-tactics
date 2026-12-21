@@ -122,12 +122,7 @@
       "skirmishPersistentXp": false
     }
   },
-  "unresolved": [
-    "D01",
-    "D02",
-    "D03",
-    "D04"
-  ],
+  "unresolved": [],
   "approved": [
     "R01",
     "R02",
@@ -148,5 +143,28 @@
     "Pinning Shot",
     "Quickdraw",
     "Life Leech"
-  ]
+  ],
+  "phase3Decisions": {
+    "approved": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09"
+    ],
+    "pendingImplementation": [
+      "remaining tier assignments",
+      "parent-specific prerequisite values",
+      "stat growth rates",
+      "equipment rules",
+      "unreconciled skills",
+      "Folk Companion mechanics",
+      "production migration"
+    ],
+    "record": "data/phase-3-decisions.json"
+  }
 }

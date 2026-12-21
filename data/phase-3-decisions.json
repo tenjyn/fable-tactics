@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "status": "approved",
+  "decisions": {
+    "D01": {
+      "policy": "Spellblade playable advanced under Magician",
+      "implementation": "registry classification metadata"
+    },
+    "D02": {
+      "policy": "Archivist independent base and Librarian advancement",
+      "implementation": "official roster and registry metadata",
+      "supersedes": "2026-12-18 consolidation"
+    },
+    "D03": {
+      "policy": "Shared advanced/prestige titles with parent-specific prerequisites",
+      "implementation": "existing parent-scoped path IDs retained; prerequisite values pending"
+    },
+    "D04": {
+      "policy": "Preserve playable profiles; Mechanist lore-only",
+      "implementation": "registry metadata; separate tier review pending"
+    },
+    "D05": {
+      "policy": "AP action expenditure, EP engagement and specialized abilities",
+      "implementation": "approved isolated R02/R03 profile retained"
+    },
+    "D06": {
+      "policy": "Original descriptions are specifications",
+      "implementation": "incremental reconciliation; no blanket handler replacement"
+    },
+    "D07": {
+      "policy": "20 levels; advanced 5, prestige 10",
+      "implementation": "approved XP curve and existing isolated ledger; no automatic combat unlock"
+    },
+    "D08": {
+      "policy": "Class-specific growth, prerequisites and equipment",
+      "implementation": "separate balance work pending; no invented values"
+    },
+    "D09": {
+      "policy": "AI healing, buffs, self skills, repositioning, tactical support",
+      "implementation": "existing isolated legal-command AI retained; expansion and team tests pending"
+    }
+  },
+  "deferred": [
+    "remaining tier assignments",
+    "parent-specific prerequisite values",
+    "stat growth rates",
+    "equipment rules",
+    "unreconciled skills",
+    "Folk Companion mechanics",
+    "production migration"
+  ]
+}

@@ -1,4 +1,5 @@
 import {CLASS_DATA} from '../../data/class-progression.mjs';
+import {officialClassPolicy} from './official-policy.mjs';
 
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -42,7 +43,7 @@ export function buildRegistry(data,lore=CLASS_DATA){
   const c=combat.get(name),b=base.get(name),paths=advanced.filter(a=>a.name===name).map(a=>a.id);
   return {id:'class:'+slug(name),name,description:b?.description??null,source:{combat:!!c,explorerBase:!!b},
    classification:paths.length?'tier-conflict':b?'explorer-base':'combat-only-unclassified',
-   playable:!!c,combat:c?{...clone(c),derived:data.computeDerivedStats(c)}:null,
+   official:officialClassPolicy(name,!!c),playable:!!c,combat:c?{...clone(c),derived:data.computeDerivedStats(c)}:null,
    advancedIds:advanced.filter(a=>a.baseId==='class:'+slug(name)).map(a=>a.id),sameNameAdvancedIds:paths};
  });
  const allSkills=[...new Set(data.CLASS_DATABASE.flatMap(x=>x.startingSkills))].sort((a,b)=>a.localeCompare(b));
