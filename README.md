@@ -53,3 +53,7 @@ The [official base-class roster](data/official-base-classes.json) establishes 32
 ## Phase III design ratification — December 20, 2026
 
 [D01–D09 decisions](data/phase-3-decisions.json) are approved. Spellblade is a playable Magician advancement; Mechanist remains lore-only. Registry official metadata is separate from historical source classification. No automatic growth, equipment or advancement unlocks are applied.
+
+## Phase III.B hierarchy reconciliation
+
+[Design review](docs/phase-3b-hierarchy.md) and [machine-readable proposal](data/phase-3b-hierarchy.proposed.json). All 32 official bases covered; existing source paths preserved; no runtime activation.
