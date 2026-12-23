@@ -57,3 +57,7 @@ The [official base-class roster](data/official-base-classes.json) establishes 32
 ## Phase III.B hierarchy reconciliation
 
 [Design review](docs/phase-3b-hierarchy.md) and [machine-readable proposal](data/phase-3b-hierarchy.proposed.json). All 32 official bases covered; existing source paths preserved; no runtime activation.
+
+## Phase III.B ratification — December 23, 2026
+
+[B01–B07 ratification](docs/phase-3b-ratification.md) and [official design baseline](data/phase-3b-hierarchy.ratified.json). Design approved; runtime activation deferred. Historical proposal retained.
