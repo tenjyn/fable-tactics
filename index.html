@@ -2,25 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fable Tactics Dashboard</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fable Tactics – Start Screen</title>
+  <meta http-equiv="refresh" content="0; url=start.html" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@400;500&display=swap');
+    body {
+      font-family:'Cormorant Garamond', 'Times New Roman', serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 22% 12%, rgba(195,154,61,.22) 0%, transparent 48%),
+        radial-gradient(circle at 78% 4%, rgba(124,93,42,.2) 0%, transparent 52%),
+        linear-gradient(180deg, #1a1209 0%, #130c06 55%, #1d1408 100%);
+      color: #fdf7e3;
+      text-align: center;
+      padding: 24px;
+    }
+    a { color: #c39a3d; text-decoration:none; }
+    a:hover { color: #e1c269; }
+  </style>
+
 </head>
 <body>
-  <h1>Fable Tactics Dashboard</h1>
-  <div id="dashboard" class="panel">
-    <label for="pieceSelect">Choose a piece type:</label>
-    <select id="pieceSelect">
-      <option value="K">King</option>
-      <option value="Q">Queen</option>
-      <option value="R">Rook</option>
-      <option value="B">Bishop</option>
-      <option value="N">Knight</option>
-      <option value="P">Pawn</option>
-    </select>
-    <div id="stats" style="margin-top:12px"></div>
-    <button id="startBtn" style="margin-top:12px">Start Game</button>
+  <div>
+    <h1>Redirecting to the Start page…</h1>
+    <p>If you are not redirected automatically, <a href="start.html">continue to the Start page</a>.</p>
   </div>
-  <script src="dashboard.js"></script>
 </body>
 </html>

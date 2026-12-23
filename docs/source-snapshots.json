@@ -1,0 +1,33 @@
+{
+  "phase": 1,
+  "sourceSnapshots": [
+    {
+      "repository": "tenjyn/fable-tactics",
+      "commit": "80d11a7594820454cd1c32ad3774646fca909f78",
+      "location": "legacy/classic/"
+    },
+    {
+      "repository": "tenjyn/tactical-fable",
+      "commit": "fa5b322b03c723ed8fc83d14cac0449a8e817982",
+      "location": "legacy/tactical-fable/; src/core/engine.mjs"
+    },
+    {
+      "repository": "tenjyn/fable-tactics-combat",
+      "commit": "9b86cfc47840a879362d15ebc1fcea403d70232c",
+      "location": "root; original start.html retained in legacy/combat/"
+    },
+    {
+      "repository": "tenjyn/FableTacticsClasses",
+      "commit": "7eacc236b86dd243624f5beedc97c6d7a537cd85",
+      "location": "legacy/classes/; data/class-progression.mjs; src/characters/ClassExplorer.jsx"
+    }
+  ],
+  "backupBranch": "backup/pre-unification-2026-12-17",
+  "integrationBranch": "integration/unified-phase-1",
+  "classCounts": {
+    "base": 43,
+    "advancedEntries": 78,
+    "prestigeEntries": 157
+  },
+  "notes": "Original source histories are retained by backup branches in their own repositories; this is a snapshot import, not a cross-repository ancestry merge."
+}
