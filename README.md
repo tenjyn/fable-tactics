@@ -1,6 +1,6 @@
-# Fable Tactics — Unified Edition (integration preview)
+# Fable Tactics — Unified Edition
 
-Phase 1 establishes a single repository and imports the advanced hex-grid combat toolkit as the primary application. It does not replace the public deployment until reviewed and merged.
+The unified edition is maintained on `main` in this authoritative repository. See [repository governance and development register](docs/repository-governance.md). Experimental mechanics remain isolated.
 
 ## Start locally
 
@@ -61,3 +61,7 @@ The [official base-class roster](data/official-base-classes.json) establishes 32
 ## Phase III.B ratification — December 23, 2026
 
 [B01–B07 ratification](docs/phase-3b-ratification.md) and [official design baseline](data/phase-3b-hierarchy.ratified.json). Design approved; runtime activation deferred. Historical proposal retained.
+
+## Repository consolidation
+
+PR #18 merged December 23, 2026. Secondary repositories are retired from active development. See [governance](docs/repository-governance.md) for remaining verification and archive requirements.
