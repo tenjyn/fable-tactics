@@ -47,7 +47,7 @@ try{
  await page.goto(base+'playtest.html');
  await page.locator('#ally option').first().waitFor({state:'attached'});
  await page.locator('#start').click();
- await page.locator('#board polygon').first().waitFor();assert.ok((await page.locator('#actor').innerText()).includes('AP 2'));
+ await page.locator('#board polygon').first().waitFor();assert.equal(await page.locator('#board polygon').count(),64);assert.ok((await page.locator('#actor').innerText()).includes('AP 2'));
  await page.locator('#ai-step').click();await page.locator('#save').click();
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_playtest_replay_v01')));assert.equal(saved.version,'0.1-playtest.1');assert.equal(saved.commands.length,1);
  await page.reload();await page.locator('#ally option').first().waitFor({state:'attached'});await page.locator('#load').click();assert.ok((await page.locator('#status').innerText()).includes('Verified replay'));
@@ -57,7 +57,7 @@ try{
  await page.goto(base+'martial-playtest.html');await page.locator('#ally option').first().waitFor({state:'attached'});
  assert.equal(await page.locator('#ally option').count(),18);
  await page.locator('#ally').selectOption('Knight');await page.locator('#ally2').selectOption('');await page.locator('#enemy').selectOption('Fighter');await page.locator('#enemy2').selectOption('');
- await page.locator('#start').click();await page.locator('#board polygon').first().waitFor();
+ await page.locator('#start').click();await page.locator('#board polygon').first().waitFor();assert.equal(await page.locator('#board polygon').count(),64);
  await page.locator('#ai-step').click();await page.locator('#save').click();
  const martial=await page.evaluate(()=>JSON.parse(localStorage.getItem('ft_martial_replay_v01')));assert.equal(martial.version,'0.1-martial.1');assert.equal(martial.commands.length,1);
  await page.reload();await page.locator('#ally option').first().waitFor({state:'attached'});await page.locator('#load').click();assert.ok((await page.locator('#status').innerText()).includes('Verified replay'));

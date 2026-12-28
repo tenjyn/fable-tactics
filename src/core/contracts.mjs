@@ -38,5 +38,5 @@ export function normalizeMap(raw){
   const g=data.grid||{};
   const height=integer(g.height??data.rows,1,30,rows),width=integer(g.width??data.cols,1,30,cols);
   const base=typeof data.defaultTerrainId==='string'?data.defaultTerrainId:'plain';
-  return {...data,format:'fable-tactics-hex-offset',version:2,defaultTerrainId:base,grid:{...g,width,height},tiles:Array.from({length:height},(_,y)=>Array.from({length:width},(_,x)=>typeof data.tiles[y]?.[x]==='string'?data.tiles[y][x]:base))};
+  return {...data,format:data.format==='fable-tactics-square'?'fable-tactics-square':'fable-tactics-hex-offset',version:2,defaultTerrainId:base,grid:{...g,width,height},tiles:Array.from({length:height},(_,y)=>Array.from({length:width},(_,x)=>typeof data.tiles[y]?.[x]==='string'?data.tiles[y][x]:base))};
 }

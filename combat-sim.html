@@ -782,6 +782,7 @@
     .unit .row { flex-direction:column; align-items:flex-start; gap:6px; }
     .controls .btn-row { gap:8px; }
   }
+#board[data-shape='square'] .cell {clip-path:none; border-radius:0;}
 </style>
 <link rel="stylesheet" href="src/ui/shared.css">
 </head>
@@ -873,7 +874,7 @@
       <div class="btn-row board-shape-row" style="flex-wrap:wrap; align-items:center">
         <div class="small">Shape:</div>
         <select id="boardShape">
-          <option value="hex">Hexagon</option>
+          <option value="square" selected>Square grid</option><option value="hex">Legacy hexagon</option>
           <option value="parallelogram">Parallelogram</option>
           <option value="ring">Ring</option>
           <option value="custom">Custom Layout</option>
@@ -885,7 +886,7 @@
       <div class="board-shape-opt" data-shape-opt="layout">
         <label for="boardLayout" class="small">Custom Layout (# = tile, . = gap)</label>
         <textarea id="boardLayout" class="board-layout" placeholder="Example:\n..###..\n.#####.\n..###.."></textarea>
-        <div class="small muted">Rows map to offset coordinates; use <strong>#</strong> for playable hexes or import a JSON layout from the Map Builder.</div>
+        <div class="small muted">Rows map to grid coordinates; use <strong>#</strong> for playable cells or import a JSON layout from the Map Builder.</div>
       </div>
 
       <div class="map-import">

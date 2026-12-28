@@ -64,6 +64,7 @@ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const rand=(a,b)=>Math.floor(session.random()*(b-a+1))+a;
 const choice=(arr)=>arr[Math.floor(session.random()*arr.length)];
 const {GRID, key, SQRT3, BOARD_SHAPES, findBoardShape, setGridShape, setGridRadius, isPlayableHex, hasObs, offsetToAxial, axialToOffset, offsetToCube, cubeToOffset, centerHex, inBounds, hexDistance, dist, inRange, isAdjacent, hexNeighbors, nearestPlayable, computeHexGeometry, hexPolygonPoints, lineCells, clearLine}=createGrid(MODE);
+setGridShape('square',{width:8,height:8});
 let boardHintDefault='';
 const MOVE_PREVIEW={
   active:false,
@@ -125,7 +126,7 @@ function applyBuilderMap(payload){
     }
   }
 
-  const ok = setGridShape('parallelogram', { width: cols, height: rows });
+  const ok = setGridShape('square', { width: cols, height: rows });
   if(!ok){
     throw new Error('Unable to configure grid shape from imported map.');
   }
@@ -308,7 +309,7 @@ function makeAbilityFromBehavior(name, behavior){
       const cooldown = skillCooldown(meta, 2);
       return {
         name,
-        desc: skillDesc(name, `${name}: Blink to a nearby hex.`, meta),
+        desc: skillDesc(name, `${name}: Blink to a nearby square.`, meta),
         cooldown,
         range,
         target:'self',
@@ -1023,7 +1024,7 @@ function resetBoardState(){
   G.auto=false;
   G.obstacleMode=false;
   G.terrainMode=false;
-  setGridShape('hex', { radius:4 });
+  setGridShape('square', { width:8,height:8 });
   GRID.obstacles.clear();
   GRID.terrain.clear();
   activeBuild="Knight";
@@ -1273,7 +1274,7 @@ function renderBoard(){
     const mov = Math.max(0, G.acting.mov ?? 0);
     const moveWord = mov===1 ? 'point' : 'points';
     const actorName = escapeHtml(G.acting.name || 'Unit');
-    boardHintDefault = `${actorName} can spend up to ${mov} movement ${moveWord}. Hover a highlighted hex to preview the path.`;
+    boardHintDefault = `${actorName} can spend up to ${mov} movement ${moveWord}. Hover a highlighted square to preview the path.`;
   } else {
     boardHintDefault = `Terrain applies to ATK/DEF; obstacles block LOS. AI uses A* to path around terrain and walls.`;
   }
@@ -1300,6 +1301,7 @@ function renderBoard(){
     clearMovePreview(true);
   }
 
+  BOARD.dataset.shape=GRID.shapeKey;
   const geometry = computeHexGeometry(GRID.cell);
   const width = Math.max(0, Math.ceil(geometry.width));
   const height = Math.max(0, Math.ceil(geometry.height));
@@ -1601,7 +1603,7 @@ const QUICK_SCENARIOS=[
     key:'fey-circle',
     name:'Fey Circle',
     description:'Battle along a hollow leyline ring while the center remains sealed.',
-    shape:{ key:'ring', options:{ radius:5, thickness:2 } },
+    shape:{ key:'square', options:{ width:10,height:10 } },
     setup(ctx){
       const {playableCells, addObstacleRelative, placeUnitRelative, setTerrain}=ctx;
       playableCells.forEach(cell=>setTerrain(cell,'road'));
@@ -1730,7 +1732,7 @@ function applyScenario(key){
     }
   } else if(typeof scenario.radius==='number'){
     const safeRadius=Math.max(2, Math.min(6, Math.floor(scenario.radius)));
-    setGridShape('hex', { radius:safeRadius });
+    setGridShape('square', { width:safeRadius*2,height:safeRadius*2 });
   }
 
   GRID.obstacles.clear();
@@ -1971,14 +1973,14 @@ MOVE.onclick=()=>{
   if(!available.length){
     G.moveMode=false;
     G.moveTargets=null;
-    log(`${escapeHtml(G.acting.name)} has no reachable hexes.`);
+    log(`${escapeHtml(G.acting.name)} has no reachable squares.`);
     render();
     return;
   }
   G.moveMode=true;
   G.moveTargets=targets;
   const mov=G.acting.mov ?? 0;
-  log(`Select a hex within MOV ${mov} for ${escapeHtml(G.acting.name)} to move.`);
+  log(`Select a square within MOV ${mov} for ${escapeHtml(G.acting.name)} to move.`);
   render();
 };
 

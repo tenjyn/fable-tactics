@@ -44,9 +44,9 @@ function render(){
 $('import-party').onclick=safe(()=>{const p=normalizeParty(localStorage.getItem(PARTY_KEY),data.CLASS_DATABASE.map(c=>c.name));const next=[...p.allies.map(u=>({className:u.tpl,name:u.name,team:'ally',characterId:u.characterId})),...p.enemies.map(u=>({className:u.tpl,name:u.name,team:'enemy',characterId:u.characterId}))];if(!next.some(x=>x.team==='ally')||!next.some(x=>x.team==='enemy'))throw Error('Saved party needs both teams');imported=next;$('party-note').textContent=imported.length+' saved units ready for next encounter.';});
 $('start').onclick=safe(()=>{
  const units=imported??[['ally','ally'],['ally2','ally'],['enemy','enemy'],['enemy2','enemy']].filter(([id])=>$(id).value).map(([id,team])=>({className:$(id).value,team}));
- const type=$('objective').value,board={shape:'hex',options:{radius:3}},g=getGeometry({board:{...board,obstacles:[],terrain:[]}});
+ const type=$('objective').value,board={shape:'square',options:{width:8,height:8}},g=getGeometry({board:{...board,obstacles:[],terrain:[]}});
  const next={seed:$('seed').value,mode:$('campaign').value,encounterId:crypto.randomUUID(),reward:Number($('reward').value),units,board,objective:{type,roundLimit:Number($('round-limit').value),...(type==='hold'?{cell:g.centerHex(),holdRounds:Number($('hold-rounds').value)}:{})}};
- const s=createBattle(next,data);setup=next;state=s;commands=[];message('Encounter started. Select highlighted hexes to move.');render();
+ const s=createBattle(next,data);setup=next;state=s;commands=[];message('Encounter started. Select highlighted squares to move.');render();
 });
 $('ai-step').onclick=safe(()=>{const c=chooseAI(state);if(c)commit(c);});
 $('ai-battle').onclick=safe(()=>{let n=0;while(!state.outcome&&n<250&&commands.length<10000){const c=chooseAI(state);if(!c)break;state=applyCommand(state,c);commands.push(c);n++;}render();message(n+' AI commands executed.');});

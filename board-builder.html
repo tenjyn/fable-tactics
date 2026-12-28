@@ -387,7 +387,7 @@
       <div>
         <h2>Forge Your Battlefield</h2>
         <p>
-          Assemble bespoke hex battlemaps that line up with the combat simulator. Paint terrain using the shared rules vocabulary
+          Assemble bespoke square battlemaps that line up with the combat simulator. Paint terrain using the shared rules vocabulary
           (plain, forest, hill, road, swamp, water) and export ready-to-play JSON for the simulator or your tabletop encounters.
         </p>
       </div>
@@ -402,10 +402,10 @@
         <div class="control-group">
           <h3>Grid Dimensions</h3>
           <label>Rows
-            <input type="number" id="rowsInput" min="4" max="30" value="12" />
+            <input type="number" id="rowsInput" min="4" max="30" value="8" />
           </label>
           <label>Columns
-            <input type="number" id="colsInput" min="4" max="30" value="12" />
+            <input type="number" id="colsInput" min="4" max="30" value="8" />
           </label>
           <label>Cell Size (px)
             <input type="number" id="sizeInput" min="24" max="72" value="44" />
@@ -435,7 +435,7 @@
         <div class="board-status">
           <div>Selected Terrain: <strong id="selectedTerrainLabel">—</strong></div>
           <div>Hover (Row/Col → Axial): <strong id="hoverLabel">–</strong></div>
-          <div>Hexes Painted: <strong id="paintedCount">0</strong></div>
+          <div>Squares Painted: <strong id="paintedCount">0</strong></div>
         </div>
         <div class="control-group">
           <h3>Legend</h3>
@@ -501,8 +501,8 @@ import {normalizeMap,MAP_KEY} from './src/core/contracts.mjs';
     ];
 
     const state = {
-      rows: 12,
-      cols: 12,
+      rows: 8,
+      cols: 8,
       cellSize: 44,
       palette: [...defaultTerrains],
       baseTerrainId: defaultTerrains[0].id,
@@ -551,7 +551,7 @@ import {normalizeMap,MAP_KEY} from './src/core/contracts.mjs';
           cell.dataset.col = c;
           cell.tabIndex = -1;
           const axial = offsetToAxial(c, r);
-          cell.setAttribute('aria-label', `Row ${r + 1}, Column ${c + 1} (axial ${formatAxial(axial)})`);
+          cell.setAttribute('aria-label', `Row ${r + 1}, Column ${c + 1}`);
           cell.addEventListener('pointerdown', handlePointerDown);
           cell.addEventListener('pointerenter', handlePointerEnter);
           cell.addEventListener('pointerup', handlePointerUp);
@@ -593,7 +593,7 @@ import {normalizeMap,MAP_KEY} from './src/core/contracts.mjs';
         return;
       }
       const axial = offsetToAxial(c, r);
-      hoverLabel.textContent = `Row ${r + 1}, Col ${c + 1} → ${formatAxial(axial)}`;
+      hoverLabel.textContent = `Row ${r + 1}, Col ${c + 1}`;
     }
 
     function handlePointerDown(event) {
@@ -747,8 +747,7 @@ import {normalizeMap,MAP_KEY} from './src/core/contracts.mjs';
           const axial = offsetToAxial(c, r);
           summary.push({
             id,
-            offset: { x: c, y: r },
-            axial
+            offset: { x: c, y: r }
           });
         }
       }
@@ -758,11 +757,9 @@ import {normalizeMap,MAP_KEY} from './src/core/contracts.mjs';
     function exportMap() {
       const payload = {
         version: 2,
-        format: 'fable-tactics-hex-offset',
+        format: 'fable-tactics-square',
         grid: {
-          type: 'hex-offset',
-          orientation: 'pointy-top',
-          offset: 'even-q',
+          type: 'square',
           width: state.cols,
           height: state.rows,
           cellSize: state.cellSize
