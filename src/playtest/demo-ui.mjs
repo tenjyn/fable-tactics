@@ -4,7 +4,7 @@ import {normalizeParty,PARTY_KEY} from '../core/contracts.mjs';
 import {TERRAIN} from '../combat/terrain.mjs';
 import {MARTIAL_CLASSES,MARTIAL_SPECS} from './martial-skills.mjs';
 const XP_KEY='ft_first_encounter_xp_v1';
-const data=window.FABLE_DATA,$=id=>document.getElementById(id),SAVE='ft_first_encounter_v1';
+const data=window.FABLE_DATA,$=id=>document.getElementById(id),SAVE='ft_first_encounter_square_v1';
 let setup=null,state=null,commands=[],imported=null,stage=0,party=null,runId=null;
 const encounters=[{name:'Roadside ambush',enemies:['Rogue','Fighter'],type:'rout',reward:100},{name:'Hold the crossroads',enemies:['Warden','Archer','Scout'],type:'hold',reward:200},{name:'Last stand',enemies:['Knight','Samurai','Gunslinger'],type:'survive',reward:300}];
 const message=t=>$('status').textContent=t;
@@ -38,7 +38,7 @@ function render(){
   board.append(cell);
   if(state.objective.type==='hold'&&state.objective.cell.x===x&&state.objective.cell.y===y)board.append(svg('circle',{cx,cy,r:20,fill:'none',stroke:'#f5dc91','stroke-width':3,'pointer-events':'none'}));
   const unit=state.units.find(u=>u.hp&&u.pos.x===x&&u.pos.y===y);
-  if(unit){board.append(svg('circle',{cx,cy,r:16,fill:unit.team==='ally'?'#365e92':'#963d42',stroke:unit.id===active?.id?'white':'#17100b','stroke-width':2,'pointer-events':'none'}));const sprite=svg('image',{x:cx-13,y:cy-15,width:26,height:26,href:'assets/demo/'+(unit.team==='ally'?'hero':'foe')+'.svg','pointer-events':'none'});board.append(sprite);const facing=g.hexNeighbors(x,y)[unit.facing];const axial=g.offsetToAxial(facing.x,facing.y),here=g.offsetToAxial(x,y),dx=(axial.q-here.q)*36,dy=((axial.r-here.r)+(axial.q-here.q)/2)*geom.cellHeight;const len=Math.hypot(dx,dy)||1;board.append(svg('line',{x1:cx+dx/len*12,y1:cy+dy/len*12,x2:cx+dx/len*21,y2:cy+dy/len*21,stroke:'#fff','stroke-width':3,'pointer-events':'none'}));}
+  if(unit){board.append(svg('circle',{cx,cy,r:16,fill:unit.team==='ally'?'#365e92':'#963d42',stroke:unit.id===active?.id?'white':'#17100b','stroke-width':2,'pointer-events':'none'}));const sprite=svg('image',{x:cx-13,y:cy-15,width:26,height:26,href:'assets/demo/'+(unit.team==='ally'?'hero':'foe')+'.svg','pointer-events':'none'});board.append(sprite);const facing=g.hexNeighbors(x,y)[unit.facing];const dx=(facing.x-x)*48,dy=(facing.y-y)*48;const len=Math.hypot(dx,dy)||1;board.append(svg('line',{x1:cx+dx/len*12,y1:cy+dy/len*12,x2:cx+dx/len*21,y2:cy+dy/len*21,stroke:'#fff','stroke-width':3,'pointer-events':'none'}));}
  }
  $('units').replaceChildren();for(const u of state.units){const sp=document.createElement('span');sp.textContent=u.name+' ('+u.team+') '+u.hp+'/'+u.stats.maxHp+' HP · EP '+u.ep+(u.stance?' · '+u.stance+' stance':'')+(u.statuses.length?' · '+u.statuses.map(x=>x.name).join(', '):'');$('units').append(sp);}
  $('commands').replaceChildren();for(const c of legal.filter(c=>c.type!=='move'&&active?.team==='ally')){const b=document.createElement('button');b.textContent=label(c);b.addEventListener('click',safe(()=>commit(c)));$('commands').append(b);}
@@ -48,7 +48,7 @@ function render(){
  try{const l=JSON.parse(localStorage.getItem(XP_KEY)??'{"characters":[]}');$('xp').textContent='Playtest XP: '+l.characters.map(c=>c.name+' '+c.xp+' XP (level '+levelAt(c.xp).level+')').join(' · ');}catch(e){$('xp').textContent='XP ledger unavailable';}
 }
 $('import-party').onclick=safe(()=>{const p=normalizeParty(localStorage.getItem(PARTY_KEY),data.CLASS_DATABASE.map(c=>c.name));const allowed=['Knight','Fighter','Archer','Scout','Monk','Samurai'];if(p.allies.length!==3||p.allies.some(u=>!allowed.includes(u.tpl)))throw Error('Choose exactly three supported allies in Party Builder');imported=p.allies.map(u=>({className:u.tpl,name:u.name,team:'ally'}));$('party-note').textContent='Saved party ready.';});
-function beginStage(){const e=encounters[stage],board={shape:'hex',options:{radius:3}},g=getGeometry({board:{...board,obstacles:[],terrain:[]}});setup={seed:runId+'-'+stage,mode:'campaign',encounterId:runId+'-'+stage,reward:e.reward,units:[...party.map((u,i)=>({...u,characterId:runId+'-'+i})),...e.enemies.map(className=>({className,team:'enemy'}))],board,objective:{type:e.type,roundLimit:e.type==='survive'?5:30,...(e.type==='hold'?{cell:g.centerHex(),holdRounds:2}:{})}};state=createBattle(setup,data);commands=[];advanceEnemy();render();}
+function beginStage(){const e=encounters[stage],board={shape:'square',options:{width:8,height:8}},g=getGeometry({board:{...board,obstacles:[],terrain:[]}});setup={seed:runId+'-'+stage,mode:'campaign',encounterId:runId+'-'+stage,reward:e.reward,units:[...party.map((u,i)=>({...u,characterId:runId+'-'+i})),...e.enemies.map(className=>({className,team:'enemy'}))],board,objective:{type:e.type,roundLimit:e.type==='survive'?5:30,...(e.type==='hold'?{cell:g.centerHex(),holdRounds:2}:{})}};state=createBattle(setup,data);commands=[];advanceEnemy();render();}
 $('start').onclick=safe(()=>{stage=0;runId=crypto.randomUUID();party=imported??['ally','ally2','ally3'].map(id=>({className:$(id).value,team:'ally'}));beginStage();});
 $('next').onclick=safe(()=>{if(state?.outcome!=='ally'||stage>=2)return;stage++;beginStage();});
 $('retry').onclick=safe(()=>{if(!party)throw Error('Start a campaign first');beginStage();});

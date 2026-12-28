@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.3.0-alpha.3",
   "scripts": {
-    "test": "node --test tests/phase2.test.mjs tests/playtest.test.mjs tests/martial.test.mjs tests/advanced-martial.test.mjs",
+    "test": "node --test tests/phase2.test.mjs tests/playtest.test.mjs tests/martial.test.mjs tests/advanced-martial.test.mjs tests/square-grid.test.mjs",
     "test:browser": "node tests/browser-smoke.mjs"
   },
   "engines": {

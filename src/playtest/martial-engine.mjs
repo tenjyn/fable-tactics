@@ -152,12 +152,12 @@ function hidden(u){return ['Camouflage','Smoke','Silent Guard'].some(n=>has(u,n)
 function revealAdjacent(s,g){for(const u of living(s))if(adjacent(s,g,u).length){drop(u,'Camouflage');drop(u,'Silent Guard');}}
 function direction(g,from,to){const n=g.hexNeighbors(from.x,from.y);return n.map((p,i)=>({i,d:g.dist(p,to)})).sort((a,b)=>a.d-b.d||a.i-b.i)[0].i;}
 function face(g,u,to){if(key(u.pos)!==key(to))u.facing=direction(g,u.pos,to);}
-function rear(g,t){return g.hexNeighbors(t.pos.x,t.pos.y)[(t.facing+3)%6];}
+function rear(g,t){return g.hexNeighbors(t.pos.x,t.pos.y)[(t.facing+g.hexNeighbors(t.pos.x,t.pos.y).length/2)%g.hexNeighbors(t.pos.x,t.pos.y).length];}
 function stepAway(g,from,t){return g.hexNeighbors(t.pos.x,t.pos.y)[direction(g,from,t.pos)];}
 function push(s,g,u,t){if(!t.hp||has(t,'Shield Wall'))return;const p=stepAway(g,u.pos,t);if(validCell(s,g,p)&&!occupied(s,p)){t.pos=p;emit(s,'push',{unit:t.id,to:p});}}
 function ray(g,u,t,n){const dir=direction(g,u.pos,t.pos),cells=[];let p=u.pos;for(let i=0;i<n;i++){p=g.hexNeighbors(p.x,p.y)[dir];if(!g.isPlayableHex(p.x,p.y)||g.hasObs(p.x,p.y))break;cells.push(p);}return cells;}
 function lineTargets(s,g,u,t,n){const keys=new Set(ray(g,u,t,n).map(key));return living(s).filter(x=>x.team!==u.team&&keys.has(key(x.pos))).sort((a,b)=>g.dist(u.pos,a.pos)-g.dist(u.pos,b.pos)||byId(a,b));}
-function coneCells(g,u,t,n){const dir=direction(g,u.pos,t.pos),dirs=new Set([(dir+5)%6,dir,(dir+1)%6]);return [...g.GRID.playable].map(pos).filter(p=>g.dist(u.pos,p)>0&&g.dist(u.pos,p)<=n&&dirs.has(direction(g,u.pos,p))&&!g.hasObs(p.x,p.y)&&g.clearLine(u.pos,p));}
+function coneCells(g,u,t,n){const dir=direction(g,u.pos,t.pos),count=g.hexNeighbors(u.pos.x,u.pos.y).length,dirs=new Set([(dir+count-1)%count,dir,(dir+1)%count]);return [...g.GRID.playable].map(pos).filter(p=>g.dist(u.pos,p)>0&&g.dist(u.pos,p)<=n&&dirs.has(direction(g,u.pos,p))&&!g.hasObs(p.x,p.y)&&g.clearLine(u.pos,p));}
 function landing(s,g,u,t,kind){
  if(has(u,'Root'))return null;
  if(kind==='shadowstep'){const p=rear(g,t);return validCell(s,g,p)&&!occupied(s,p)?p:null;}
@@ -197,7 +197,7 @@ function validate(s,g,c){
    if(!target||!visible(g,u,target,spec.range))fail('Illegal skill target');
    if(spec.target==='enemy'&&tauntBlocks(s,g,u,target,spec.range))fail('Taunt requires prioritizing its source');
    if(spec.cone&&!coneCells(g,u,target,spec.range).some(p=>key(p)===key(target.pos)))fail('Invalid cone target');
-   if(spec.line&&!ray(g,u,target,spec.range).some(p=>key(p)===key(target.pos)))fail('Target must be on a straight hex ray');
+   if(spec.line&&!ray(g,u,target,spec.range).some(p=>key(p)===key(target.pos)))fail('Target must be on a straight board ray');
    if(['charge','boarding','shadowstep'].includes(spec.kind)&&!landing(s,g,u,target,spec.kind))fail('No legal landing');
    if(spec.kind==='swap'&&(has(u,'Root')||has(target,'Root')))fail('Rooted units cannot swap');
   }
@@ -317,7 +317,7 @@ export function createBattle(setup,data){
   if(!p){const cells=[...grid.GRID.playable].map(pos).filter(p=>validCell(s,grid,p)&&!occupied(s,p)).sort((a,b)=>(input.team==='ally'?a.x-b.x:b.x-a.x)||a.y-b.y);p=cells[0];}
   if(!validCell(s,grid,p)||occupied(s,p))fail('Invalid placement');
   const stats=data.computeDerivedStats(c);
-  s.units.push({id,name:String(input.name??c.name).slice(0,120),characterId:cid,className:c.name,team:input.team,pos:{x:p.x,y:p.y},attributes:clone(c.stats),attunement:clone(c.attunement),stats,range:stats.range,hp:stats.maxHp,ap:0,apMax:c.resources.AP,ep:0,epMax:c.resources.EP,mov:c.resources.MOV,movLeft:0,skills:[...skills],statuses:[],cooldowns:{},activations:0,used:[],damaged:false,disengage:0,facing:input.team==='ally'?0:3,stance:null,attacksThisRound:0});
+  s.units.push({id,name:String(input.name??c.name).slice(0,120),characterId:cid,className:c.name,team:input.team,pos:{x:p.x,y:p.y},attributes:clone(c.stats),attunement:clone(c.attunement),stats,range:stats.range,hp:stats.maxHp,ap:0,apMax:c.resources.AP,ep:0,epMax:c.resources.EP,mov:c.resources.MOV,movLeft:0,skills:[...skills],statuses:[],cooldowns:{},activations:0,used:[],damaged:false,disengage:0,facing:input.team==='ally'?0:(shape==='square'?2:3),stance:null,attacksThisRound:0});
  }
  if(!s.units.some(u=>u.team==='ally')||!s.units.some(u=>u.team==='enemy'))fail('Both teams required');
  newRound(s);begin(s,grid);return s;

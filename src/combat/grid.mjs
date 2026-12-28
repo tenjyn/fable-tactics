@@ -152,6 +152,7 @@ function computeCustomMask(layout){
   return maskFromOffsets(offsets);
 }
 const BOARD_SHAPES=[
+ {key:'square',label:'Square grid',controls:['width','height'],defaults:{width:8,height:8},sanitize(o){return {width:Math.max(3,Math.min(30,Math.floor(Number.isFinite(o.width)?o.width:8))),height:Math.max(3,Math.min(30,Math.floor(Number.isFinite(o.height)?o.height:8)))};},create(o){return maskFromOffsets(Array.from({length:o.width*o.height},(_,i)=>({x:i%o.width,y:Math.floor(i/o.width)})));}},
   {
     key:'hex',
     label:'Hexagon',
@@ -268,6 +269,7 @@ function inBounds(x,y){
   return isPlayableHex(x,y);
 }
 function hexDistance(a,b){
+ if(GRID.shapeKey==='square')return Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
   const ac = offsetToCube(a.x,a.y);
   const bc = offsetToCube(b.x,b.y);
   return Math.max(
@@ -280,6 +282,7 @@ const dist=(a,b)=>hexDistance(a,b);
 const inRange=(u,t,r)=>hexDistance(u.pos,t.pos)<=r;
 const isAdjacent=(a,b)=>hexDistance(a,b)===1;
 function hexNeighbors(x,y){
+ if(GRID.shapeKey==='square')return [{x:x+1,y},{x,y:y-1},{x:x-1,y},{x,y:y+1}];
   const axial = offsetToAxial(x,y);
   return HEX_AXIAL_DIRS.map(dir=>axialToOffset(axial.q + dir.q, axial.r + dir.r));
 }
@@ -298,6 +301,7 @@ function nearestPlayable(x,y){
   return best;
 }
 function computeHexGeometry(cellSize){
+ if(GRID.shapeKey==='square')return {positions:Array.from({length:GRID.h},(_,y)=>Array.from({length:GRID.w},(_,x)=>({left:x*cellSize,top:y*cellSize}))),width:GRID.w*cellSize,height:GRID.h*cellSize,offsetX:0,offsetY:0,cellHeight:cellSize};
   const cellHeight = cellSize * SQRT3 / 2;
   const hasCells = GRID.playable.size > 0;
   if(!hasCells){
@@ -337,6 +341,7 @@ function computeHexGeometry(cellSize){
 }
 
 function hexPolygonPoints(cx, cy, radius){
+ if(GRID.shapeKey==='square')return [[cx-radius,cy-radius],[cx+radius,cy-radius],[cx+radius,cy+radius],[cx-radius,cy+radius]].map(p=>p.join(',')).join(' ');
   const pts=[];
   for(let i=0;i<6;i++){
     const angle=Math.PI/180*(60*i - 30);
@@ -367,6 +372,7 @@ function cubeRound(c){
   return {x:rx,y:ry,z:rz};
 }
 function lineCells(a,b){
+ if(GRID.shapeKey==='square'){const cells=[];let x=a.x,y=a.y;const dx=Math.abs(b.x-x),dy=Math.abs(b.y-y),sx=Math.sign(b.x-x),sy=Math.sign(b.y-y);let ix=0,iy=0;while(ix<dx||iy<dy){const d=(1+2*ix)*dy-(1+2*iy)*dx;if(d===0){if(ix<dx&&iy<dy){cells.push({x:x+sx,y},{x,y:y+sy});}x+=sx;y+=sy;ix++;iy++;}else if(d<0){x+=sx;ix++;}else{y+=sy;iy++;}if(x!==b.x||y!==b.y)cells.push({x,y});}return cells;}
   const start=offsetToCube(a.x,a.y);
   const end=offsetToCube(b.x,b.y);
   const N=hexDistance(a,b);
